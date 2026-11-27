@@ -1,6 +1,6 @@
 # finder: scoped grep, limits and counts
 
-Status: Accepted (backlog TASK-224)
+Status: Accepted, built (backlog TASK-224, Needs Test)
 
 ## Why
 
