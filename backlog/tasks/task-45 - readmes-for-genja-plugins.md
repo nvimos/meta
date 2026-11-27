@@ -1,7 +1,7 @@
 ---
 id: TASK-45
 title: 'readmes for genja plugins'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-10'
 labels:
