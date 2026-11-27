@@ -45,8 +45,8 @@ command sits there) and the spec opts in the config's `lua/lazyp/new/genja-compl
 Merge `PR-lang-treesitter-parsers` first.
 
 - plugin genja-completion011, branch `PR-comps-startup-cost` (worktree
-  `C:/Users/jazzo/ws/wt/genja-completion011-comps-startup-cost`): ceb2755
-- config, branch `PR-comps-startup-cost`: 3bf9f53 (`tools` option fed from lint.lua, the
+  `C:/Users/jazzo/ws/wt/genja-completion011-comps-startup-cost`): 7bdf53c
+- config, branch `PR-comps-startup-cost`: 95352c3 (`tools` option fed from lint.lua, the
   mason-tool-installer spec calls `require('genja.lsp').load_mason()`)
 - #3: the installed list is a cache in `stdpath('state')/genja-lsp/installed-servers.json`
   (lspconfig name + mason package, a receipt stat per server at read), written when mason loads and

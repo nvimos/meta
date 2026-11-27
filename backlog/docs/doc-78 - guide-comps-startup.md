@@ -7,8 +7,8 @@ created_date: '2026-11-28'
 
 # Guide: genja-completion011 startup
 
-TASK-213. Branch `PR-comps-startup-cost` in genja-completion011 (ceb2755) and in the config
-(3bf9f53), both stacked on `PR-lang-treesitter-parsers`: merge that one first.
+TASK-213. Branch `PR-comps-startup-cost` in genja-completion011 (7bdf53c) and in the config
+(95352c3), both stacked on `PR-lang-treesitter-parsers`: merge that one first.
 
 ## What it does
 
