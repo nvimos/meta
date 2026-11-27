@@ -1,6 +1,8 @@
 # cut genja-completion011 startup cost
 
-Status: In Progress (backlog TASK-213)
+Status: Needs Test (backlog TASK-213; built 2026-11-28 on `PR-comps-startup-cost`, stacked on
+`PR-lang-treesitter-parsers`: plugin ceb2755, config 3bf9f53; steps 1-4 done, step 5 (the `spawn`)
+and the measurements open)
 
 ## Why
 

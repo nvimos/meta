@@ -1,7 +1,7 @@
 ---
 id: TASK-213
 title: 'cut genja-completion011 startup cost'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-27'
 labels:
@@ -24,15 +24,45 @@ Change: `openspec/changes/comps-startup-cost/`.
 
 Related: TASK-96 (startup below 1 s).
 
+Guide: `backlog/docs/doc-78 - guide-comps-startup.md`.
+
 ## Acceptance Criteria
 
-- [ ] #1 an empty start loads blink.cmp and the cmdline sources, no mason or mason-lspconfig
-- [ ] #2 the first FileType with an enabled server sets up LSP, and that buffer attaches
-- [ ] #3 installed servers come from a listing of `mason/packages/`; `registry.refresh()`, ensure_installed and tool installs run only when a wanted package is missing, deferred
-- [ ] #4 `nvim_get_runtime_file()` checks before `require` replaced, the missing-language warning kept
+- [x] #1 an empty start loads blink.cmp and the cmdline sources, no mason or mason-lspconfig
+- [x] #2 the first FileType with an enabled server sets up LSP, and that buffer attaches
+- [x] #3 installed servers come from a listing of `mason/packages/`; `registry.refresh()`, ensure_installed and tool installs run only when a wanted package is missing, deferred
+- [x] #4 `nvim_get_runtime_file()` checks before `require` replaced, the missing-language warning kept
 - [ ] #5 the startup `spawn` traced to its caller and moved out of startup or dropped
 - [ ] #6 before and after numbers per step noted in this task
-- [ ] #7 plugin CLAUDE.md updated
+- [x] #7 plugin CLAUDE.md updated
+- [x] #8 missing Mason tools, the config's linters (lint.lua `M.mason`) included, install on idle, silently; only a failed install notifies
+
+## Build 2026-11-28
+
+Built by a background agent; not merged. Stacked: both branches start from
+`PR-lang-treesitter-parsers`, since both change `M.setup()` in `lsp/init.lua` (the `:PruneParsers`
+command sits there) and the spec opts in the config's `lua/lazyp/new/genja-completion011.lua`.
+Merge `PR-lang-treesitter-parsers` first.
+
+- plugin genja-completion011, branch `PR-comps-startup-cost` (worktree
+  `C:/Users/jazzo/ws/wt/genja-completion011-comps-startup-cost`): ceb2755
+- config, branch `PR-comps-startup-cost`: 3bf9f53 (`tools` option fed from lint.lua, the
+  mason-tool-installer spec calls `require('genja.lsp').load_mason()`)
+- #3: the installed list is a cache in `stdpath('state')/genja-lsp/installed-servers.json`
+  (lspconfig name + mason package, a receipt stat per server at read), written when mason loads and
+  after each install, as decided; not a fresh listing of `mason/packages/` each start
+- mason's commands are stubs until mason is set up (they set it up, then run the real command), so
+  `:Mason`, `make mason-luals` and the lazy `cmd` trigger keep working
+- #5 not done: tracing the `spawn` needs `make startup-jitprof-full`, not run here
+- #6: no `make startup-jitprof-plugins` numbers; the user runs `make startup-jitprof-plugins N=5`
+  on both branches. One rough headless number from a `--clean` harness (only this plugin, blink,
+  lspconfig, mason on the rtp; one run each): the first `.lua` buffer's `:edit` took 121 ms without
+  the cache (mason set up at once) and 38-40 ms with it, mason then loading at ~3 s
+- checked headless (harness above, `g:genja_lsp_no_install`): setup loads no mason; with the cache
+  the first `.lua` file enables lua_ls without mason and lua_ls attaches; mason is loaded after the
+  idle delay and `:MasonInstall` exists then; no cache: mason at once, cache written
+- not run: the config's test suite (`make test D=comps011 G=lsp/ready/mason/cmp`; it loads the
+  live plug-wip, not this branch), an interactive start, an install of a missing server or tool
 
 ## Verify
 
@@ -53,3 +83,4 @@ Related: TASK-96 (startup below 1 s).
 - mason loads on idle a few seconds later: refreshes the cache, registers the install-success hook, installs what is missing
 - missing or broken cache: load mason at once, as today (self-heal, silent)
 - built in a background agent: PR branch `PR-comps-startup-cost` in genja-completion011; stacked on `PR-lang-treesitter-parsers` only if both change the same setup code
+- 2026-11-28: missing Mason tools (linters too) install on idle

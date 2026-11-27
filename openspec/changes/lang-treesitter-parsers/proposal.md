@@ -1,6 +1,7 @@
 # treesitter parsers per enabled language
 
-Status: In Progress (backlog TASK-212)
+Status: Needs Test (backlog TASK-212; built 2026-11-28 on `PR-lang-treesitter-parsers`, plugin
+cd86095, config b9e2f41)
 
 ## Why
 
