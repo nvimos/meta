@@ -1,7 +1,7 @@
 ---
 id: TASK-116
 title: 'one-script bootstrap'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-08'
 labels:
@@ -24,6 +24,17 @@ Change: `openspec/changes/bootstrap-and-ci/`.
 
 - [ ] #1 write a bootstrap.sh
 - [ ] #2 write a bootstrap.ps1
+
+## Ranking
+
+- ask: spec
+- tokens: ~10k for the plan
+
+## Decisions 2026-11-27
+
+- this round: a dependency list per language (executables, Mason packages, treesitter parsers) and a CI plan; no scripts yet
+- the parser column comes from TASK-212's per-language lists
+- written in a background agent: PR branch `PR-bootstrap-plan` in meta
 
 ## Original notes
 

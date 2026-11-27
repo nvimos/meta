@@ -1,7 +1,7 @@
 ---
 id: TASK-213
 title: 'cut genja-completion011 startup cost'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-27'
 labels:
@@ -40,3 +40,16 @@ Related: TASK-96 (startup below 1 s).
 - [ ] manual: `nvim` with no file; `make startup-jitprof-plugins N=5` shows no mason lines
 - [ ] manual: `nvim foo.lua` and `nvim foo.php`; the server attaches to the first buffer without `:e`
 - [ ] manual: remove one installed server folder; on the next start it installs in the background and attaches when done
+
+## Ranking
+
+- ask: 2 (answered 2026-11-27)
+- tokens: ~33k (grew ~8k with the server cache)
+
+## Decisions 2026-11-27
+
+- one lazy spec, split inside `comps/init.lua`: VeryLazy sets up completion only; a one-shot FileType autocmd sets up LSP the first time a buffer with an enabled server opens
+- the LSP part starts without mason, from a cached list of installed servers in `stdpath('state')`
+- mason loads on idle a few seconds later: refreshes the cache, registers the install-success hook, installs what is missing
+- missing or broken cache: load mason at once, as today (self-heal, silent)
+- built in a background agent: PR branch `PR-comps-startup-cost` in genja-completion011; stacked on `PR-lang-treesitter-parsers` only if both change the same setup code

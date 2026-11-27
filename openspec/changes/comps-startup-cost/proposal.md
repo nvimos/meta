@@ -1,6 +1,6 @@
 # cut genja-completion011 startup cost
 
-Status: To Do (backlog TASK-213)
+Status: In Progress (backlog TASK-213)
 
 ## Why
 

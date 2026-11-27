@@ -1,6 +1,6 @@
 # bootstrap script and ci
 
-Status: To Do (backlog TASK-116)
+Status: In Progress (backlog TASK-116)
 
 ## Why
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-27
 title: 'llm chat in a buffer'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-05'
 labels:
@@ -34,6 +34,17 @@ Change: `openspec/changes/llm-chat-buffer/`
 
 From `todo-ideas.md`, section "ideas october".
 - v2026 release checklist item 9 (was TASK-49): LLM chat: survey first (`backlog/docs/doc-7 - llm-chat-survey.md`), then use one or build on...
+
+## Ranking
+
+- ask: spec (survey first)
+- tokens: ~15k for the survey
+
+## Decisions 2026-11-27
+
+- this round stops at the survey: `backlog/docs/doc-7 - llm-chat-survey.md` gets the plugins that chat in a buffer and how each interface fits the mental model above
+- no code and no pick between theirs and genja-ask yet; that is the next round's question
+- written in a background agent: PR branch `PR-llm-chat-survey` in meta
 
 ## Original notes
 

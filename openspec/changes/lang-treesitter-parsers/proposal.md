@@ -1,6 +1,6 @@
 # treesitter parsers per enabled language
 
-Status: To Do (backlog TASK-212)
+Status: In Progress (backlog TASK-212)
 
 ## Why
 

@@ -1,6 +1,6 @@
 # llm chat in a buffer
 
-Status: To Do (backlog TASK-27)
+Status: In Progress (backlog TASK-27)
 
 ## Why
 
