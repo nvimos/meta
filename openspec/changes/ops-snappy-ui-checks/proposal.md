@@ -55,9 +55,20 @@ The files are stored as plain, pretty-printed JSON, each file's text as a list o
 (`test/fixtures/tasks_snappy.json`), not compressed. A compressed blob can't be read in a diff, in
 Ops or with grep, and every refresh would add a whole new object to the repo; git compresses and
 deltas text by itself, so plain JSON costs about the same and a refresh shows as a normal,
-line-by-line diff. Two folders stay out: `backlog/docs/`, which the Tasks mode never reads, and
-`legacy/`, since Legacy notes are out of these checks and leaving the app. That leaves 302 files,
-842 KB (the first gzipped version held 688 files, 1.25 MB of JSON).
+line-by-line diff. Only what the Tasks mode parses goes in: the config, the task files, Backlog.md
+milestone files, the living specs, and of each change its proposal, tasks, design and spec deltas.
+`backlog/docs/` (never read), `legacy/` (out of these checks, leaving the app) and other notes in a
+change folder stay out.
+
+The checks measure structure, not prose. What is counted, listed and linked, and how many widgets
+a detail panel builds, follows the front matter, the headings, the checklists and the number of
+lines; how long a prose line is barely matters. So every file keeps every line and its structure
+verbatim (front matter, headings, checklist items, `Status:` / `Milestone:` lines, fences, table
+rows, blank lines), and each prose line is cut to its first words, at most 40 characters, with its
+indentation and list marker. The three longest task files and the two longest proposals stay whole:
+the worst-case detail panel. It also keeps the project's notes out of the test fixture. That leaves
+299 files, 576 KB (842 KB with full prose; the first gzipped version held 688 files, 1.25 MB of
+JSON); checklist items, kept whole, are the largest part after the line overhead.
 
 ### What is checked
 

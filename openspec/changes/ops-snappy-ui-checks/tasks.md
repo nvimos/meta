@@ -2,11 +2,12 @@
 
 ## 1. Build
 
-- [x] 1.1 the fixture: a plain, pretty-printed JSON (each file as a list of lines, so a refresh
-  diffs line by line) of `nvimos-meta`'s planning files with their mtimes and its branches (commits
-  ahead, dates), without `backlog/docs/` (unused) and `legacy/` (out of scope), in the frontend's
-  `test/fixtures/tasks_snappy.json`; `make snapshot from=<repo>` refreshes it; tests unpack it into
-  a temp repo (one `git fast-import`) through `keepForCleanup`
+- [x] 1.1 the fixture: a plain JSON (one-space indent, each file as a list of lines, so a refresh
+  diffs line by line) of the `nvimos-meta` files the Tasks mode parses, with their mtimes and its
+  branches (commits ahead, dates); no `backlog/docs/`, `legacy/` or other change notes; structure
+  verbatim, prose lines cut to 40 characters, the 3 longest tasks and 2 longest proposals whole
+  (`"full": true`); in the frontend's `test/fixtures/tasks_snappy.json`; `make snapshot from=<repo>`
+  refreshes it; tests unpack it into a temp repo (one `git fast-import`) through `keepForCleanup`
 - [x] 1.2 a harness that opens the Tasks mode on the fixture in a widget test, with `Prefs` in a
   temp folder (`Prefs.baseOverride`), and drives the interactions in every view
   (`test/snappy_tasks_test.dart`, `make snappy`)
