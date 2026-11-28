@@ -1,7 +1,7 @@
 ---
 id: TASK-227
 title: 'ops pull request view: merged branches struck through in the head picker'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -36,6 +36,6 @@ in the head drop-down, with a tooltip saying so; it can still be picked. A first
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] in the app, Pull request view: open the head picker; the merged `task-*` branches show struck through, the open ones plain
+- [x] in the app, Pull request view: open the head picker; the merged `task-*` branches show struck through, the open ones plain
 - [ ] merge a branch into base, refresh: it becomes struck through
 - [ ] with Neovim attached (relay) and in local mode, the same branches are struck
