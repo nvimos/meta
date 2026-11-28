@@ -20,8 +20,11 @@
 - [x] 1.5 views: Inbox, Open tasks, To Do, In Progress, Needs Test, Done, Dropped, All tasks,
   Changes, Milestones (not Legacy notes)
 - [x] 1.6 `UiTiming` spans `tasks.move` and `tasks.select` with `markPainted()`
-- [ ] 1.7 a profile-mode `integration_test` on the Windows app with frame timings for the same
-  interactions (`make snappy` now runs the widget-test harness; this one would be `snappy-app`)
+- [x] 1.7 a profile-mode `integration_test` on the Windows app with frame timings for the same
+  interactions: `make snappy-app` (local mode, `watchPerformance` per `<view>/<interaction>`),
+  each run recorded in `out/snappy-app/` with a `history.tsv` trend, compared with the checked-in
+  baseline (`make snappy-baseline`): p90 build or raster over 16.7 ms fails, 1.5x the baseline is
+  drift (`strict=1` fails on it)
 - [x] 1.8 a selection-only notice rebuilds only the list rows and the detail panel; the
   structural budget for a cursor move is tightened to match
 
@@ -31,6 +34,7 @@
   `Change.taskId`) and pass without them
 - [ ] 2.2 `make test` stays green on two runs in a row (no flaky threshold)
 - [x] 2.3 the `nvimos_*` count in `%TEMP%` is the same before and after a run
-- [ ] 2.4 the profile-mode run prints the frame timings per view; thresholds set from its numbers
+- [x] 2.4 the profile-mode run prints the frame timings per view; thresholds set from its numbers
+  (2026-11-28: p90 build at most 6 ms, raster at most 14 ms, all under one frame)
 - [ ] 2.5 in the app: `j` / `k` through Open tasks and a click on a task feel immediate;
   `make timings` shows `tasks.move` under one frame in a release build
