@@ -1,0 +1,28 @@
+---
+id: TASK-225
+title: 'ops snappy UI checks: responsiveness tests that fail past a budget'
+status: To Do
+assignee: []
+created_date: '2026-11-28'
+labels:
+  - ops
+  - performance
+  - tests
+dependencies: []
+ordinal: 225000
+---
+
+## Description
+
+ops: moving through the Tasks list took 150-380 ms per key in a widget test on `nvimos-meta` (192 tasks); the app's log had a click-to-frame p95 of 615 ms. A debugging session found per-read parsing in the model and the whole view rebuilding on a selection. Make responsiveness a maintained check: a fixture snapshot of real planning data and tests per Tasks view and interaction that fail past a budget.
+
+Change: `openspec/changes/ops-snappy-ui-checks/`
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 a checked-in fixture of a real project's planning data, unpacked into a temp repo per test and cleaned up
+- [ ] #2 structural budgets (rebuilds, mounts, expensive calls, derived data kept) gate `make test` for the Tasks views: Inbox, Open tasks, To Do, In Progress, Needs Test, Done, Dropped, All tasks, Changes, Milestones
+- [ ] #3 timings per view and interaction are printed, with generous thresholds that fail on a large regression
+- [ ] #4 `make snappy` measures frame timings in the real app in profile mode
+- [ ] #5 a cursor move rebuilds only the list rows and the detail panel
+<!-- AC:END -->
