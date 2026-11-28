@@ -16,7 +16,7 @@
 - [ ] 1.6 `UiTiming` spans `tasks.move` and `tasks.select` with `markPainted()`
 - [ ] 1.7 `make snappy`: a profile-mode `integration_test` on the Windows app with frame timings
   for the same interactions
-- [ ] 1.8 a selection-only notice rebuilds only the list rows and the detail panel; the
+- [x] 1.8 a selection-only notice rebuilds only the list rows and the detail panel; the
   structural budget for a cursor move is tightened to match
 
 ## 2. Verify
