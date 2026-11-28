@@ -20,6 +20,9 @@
   `Milestone-Id:`; read by the id first, the name as fallback; the next edit of a task rewrites a
   stale name
 - [x] 1.12 the milestone detail shows the due date, completed state, description and file
+- [x] 1.13 a task-less proposal's stale `Milestone:` name is rewritten on the next edit of the
+  change (proposal or a box in tasks.md); without `Status:` the milestone lines are a paragraph
+  under the title, blank lines not doubled
 
 ## 2. Verify
 
@@ -29,5 +32,7 @@
 - [x] 2.4 unit and workspace tests: a milestone file parses, the file name rule and the next id,
   creating one through the workspace, a renamed milestone resolved by id, the id winning when the
   two disagree, a task with only `milestone:`, the stale name rewritten on the next edit
+- [x] 2.5 a proposal's stale name rewritten by a box in its tasks.md, reading rewrites nothing; the
+  paragraph under the title with and without blank lines around
 - [ ] 2.3 in the app: plan a task, a proposal without a task, and move a change in the Milestones
   view; the Milestones view follows each at once

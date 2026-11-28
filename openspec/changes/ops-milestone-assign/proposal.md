@@ -40,12 +40,19 @@ as one (`2027 Q1`, `2027-03`, `2027`); without any milestone files the archive m
 
 A task stores both the name and the id of its milestone: `milestone: Release 1.0` (Backlog.md's key)
 and `milestone_id: m-0` next to it. A proposal without a task does the same with `Milestone:` and a
-`Milestone-Id:` line right under it. The id is what keeps a plan when a milestone is renamed: Ops
+`Milestone-Id:` line right under it; a proposal without a `Status:` line gets the two lines as a
+paragraph of their own under its title. The id is what keeps a plan when a milestone is renamed: Ops
 reads by the id first when it names a milestone file, else by the name, matched against the ids and
-then the titles, ignoring case. When the two disagree the id wins, and the next edit of that task
-writes the current title into `milestone:`; just reading a task never rewrites it. `milestone_id`
+then the titles, ignoring case. When the two disagree the id wins, and the next edit through Ops
+writes the current title back: of the task into `milestone:`, of a task-less change (its proposal,
+or a box in its `tasks.md`) into `Milestone:`. Just reading never rewrites a file. `milestone_id`
 is an Ops key that Backlog.md doesn't know, so its CLI may drop it when it rewrites a task; the name
 is then the fallback.
+
+Storing both is a decision, not a workaround to revisit: Backlog.md keeps `milestone:` as a free
+string, and its documentation doesn't say whether its CLI writes the id or the title there. Ops
+writes the title (readable, and what Backlog.md's own lookup matches) plus the id, and reads either,
+so a task written by Backlog.md resolves whichever it holds.
 
 ## Use cases
 
