@@ -29,9 +29,23 @@ What the app works out today stays as the fallback: an unplanned archived change
 milestone of its archive date, an unplanned open one to "Next". A milestone chosen by hand always
 wins.
 
-`milestones.md` stays the list of milestones with their dates. A name picked that is not in it
-becomes a planned milestone of its own, as a `milestone:` name not in the file does today, dated
-by its name when it reads as one (`2027 Q1`, `2027-03`, `2027`).
+The milestones themselves are Backlog.md's own milestone files, not a list Ops invents. Backlog.md
+keeps each milestone as a file in `backlog/milestones/` (`m-0 - release-1.0.md`, with an id, a
+title, an optional due date and a description) and moves a completed one to
+`backlog/archive/milestones/`. Ops reads those, and its "New milestone…" creates one in the same
+format, so the Backlog.md CLI and Ops see the same milestones. The deprecated `milestones:` list of
+Backlog.md's `config.yml` and a root `milestones.md` are not used. A name that has no file yet
+(typed in a task by hand) is still a planned milestone of its own, dated by its name when it reads
+as one (`2027 Q1`, `2027-03`, `2027`); without any milestone files the archive months stand in.
+
+A task stores both the name and the id of its milestone: `milestone: Release 1.0` (Backlog.md's key)
+and `milestone_id: m-0` next to it. A proposal without a task does the same with `Milestone:` and a
+`Milestone-Id:` line right under it. The id is what keeps a plan when a milestone is renamed: Ops
+reads by the id first when it names a milestone file, else by the name, matched against the ids and
+then the titles, ignoring case. When the two disagree the id wins, and the next edit of that task
+writes the current title into `milestone:`; just reading a task never rewrites it. `milestone_id`
+is an Ops key that Backlog.md doesn't know, so its CLI may drop it when it rewrites a task; the name
+is then the fallback.
 
 ## Use cases
 
@@ -41,9 +55,14 @@ milestones, and the line shows it at once. The task file gets `milestone: 2027 Q
 moves to 2027 Q1 in the Milestones view.
 
 **Planning a proposal without a task.** Mira opens the change `ops-pdf-pages`, which has no task.
-Its properties show the same Milestone menu. She picks "New milestone…", types "v1 launch", and
-the proposal gets a `Milestone: v1 launch` line under its `Status:` line. "v1 launch" shows up in
-the Milestones view as a planned milestone without a date, listed last.
+Its properties show the same Milestone menu. She picks "New milestone…", types "v1 launch" and the
+due date 2027-05-31. Ops creates `backlog/milestones/m-3 - v1-launch.md`, and the proposal gets
+`Milestone: v1 launch` and `Milestone-Id: m-3` under its `Status:` line. "v1 launch" shows up in
+the Milestones view with its due date.
+
+**Renaming a milestone.** Mira renames "v1 launch" to "Launch" with the Backlog.md CLI. The tasks
+that carry `milestone_id: m-3` stay in it; the next time Ops edits one of them, its `milestone:`
+line says "Launch" too.
 
 **Planning a proposal with a task.** On the change `ops-ignore-pane`, linked to TASK-88, the menu
 changes TASK-88's `milestone:` field, and the tooltip says so ("from TASK-88"). The proposal file
@@ -69,3 +88,11 @@ to its archive date or "Next".
   milestone…" with a name field) in the task's and the change's properties; the rows of a
   milestone's changes get a right-click menu (`showMenu`) with "Move to…" entries
 - every new clickable has the pointer cursor and a tooltip
+- milestone files (`lib/tasks/parse.dart`): `parseMilestoneFile` reads `id`, `title`, `due_date`
+  and `## Description`; `milestoneFilename` (the title lowercased, whitespace to hyphens,
+  `<>:"/\|?*` removed, at most 50 characters), `nextMilestoneId` (one above the highest in both
+  folders, `m-0` first) and `newMilestoneFile` follow Backlog.md's `src/file-system/operations.ts`
+- `Workspace.createMilestone(title, due:)` writes the file through the backend's `create`, in memory
+  first; `milestoneFile(id, name)` resolves by id, then name; the edits are `taskMilestoneEdits` /
+  `changeMilestoneEdits` (the name and the id lines), and `edit()` adds the title fix for a task
+  whose id names a renamed milestone
