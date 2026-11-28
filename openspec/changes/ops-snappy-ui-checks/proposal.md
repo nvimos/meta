@@ -51,6 +51,14 @@ The files are the better choice: they keep the parse path in the measurement, an
 model changes. The fixture is refreshed on purpose (a `make` target), not on every run, so the
 numbers stay comparable.
 
+The files are stored as plain, pretty-printed JSON, each file's text as a list of lines
+(`test/fixtures/tasks_snappy.json`), not compressed. A compressed blob can't be read in a diff, in
+Ops or with grep, and every refresh would add a whole new object to the repo; git compresses and
+deltas text by itself, so plain JSON costs about the same and a refresh shows as a normal,
+line-by-line diff. Two folders stay out: `backlog/docs/`, which the Tasks mode never reads, and
+`legacy/`, since Legacy notes are out of these checks and leaving the app. That leaves 302 files,
+842 KB (the first gzipped version held 688 files, 1.25 MB of JSON).
+
 ### What is checked
 
 The Tasks mode first. Each of these views:

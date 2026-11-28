@@ -2,10 +2,11 @@
 
 ## 1. Build
 
-- [x] 1.1 the fixture: a gzipped JSON (not a zip: Dart reads gzip without a package) of
-  `nvimos-meta`'s planning files with their mtimes and its branches (commits ahead, dates), in the
-  frontend's `test/fixtures/tasks_snappy.json.gz`; `make snapshot from=<repo>` refreshes it; tests
-  unpack it into a temp repo (one `git fast-import`) through `keepForCleanup`
+- [x] 1.1 the fixture: a plain, pretty-printed JSON (each file as a list of lines, so a refresh
+  diffs line by line) of `nvimos-meta`'s planning files with their mtimes and its branches (commits
+  ahead, dates), without `backlog/docs/` (unused) and `legacy/` (out of scope), in the frontend's
+  `test/fixtures/tasks_snappy.json`; `make snapshot from=<repo>` refreshes it; tests unpack it into
+  a temp repo (one `git fast-import`) through `keepForCleanup`
 - [x] 1.2 a harness that opens the Tasks mode on the fixture in a widget test, with `Prefs` in a
   temp folder (`Prefs.baseOverride`), and drives the interactions in every view
   (`test/snappy_tasks_test.dart`, `make snappy`)
