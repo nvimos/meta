@@ -1,7 +1,9 @@
 # a wrench on the dev build's icon
 
 Tags: ops, build
-Status: Proposed, for TASK-201. Not started; may be built later.
+Status: In Progress, for TASK-201. Built on branch `PR-dev-icon` (ops `9f20ef2`), not merged:
+the art, `make icon` and the `_DEBUG` pick are in; a debug and a release exe were compared, the
+window and taskbar are left for the hands-on pass (2.3).
 
 ## Why
 

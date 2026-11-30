@@ -1,7 +1,7 @@
 ---
 id: TASK-201
 title: 'ops dev icon: a wrench on the debug build''s icon'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-23'
 labels:
@@ -17,9 +17,13 @@ ops: the dev (debug) build and the release build look the same in the taskbar. T
 
 Change: `openspec/changes/ops-dev-icon/`
 
+On branch `PR-dev-icon` (ops `9f20ef2`), not merged.
+
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `ops-dev.svg` with the wrench; it reads at 16 px
-- [ ] #2 `make icon` builds both icons
+- [x] #1 `ops-dev.svg` with the wrench; it reads at 16 px
+- [x] #2 `make icon` builds both icons
 - [ ] #3 a debug build shows the wrench in the exe, window and taskbar; a release build doesn't
+  (checked by build: the Debug exe has the wrench and the Release exe the plain ring; the window and
+  the taskbar load `IDI_APP_ICON` from the exe, inferred from `win32_window.cpp`, not tried by hand)
 <!-- AC:END -->
