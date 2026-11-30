@@ -39,13 +39,13 @@
 
 ## 2. Relay
 
-- [ ] 2.1 `serve(addr)` refuses a non-loopback address unless called with `!`; the notice says
+- [x] 2.1 `serve(addr)` refuses a non-loopback address unless called with `!`; the notice says
   "open to the network, unencrypted"; `test_05_nav.lua` covers accept and refuse
-- [ ] 2.2 the app defaults to `127.0.0.1`, marks a non-loopback connection `remote, unencrypted` in
+- [x] 2.2 the app defaults to `127.0.0.1`, marks a non-loopback connection `remote, unencrypted` in
   the connect screen and the status bar, explains the exposure, and never stores it
-- [ ] 2.3 docs: the supported remote path is SSH port forwarding; a token on `nvimos.attach` does not
+- [x] 2.3 docs: the supported remote path is SSH port forwarding; a token on `nvimos.attach` does not
   protect `nvim_exec_lua` and is not offered as if it did
-- [ ] 2.4 `tracking.path` in the relay rejects a path that leaves the planning root, on the same
+- [x] 2.4 `tracking.path` in the relay rejects a path that leaves the planning root, on the same
   rules as `resolveInside`
 
 ## 3. Verify
