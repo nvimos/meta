@@ -1,7 +1,7 @@
 ---
 id: TASK-195
 title: 'ops release promote: prerelease first, promote a tested build'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-19'
 labels:
@@ -19,6 +19,6 @@ Change: `openspec/changes/ops-release-promote/`
 
 ## Acceptance Criteria
 
-- [ ] #1 CI and `make release` publish prereleases
-- [ ] #2 a promote workflow (and `make promote tag=`) marks a prerelease Latest
-- [ ] #3 promote refuses a tag that is not a prerelease
+- [x] #1 CI and `make release` publish prereleases
+- [x] #2 a promote workflow (and `make promote tag=`) marks a prerelease Latest
+- [x] #3 promote refuses a tag that is not a prerelease

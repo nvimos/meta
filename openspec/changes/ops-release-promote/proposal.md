@@ -1,6 +1,6 @@
 # ops release promote
 
-Status: To Do (backlog TASK-195)
+Status: Needs Test (backlog TASK-195; 3.1 real dispatch left)
 
 ## Why
 
