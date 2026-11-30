@@ -28,6 +28,19 @@ These apply only inside the two folders above, not to this repo.
   works alone there, the user only makes small changes now and then.
 - Code for a POC goes only in its folder, never in this repo.
 
+## Commit and push
+
+This is only a planning repo: unfinished or uncommitted work shouldn't pile up in it.
+
+- Commit a new proposal right away, without asking. The same goes for a new task, and for an edit to
+  either.
+  - commit straight on `main`, only your own paths
+- Push `main` automatically, without asking, once the changes not yet pushed add up to roughly 80,000
+  characters of text.
+  - check after committing: `git diff origin/main main | wc -c`
+  - this rule is for this repo only; the other repos are pushed when the user asks
+  - if the push is rejected, say so; no force push, pull or rebase without being asked
+
 ## Proposals
 
 - An open proposal is something the user wants to do sometimes, not a fixed format. There is no house
