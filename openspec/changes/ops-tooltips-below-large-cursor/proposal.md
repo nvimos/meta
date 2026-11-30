@@ -1,7 +1,7 @@
 # tooltips clear of a large mouse pointer
 
 Tags: ops, ui, accessibility
-Status: Proposed, for TASK-210. Not started.
+Status: Implemented (Needs Test), for TASK-210. Box 1 inferred from docs; live try-out Phase 1.
 
 ## Why
 
