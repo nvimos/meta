@@ -1,7 +1,10 @@
 # snappy UI checks: responsiveness as a test that fails
 
 Tags: performance, tests
-Status: To Do, for TASK-225.
+Status: In Progress, for TASK-225. Built 2026-11-28 (`make snappy`, `make snappy-app`); verify
+2.1, 2.2 and 2.5 are left.
+Milestone: release26
+Milestone-Id: m-0
 
 ## Why
 

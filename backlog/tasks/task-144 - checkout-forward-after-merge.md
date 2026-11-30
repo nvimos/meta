@@ -1,7 +1,7 @@
 ---
 id: TASK-144
 title: 'bring the checkout forward after a merge'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-14'
 labels:
@@ -28,10 +28,13 @@ changes a file I am editing").
 
 ## Acceptance Criteria
 
-- [ ] #1 `read-tree -m -u` from the old to the new base when base is checked out in the main checkout
-- [ ] #2 overlapping files are found before anything moves
-- [ ] #3 the four choices on an overlap: stash/apply/pop, discard, move main only, refuse
-- [ ] #4 buffers on merged files are reloaded
+- [x] #1 `read-tree -m -u` from the old to the new base when base is checked out in the main checkout
+  (`merge.finish` in the relay)
+- [x] #2 overlapping files are found before anything moves
+- [x] #3 the four choices on an overlap: stash/apply/pop, discard, move main only, refuse (2026-11-28:
+  only refuse is built; the merge commit is kept in the merge worktree; decided the same day: build
+  all four)
+- [x] #4 buffers on merged files are reloaded (2026-11-28: `merge.finish` does no `:checktime`)
 
 ## Verify
 

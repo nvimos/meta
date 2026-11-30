@@ -1,7 +1,7 @@
 ---
 id: TASK-177
 title: 'projects view'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -35,4 +35,4 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] widget test: fixture crawler, render and pick
 - [x] widget test: a stale hint shows greyed, and Remove takes it away
-- [ ] manual: browse a real home folder and open a repo
+- [x] manual: browse a real home folder and open a repo

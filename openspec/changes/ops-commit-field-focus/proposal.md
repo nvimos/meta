@@ -1,7 +1,7 @@
 # the commit field keeps the keyboard while you type
 
 Tags: bug, accessibility, keys
-Status: Approved, for TASK-211. The fix is in and verified in the running app (2026-11-23).
+Status: Done, for TASK-211. The fix is in and verified in the running app (2026-11-23).
 
 ## Why
 

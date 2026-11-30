@@ -1,7 +1,7 @@
 ---
 id: TASK-180
 title: 'preview pane'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -35,5 +35,5 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 ## Verify
 
 - [x] widget test: a text preview and an unsupported file
-- [ ] manual: move the cursor through mixed files
+- [x] manual: move the cursor through mixed files
 - [x] check: no new dependency left unused

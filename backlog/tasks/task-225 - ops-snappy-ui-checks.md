@@ -1,7 +1,7 @@
 ---
 id: TASK-225
 title: 'ops snappy UI checks: responsiveness tests that fail past a budget'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -10,6 +10,8 @@ labels:
   - tests
 dependencies: []
 ordinal: 225000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description
@@ -20,9 +22,9 @@ Change: `openspec/changes/ops-snappy-ui-checks/`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a checked-in fixture of a real project's planning data, unpacked into a temp repo per test and cleaned up
-- [ ] #2 structural budgets (rebuilds, mounts, expensive calls, derived data kept) gate `make test` for the Tasks views: Inbox, Open tasks, To Do, In Progress, Needs Test, Done, Dropped, All tasks, Changes, Milestones
-- [ ] #3 timings per view and interaction are printed, with generous thresholds that fail on a large regression
-- [ ] #4 `make snappy` measures frame timings in the real app in profile mode
-- [ ] #5 a cursor move rebuilds only the list rows and the detail panel
+- [x] #1 a checked-in fixture of a real project's planning data, unpacked into a temp repo per test and cleaned up
+- [x] #2 structural budgets (rebuilds, mounts, expensive calls, derived data kept) gate `make test` for the Tasks views: Inbox, Open tasks, To Do, In Progress, Needs Test, Done, Dropped, All tasks, Changes, Milestones
+- [x] #3 timings per view and interaction are printed, with generous thresholds that fail on a large regression
+- [x] #4 `make snappy-app` measures frame timings in the real app in profile mode
+- [x] #5 a cursor move rebuilds only the list rows and the detail panel
 <!-- AC:END -->

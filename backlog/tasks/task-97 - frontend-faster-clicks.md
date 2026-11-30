@@ -1,7 +1,7 @@
 ---
 id: TASK-97
 title: 'frontend faster clicks'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-11'
 labels:
@@ -96,5 +96,5 @@ Changes stage of one file (`changes_state_test.dart`, 10 round trips):
 
 - [x] #1 a Tasks checkbox shows its new state in the next frame, and no reload flips it back
 - [x] #2 a Changes stage checkbox moves the file at once; a failed stage puts it back with the error
-- [ ] #3 `ui-timing.json` holds per-session timings after a debug run; a release build writes nothing
+- [x] #3 `ui-timing.json` holds per-session timings after a debug run; a release build writes nothing
 - [x] #4 timings before and after the fixes are recorded in this task

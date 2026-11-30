@@ -1,7 +1,8 @@
 # the rail in the user's order
 
 Tags: ops, ui
-Status: In progress, for TASK-200.
+Status: Needs Test, for TASK-200. Built (ops `3553ec5`, `7027b7a`, `707e2f7`); the mouse and
+touchscreen checks are left.
 
 ## Why
 

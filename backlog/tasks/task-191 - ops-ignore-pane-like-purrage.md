@@ -1,7 +1,7 @@
 ---
 id: TASK-191
 title: 'Ignore pane closer to Purrage, without the dead match lookup'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-19'
 labels:
@@ -10,6 +10,8 @@ labels:
   - purrage
 dependencies: []
 ordinal: 191000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description

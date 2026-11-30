@@ -1,7 +1,7 @@
 # make configure: build options in one place
 
 Tags: ops, build
-Status: In progress, for TASK-204.
+Status: Done, for TASK-204.
 
 ## Why
 

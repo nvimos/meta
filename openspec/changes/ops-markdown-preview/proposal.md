@@ -1,7 +1,8 @@
 # rendered markdown in the preview
 
 Tags: ops, ui
-Status: Proposed, for TASK-202. Built after `ops-configure` (TASK-204), which makes it a build option.
+Status: In Progress, for TASK-202. Built 2026-11-23 (ops `5096d42`); left: a look in the app, the
+link tooltip and code highlighting. Built after `ops-configure` (TASK-204), which makes it a build option.
 
 ## Why
 

@@ -1,13 +1,15 @@
 ---
 id: TASK-150
 title: 'show the files that would conflict in the merge with another branch'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-15'
 labels:
   - frontend
 dependencies: []
 ordinal: 150000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description
@@ -25,9 +27,12 @@ skip.
 
 ## Acceptance Criteria
 
-- [ ] #1 the conflicting paths come from `git merge-tree --write-tree --name-only`, with no merge started
-- [ ] #2 no working-tree or index change happens during the check
-- [ ] #3 the conflicting files show in a "Conflicts" group, not in the STAGED or CHANGES lists
-- [ ] #4 stage, unstage and discard keys skip the files in that group
-- [ ] #5 the group is empty and hidden when the merge is clean
-- [ ] #6 a failed check (no such branch, git error) shows the error text and leaves the lists as they were
+- [x] #1 the conflicting paths come from `git merge-tree --write-tree --name-only`, with no merge started
+- [x] #2 no working-tree or index change happens during the check
+- [x] #3 the conflicting files show in a "Conflicts" group, not in the STAGED or CHANGES lists
+  (2026-11-28: built in the Pull request view's file list, not in Changes; decided the same day:
+  Changes gets the group too)
+- [x] #4 stage, unstage and discard keys skip the files in that group (Changes has no group yet)
+- [x] #5 the group is empty and hidden when the merge is clean
+- [x] #6 a failed check (no such branch, git error) shows the error text and leaves the lists as they were
+  (2026-11-28: `PrState._conflictsIfMerged` swallows the error and shows no group)

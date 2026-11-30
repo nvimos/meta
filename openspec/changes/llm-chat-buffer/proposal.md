@@ -1,6 +1,8 @@
 # llm chat in a buffer
 
 Status: In Progress (backlog TASK-27)
+Milestone: release26
+Milestone-Id: m-0
 
 ## Why
 

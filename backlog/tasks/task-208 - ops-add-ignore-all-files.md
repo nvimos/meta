@@ -1,7 +1,7 @@
 ---
 id: TASK-208
 title: 'ops Add and Ignore: a toggle that shows every tracked file too'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-23'
 labels:
@@ -19,7 +19,7 @@ Change: `openspec/changes/ops-add-ignore-all-files/`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the toggle shows a Tracked section with every clean tracked file; off hides it
-- [ ] #2 a changed file is not listed twice; tracked rows can be untracked and ignored
-- [ ] #3 the choice is remembered; a cursor move does not rebuild the rows
+- [x] #1 the toggle shows a Tracked section with every clean tracked file; off hides it
+- [x] #2 a changed file is not listed twice; tracked rows can be untracked and ignored
+- [x] #3 the choice is remembered; a cursor move does not rebuild the rows
 <!-- AC:END -->

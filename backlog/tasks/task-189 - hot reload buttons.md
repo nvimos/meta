@@ -1,7 +1,7 @@
 ---
 id: TASK-189
 title: 'hot reload buttons'
-status: Needs Test
+status: Done
 assignee:
   - deepseek
 created_date: '2026-11-19'
@@ -11,6 +11,8 @@ labels:
   - purrage
 dependencies: []
 ordinal: 189000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description
@@ -26,9 +28,9 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 ## Acceptance Criteria
 
-- [ ] #1 under `make live` / `flutter run`, the reload button reloads changed code and keeps the state
-- [ ] #2 the restart button restarts the app from `main`
-- [ ] #3 a release build shows neither button
+- [x] #1 under `make live` / `flutter run`, the reload button reloads changed code and keeps the state
+- [x] #2 the restart button restarts the app from `main`
+- [x] #3 a release build shows neither button
 - [x] #4 a failed reload says why in one line (the action error UI), not a crash
 - [x] #5 both buttons have the pointer cursor and a tooltip; reload and restart are timed as `app.reload` / `app.restart`
 
@@ -36,4 +38,4 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] test: a fake `HotReload` with `available: false` draws no buttons
 - [x] test: a fake that throws reports the message
-- [ ] manual: `make live`, change a label, press reload
+- [x] manual: `make live`, change a label, press reload

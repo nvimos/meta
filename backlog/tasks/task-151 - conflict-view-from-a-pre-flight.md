@@ -1,7 +1,7 @@
 ---
 id: TASK-151
 title: 'conflict view from a pre-flight merge check'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-15'
 labels:
@@ -27,11 +27,11 @@ Change: `openspec/changes/merge-conflict-view/` (proposal and spec, "A conflict 
 
 ## Acceptance Criteria
 
-- [ ] #1 Merge with a conflict opens the conflict view and does not run the merge; base does not move
-- [ ] #2 Merge with no conflict runs the plain merge with no view opened
-- [ ] #3 each conflict hunk shows ours and theirs, and a pick writes that side for that hunk only
-- [ ] #4 "open in nvim" starts a new nvim-qt instance on the conflicted file
-- [ ] #5 Resolve re-runs the pre-flight; a conflict gone since the dialog gives a plain merge and says so
+- [x] #1 Merge with a conflict opens the conflict view and does not run the merge; base does not move
+- [x] #2 Merge with no conflict runs the plain merge with no view opened
+- [x] #3 each conflict hunk shows ours and theirs, and a pick writes that side for that hunk only
+- [x] #4 "open in nvim" starts a new nvim-qt instance on the conflicted file
+- [x] #5 Resolve re-runs the pre-flight; a conflict gone since the dialog gives a plain merge and says so
 
 ## Verify (by hand)
 

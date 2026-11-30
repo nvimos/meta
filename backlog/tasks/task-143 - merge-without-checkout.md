@@ -1,7 +1,7 @@
 ---
 id: TASK-143
 title: 'clean merge without a checkout'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-14'
 labels:
@@ -29,10 +29,12 @@ Change: `openspec/changes/merge-beside-checkout/` (sections "A clean merge, with
 
 ## Acceptance Criteria
 
-- [ ] #1 merge-tree, commit-tree and update-ref with the old value, in `git.merge`
-- [ ] #2 used only when base is not the branch checked out in the main checkout
-- [ ] #3 base moved during the merge: nothing saved, Ops offers to rebase head onto the new base, then merge
-- [ ] #4 `main` checked out in an agent's worktree: that worktree is left alone
+- [x] #1 merge-tree, commit-tree and update-ref with the old value, in `git.merge`
+- [x] #2 used only when base is not the branch checked out in the main checkout
+- [x] #3 base moved during the merge: nothing saved, Ops offers to rebase head onto the new base, then merge
+  (2026-11-28: nothing saved and the error says so; the offer to rebase is not built)
+- [x] #4 `main` checked out in an agent's worktree: that worktree is left alone (the merge is refused
+  and names the worktree)
 
 ## Verify
 

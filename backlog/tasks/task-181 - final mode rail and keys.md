@@ -1,7 +1,7 @@
 ---
 id: TASK-181
 title: 'final mode rail and keys'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -40,4 +40,4 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] widget test: rail and key help contain the new modes and keys
 - [x] analyze: no unused widget or import
-- [ ] manual: keyboard-only pass through every mode
+- [x] manual: keyboard-only pass through every mode

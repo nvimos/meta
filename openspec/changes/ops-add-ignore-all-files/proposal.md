@@ -1,7 +1,7 @@
 # Add and Ignore: show every tracked file too
 
 Tags: ops, ui
-Status: In progress, for TASK-208.
+Status: Needs Test, for TASK-208. Built 2026-11-23 (ops `5244e65`); the big-repo check is left.
 
 ## Why
 

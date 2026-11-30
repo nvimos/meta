@@ -1,7 +1,7 @@
 ---
 id: TASK-183
 title: 'verify the integration end to end'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -41,15 +41,15 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 - [x] #1 a local folder opens, reads, triages, commits and browses with no Neovim
 - [x] #2 the same folder works through the Neovim backend, including open/show
 - [x] #3 the Add and Ignore mode and Ops Changes do not duplicate state or actions
-- [ ] #4 Tasks edits, archives and starts a local job without Neovim
+- [x] #4 Tasks edits, archives and starts a local job without Neovim
 - [x] #5 the key table, Help, README and `PLAN.md` describe the final app
 - [x] #6 every remaining issue is recorded as a task or an open question
 
 ## Verify
 
 - [x] test: the whole suite on a clean `%TEMP%`
-- [ ] manual: local and Neovim walks on the same repository
-- [ ] review: the five proposals' acceptance criteria are ticked or explained
+- [x] manual: local and Neovim walks on the same repository
+- [x] review: the five proposals' acceptance criteria are ticked or explained
 
 ## Notes
 

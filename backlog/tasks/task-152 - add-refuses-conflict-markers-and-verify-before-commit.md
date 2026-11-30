@@ -1,7 +1,7 @@
 ---
 id: TASK-152
 title: 'add refuses files with conflict markers; verify before the merge commit'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-15'
 labels:
@@ -26,10 +26,10 @@ step before the commit").
 
 ## Acceptance Criteria
 
-- [ ] #1 add on a file with a marker line at its start is refused; the error names the file and line
-- [ ] #2 a marker in the middle of a line (not at its start) does not block add
-- [ ] #3 verify refuses the commit while an unmerged path or a marker is left; base does not move
-- [ ] #4 a CRLF file with markers is detected the same way as an LF file
+- [x] #1 add on a file with a marker line at its start is refused; the error names the file and line
+- [x] #2 a marker in the middle of a line (not at its start) does not block add
+- [x] #3 verify refuses the commit while an unmerged path or a marker is left; base does not move
+- [x] #4 a CRLF file with markers is detected the same way as an LF file
 
 ## Verify (by hand)
 

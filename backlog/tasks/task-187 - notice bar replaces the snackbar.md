@@ -1,7 +1,7 @@
 ---
 id: TASK-187
 title: 'notice bar replaces the snackbar'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -35,5 +35,5 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 ## Verify
 
 - [x] widget test: a failed action shows the notice; hover keeps it open; Details shows the trace
-- [ ] check: no `ScaffoldMessenger` snackbar call remains for action errors
-- [ ] manual: fail an action in Changes and in Tasks
+- [x] check: no `ScaffoldMessenger` snackbar call remains for action errors
+- [x] manual: fail an action in Changes and in Tasks

@@ -1,6 +1,8 @@
 # lookup kubernetes spec via editor
 
 Status: Needs Test (backlog TASK-26)
+Milestone: release26
+Milestone-Id: m-0
 
 ## Why
 

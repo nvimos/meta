@@ -1,7 +1,7 @@
 ---
 id: TASK-146
 title: 'merge worktree for conflicts'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-14'
 labels:
@@ -25,9 +25,9 @@ conflicts, in the merge worktree").
 
 ## Acceptance Criteria
 
-- [ ] #1 the worktree is made on a conflict, at the path above, detached at the old base
-- [ ] #2 commit there moves base; abort throws it away; both remove the worktree
-- [ ] #3 a worktree folder deleted by hand is pruned and made again
+- [x] #1 the worktree is made on a conflict, at the path above, detached at the old base
+- [x] #2 commit there moves base; abort throws it away; both remove the worktree
+- [x] #3 a worktree folder deleted by hand is pruned and made again
 
 ## Verify
 

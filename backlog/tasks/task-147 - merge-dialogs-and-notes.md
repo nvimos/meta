@@ -1,7 +1,7 @@
 ---
 id: TASK-147
 title: 'merge dialogs and notes in ops'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-14'
 labels:
@@ -30,10 +30,11 @@ Change: `openspec/changes/merge-beside-checkout/`.
 
 ## Acceptance Criteria
 
-- [ ] #1 Merge no longer refuses a dirty main checkout as a whole
-- [ ] #2 the overlap dialog lists the files and offers the choices, pop the default
-- [ ] #3 the unsaved-buffer note opens the buffer in a new tab
-- [ ] #4 the conflict note says where the conflict waits and offers open and throw away
+- [x] #1 Merge no longer refuses a dirty main checkout as a whole
+- [x] #2 the overlap dialog lists the files and offers the choices, pop the default (2026-11-28:
+  all four choices, decided)
+- [x] #3 the unsaved-buffer note opens the buffer in a new tab
+- [x] #4 the conflict note says where the conflict waits and offers open and throw away
 
 ## Verify
 

@@ -1,6 +1,8 @@
 # bootstrap script and ci
 
 Status: In Progress (backlog TASK-116)
+Milestone: release26
+Milestone-Id: m-0
 
 ## Why
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-175
 title: 'purrage mode view'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -35,4 +35,4 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] widget test: render a fixture list, move and select
 - [x] widget test: a row action updates through the state object
-- [ ] manual: use the mode on a local checkout
+- [x] manual: use the mode on a local checkout

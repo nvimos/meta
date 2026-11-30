@@ -1,7 +1,7 @@
 ---
 id: TASK-176
 title: 'ignore pane and dialog'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -35,4 +35,4 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] widget test: the dialog with a fixture row set
 - [x] widget test: the pane updates after a cursor move
-- [ ] manual: write a rule, see the file leave the list
+- [x] manual: write a rule, see the file leave the list

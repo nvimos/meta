@@ -1,7 +1,7 @@
 ---
 id: TASK-153
 title: 'finish a resolved merge: commit in the merge worktree, move base with a guard'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-15'
 labels:
@@ -27,10 +27,10 @@ resolving", "How it works in git").
 
 ## Acceptance Criteria
 
-- [ ] #1 a verified resolution commits in the merge worktree and moves base to the merge commit
-- [ ] #2 base moved since the merge started: the update fails, base keeps its new commit, nothing is lost
-- [ ] #3 the merge worktree is removed after commit or after abort
-- [ ] #4 a clean merge (no view) still moves base and leaves no worktree behind
+- [x] #1 a verified resolution commits in the merge worktree and moves base to the merge commit
+- [x] #2 base moved since the merge started: the update fails, base keeps its new commit, nothing is lost
+- [x] #3 the merge worktree is removed after commit or after abort
+- [x] #4 a clean merge (no view) still moves base and leaves no worktree behind
 
 ## Verify (by hand)
 

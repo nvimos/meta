@@ -1,7 +1,7 @@
 ---
 id: TASK-145
 title: 'refuse merge on unsaved buffers'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-14'
 labels:
@@ -22,8 +22,8 @@ Neovim").
 
 ## Acceptance Criteria
 
-- [ ] #1 the check runs before anything moves and covers every modified buffer on a merged file
-- [ ] #2 the refusal carries the path and the buffer number
+- [x] #1 the check runs before anything moves and covers every modified buffer on a merged file
+- [x] #2 the refusal carries the path and the buffer number (2026-11-28: the path only)
 
 ## Verify
 

@@ -16,8 +16,9 @@
   itself out, or leaves the render tree, without losing its state
 - [ ] 1.6 hidden panes that are still built use the same primitive; checked: Add and Ignore builds
   one of its two side panes at a time, so there is nothing to skip today
-- [ ] 1.7 Pull request and Changes sidebar: anchor the drag on the pointer; only the pane listens
-  to the width, through a `ValueNotifier`
+- [x] 1.7 Pull request and Changes sidebar: anchor the drag on the pointer; only the pane listens
+  to the width (2026-11-20, `lib/ui/resizable_pane.dart`: the width is the pane's own state, not
+  a `ValueNotifier`, so a drag rebuilds the pane's row only; `test/resizable_pane_test.dart`)
 
 ## 2. Verify
 

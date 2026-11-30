@@ -1,7 +1,7 @@
 # the Ignore panes, closer to Purrage's
 
 Tags: integrate-purrage
-Status: In Progress, for TASK-191; the decisions are settled (see Decisions).
+Status: Done (see Decisions).
 
 ## Why
 

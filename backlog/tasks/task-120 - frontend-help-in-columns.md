@@ -1,7 +1,7 @@
 ---
 id: TASK-120
 title: 'frontend help in columns'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-11'
 labels:
@@ -24,5 +24,5 @@ order, columns of even height, so every key fits on one screen.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `?` on a wide window: all keys on one screen
-- [ ] a narrow window: fewer columns, it scrolls
+- [x] `?` on a wide window: all keys on one screen
+- [x] a narrow window: fewer columns, it scrolls

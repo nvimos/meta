@@ -1,7 +1,7 @@
 ---
 id: TASK-226
 title: 'ops milestone assign: plan tasks and proposals for milestones by hand'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -10,6 +10,8 @@ labels:
   - milestones
 dependencies: []
 ordinal: 226000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description
@@ -20,10 +22,10 @@ Change: `openspec/changes/ops-milestone-assign/`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a Milestone menu in the task's detail writes the task's `milestone:` field
-- [ ] #2 the same menu on a change writes to its task when it has one, else a `Milestone:` line in `proposal.md`
-- [ ] #3 the Milestones view moves a change with "Move to…" in its right-click menu
-- [ ] #4 a new name becomes a planned milestone; archive date and "Next" stay the fallback
+- [x] #1 a Milestone menu in the task's detail writes the task's `milestone:` field
+- [x] #2 the same menu on a change writes to its task when it has one, else a `Milestone:` line in `proposal.md`
+- [x] #3 the Milestones view moves a change with "Move to…" in its right-click menu
+- [x] #4 a new name becomes a planned milestone; archive date and "Next" stay the fallback
 <!-- AC:END -->
 
 ## Verify

@@ -12,6 +12,8 @@ labels:
   - release-v2026
 dependencies: []
 ordinal: 23000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description

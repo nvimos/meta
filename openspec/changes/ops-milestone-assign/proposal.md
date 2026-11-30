@@ -1,7 +1,9 @@
 # assign tasks and proposals to milestones by hand
 
 Tags: tasks, milestones
-Status: To Do, for TASK-226.
+Status: Needs Test, for TASK-226. Built 2026-11-28 (ops `43b2c65`); the hands-on check is left.
+Milestone: release26
+Milestone-Id: m-0
 
 ## Why
 

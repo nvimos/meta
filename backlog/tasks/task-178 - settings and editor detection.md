@@ -1,7 +1,7 @@
 ---
 id: TASK-178
 title: 'settings and editor detection'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -37,4 +37,4 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] test: detection order with fake PATH/environment
 - [x] test: an unset choice falls back to the detected editor
-- [ ] manual: open a file from the Add and Ignore mode and from Changes
+- [x] manual: open a file from the Add and Ignore mode and from Changes
