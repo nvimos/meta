@@ -1,8 +1,8 @@
 # mark dead ignore rules
 
 Tags: integrate-purrage
-Status: In Progress, for TASK-193. Built on branch `PR-dead-ignore-rules` (ops `e48098e`), stacked
-on `PR-dev-icon`, not merged. The shapes and the panes are tested; 2.2, the look in the app, is left
+Status: Needs Test, for TASK-193. Merged into `main` on 2026-11-30. Built on branch `PR-dead-ignore-rules` (ops `e48098e`), stacked
+on `PR-dev-icon`. The shapes and the panes are tested; 2.2, the look in the app, is left
 for the hands-on pass.
 
 ## Why

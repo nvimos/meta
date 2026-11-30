@@ -1,7 +1,7 @@
 ---
 id: TASK-207
 title: 'ops AsciiDoc preview: render .adoc like markdown'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-23'
 labels:
@@ -32,3 +32,7 @@ subset to HTML, drawn by `ops_html`; `include::` is shown as not followed.
 - [x] #3 `xref:` links open in the preview with back / forward (the link reaches the trail as a
   DocumentLink; back and forward are the trail markdown and HTML already walk)
 <!-- AC:END -->
+
+## Notes
+
+- 2026-11-30: merged into `main` (ops `15fca19`), checked by test; the look in the app is left.

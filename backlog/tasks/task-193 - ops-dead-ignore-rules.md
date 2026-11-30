@@ -1,7 +1,7 @@
 ---
 id: TASK-193
 title: 'Mark dead ignore rules in the Ignore panes'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-19'
 labels:
@@ -23,3 +23,7 @@ be decided for certain.
 Change: `openspec/changes/ops-dead-ignore-rules/`.
 
 On branch `PR-dead-ignore-rules` (ops `e48098e`), stacked on `PR-dev-icon`, not merged.
+
+## Notes
+
+- 2026-11-30: merged into `main` (ops `e48098e`), checked by test; the look in the app is left.

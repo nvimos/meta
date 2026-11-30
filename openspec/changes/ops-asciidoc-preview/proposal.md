@@ -1,8 +1,8 @@
 # AsciiDoc in the preview, like markdown
 
 Tags: ops, ui
-Status: In Progress, for TASK-207. Built on branch `PR-asciidoc-preview` (ops `15fca19`), stacked on
-`PR-dead-ignore-rules`, not merged. There is no Dart AsciiDoc package, so the converter is ours
+Status: Needs Test, for TASK-207. Merged into `main` on 2026-11-30. Built on branch `PR-asciidoc-preview` (ops `15fca19`), stacked on
+`PR-dead-ignore-rules`. There is no Dart AsciiDoc package, so the converter is ours
 (`packages/ops_asciidoc_on`, the common subset to HTML, drawn by `ops_html`); the switch, the links
 and the build option are in, and tested. 2.3, the look in the app, is left for the hands-on pass.
 
