@@ -1,7 +1,10 @@
 # AsciiDoc in the preview, like markdown
 
 Tags: ops, ui
-Status: Proposed, for TASK-207. Not started.
+Status: In Progress, for TASK-207. Built on branch `PR-asciidoc-preview` (ops `15fca19`), stacked on
+`PR-dead-ignore-rules`, not merged. There is no Dart AsciiDoc package, so the converter is ours
+(`packages/ops_asciidoc_on`, the common subset to HTML, drawn by `ops_html`); the switch, the links
+and the build option are in, and tested. 2.3, the look in the app, is left for the hands-on pass.
 
 ## Why
 
@@ -33,6 +36,10 @@ renders markdown and HTML (`ops-markdown-preview`) but shows AsciiDoc as raw tex
   - call `asciidoctor` when it is installed (Ruby or the JS build): full fidelity, but an outside
     tool, slow to start, not on most Windows machines
   - recommended: the Dart conversion for the common subset, drawn by `ops_html`; nothing native
+- Taken (2026-11-30): pub.dev has no AsciiDoc library for Dart, so the converter is our own, in
+  `packages/ops_asciidoc_on/lib/src/convert.dart`: a line-based reading of the subset, about 400
+  lines, with `DocKind.asciidoc` in the pane's switch and the two package variants behind
+  `make configure asciidoc=on|off`
 - Fit with what exists
   - `DocKind.asciidoc` and `.adoc` / `.asciidoc` in `DocumentAdapter.kindOf`; the switch and the
     pref (`previewRendered`) already cover every document kind
