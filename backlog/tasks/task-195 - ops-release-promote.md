@@ -20,5 +20,5 @@ Change: `openspec/changes/ops-release-promote/`
 ## Acceptance Criteria
 
 - [ ] #1 CI and `make release` publish prereleases
-- [ ] #2 a promote workflow (and `make promote TAG=`) marks a prerelease Latest
+- [ ] #2 a promote workflow (and `make promote tag=`) marks a prerelease Latest
 - [ ] #3 promote refuses a tag that is not a prerelease

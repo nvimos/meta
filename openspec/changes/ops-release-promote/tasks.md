@@ -10,7 +10,7 @@
 
 - [ ] 2.1 `promote.yml`: `workflow_dispatch` with a tag (default the newest prerelease), runs
   `gh release edit <tag> --prerelease=false --latest`
-- [ ] 2.2 `make promote TAG=` does the same locally
+- [ ] 2.2 `make promote tag=` does the same locally
 - [ ] 2.3 promote refuses a tag that is not a prerelease
 
 ## 3. Verify

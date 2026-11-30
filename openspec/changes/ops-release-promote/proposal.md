@@ -18,7 +18,7 @@ the release people download.
 - promote only takes a prerelease that exists; it builds nothing, so the promoted files are exactly
   the ones that were tested
 - `make release` (local) publishes a prerelease too, so a local upload also waits for promote
-- a local `make promote TAG=` runs the same `gh release edit` for when CI is not at hand
+- a local `make promote tag=` runs the same `gh release edit` for when CI is not at hand
 
 ## Decisions (2026-11-19)
 
@@ -27,8 +27,9 @@ the release people download.
 
 ## Impact
 
-- `nvimos-poc-frontend/.github/workflows/release.yml`: `gh release create --prerelease`
-- new `nvimos-poc-frontend/.github/workflows/promote.yml`
-- `nvimos-poc-frontend/Makefile`: `release` adds `--prerelease`; a new `promote` target
+- `nvimos-ops/.github/workflows/release.yml`: `gh release create --prerelease`
+- new `nvimos-ops/.github/workflows/promote.yml`
+- `nvimos-ops/Makefile`: `release` adds `--prerelease`; a new `promote` target (`tag=`, lowercase
+  like every Makefile variable since 2026-11-23)
 - the weekly gate counts prereleases as releases, so an unpromoted build doesn't start a new one
   every week (open: or it should, and older prereleases get pruned)
