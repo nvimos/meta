@@ -20,7 +20,7 @@ active listeners` on every such close. Proposal: `openspec/changes/ops-dispose-l
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 disposing the shell with a connected repo, Tasks opened, does not throw "disposed with active listeners"
-- [ ] #2 the same dispose without opening Tasks is clean
-- [ ] #3 a mode switch does not unsubscribe or dispose the views early
+- [x] #1 disposing the shell with a connected repo, Tasks opened, does not throw "disposed with active listeners"
+- [x] #2 the same dispose without opening Tasks is clean
+- [x] #3 a mode switch does not unsubscribe or dispose the views early
 <!-- AC:END -->

@@ -20,7 +20,7 @@ refresh checks. Proposal: `openspec/changes/ops-stale-file-diff`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a diff that returns after the selection has moved is not stored
-- [ ] #2 a diff that returns for the file still selected is stored
-- [ ] #3 a newer refresh still wins over an older one
+- [x] #1 a diff that returns after the selection has moved is not stored
+- [x] #2 a diff that returns for the file still selected is stored
+- [x] #3 a newer refresh still wins over an older one
 <!-- AC:END -->

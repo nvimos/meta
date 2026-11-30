@@ -76,7 +76,7 @@
 - [x] 3.6 backend contract tests: a fake remote backend whose paths do not exist on this machine
   covers list, read, edit and create without touching the local filesystem; run the same contract
   against `LocalBackend`
-- [ ] 3.7 in the app: open the panes, switch to the preview and back, resize and narrow the window,
+- [x] 3.7 in the app: open the panes, switch to the preview and back, resize and narrow the window,
   press `p` under 600 px, edit a rule and a comment from the menu and from a hover button, Flip a
   rule, Enter on a file and a line, create a nested `.gitignore` with New here and track it
 - [ ] 3.8 remote check: with a Neovim whose cwd is not on this machine, list, read, edit, create

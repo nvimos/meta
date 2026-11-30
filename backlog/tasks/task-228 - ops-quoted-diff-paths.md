@@ -22,8 +22,8 @@ file. Proposal: `openspec/changes/ops-quoted-diff-paths`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a quoted diff header with a space or an octal escape parses to the real path, in the local parser and the relay parser
-- [ ] #2 an unquoted header still parses as it does today
-- [ ] #3 a hunk patch for a path that needs quoting is quoted, and `git apply` accepts it in a temp repo
-- [ ] #4 a hunk patch for a plain path stays unquoted
+- [x] #1 a quoted diff header with a space or an octal escape parses to the real path, in the local parser and the relay parser
+- [x] #2 an unquoted header still parses as it does today
+- [x] #3 a hunk patch for a path that needs quoting is quoted, and `git apply` accepts it in a temp repo
+- [x] #4 a hunk patch for a plain path stays unquoted
 <!-- AC:END -->

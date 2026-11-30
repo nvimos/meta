@@ -1,7 +1,8 @@
 # from a pull request to its task, and back
 
 Tags: tasks, pr, ui
-Status: To Do, for TASK-235.
+Status: Done, for TASK-235. Built 2026-11-28 (ops `2c87570`); every criterion is a widget test
+and they pass (2026-11-30, `test/pr_task_jump_test.dart`). No hands-on check, by the user's choice.
 
 ## Why
 

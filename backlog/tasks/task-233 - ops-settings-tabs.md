@@ -1,7 +1,7 @@
 ---
 id: TASK-233
 title: 'ops: settings in tabs, not one long list'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -20,7 +20,7 @@ Proposal: `openspec/changes/ops-settings-tabs`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a widget test opens Settings, finds the editor on Opening, and does not show the delete rows there
-- [ ] #2 switching to Files and back leaves the unsaved editor command in the field
-- [ ] #3 a new Settings state over the same prefs opens on the tab that was saved
+- [x] #1 a widget test opens Settings, finds the editor on Opening, and does not show the delete rows there
+- [x] #2 switching to Files and back leaves the unsaved editor command in the field
+- [x] #3 a new Settings state over the same prefs opens on the tab that was saved
 <!-- AC:END -->

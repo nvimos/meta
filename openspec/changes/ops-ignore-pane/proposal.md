@@ -1,7 +1,9 @@
 # the Ignore panes, closer to Purrage's
 
 Tags: integrate-purrage
-Status: Done (see Decisions).
+Status: Done (see Decisions), for TASK-191. Built 2026-11-19 (`215a61a` and the commits around
+it), and checked in the app (3.7). 3.8, the same panes through a Neovim on another machine, was never
+run.
 
 ## Why
 

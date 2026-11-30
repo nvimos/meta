@@ -1,7 +1,7 @@
 ---
 id: TASK-234
 title: 'ops history graph: branches and commits as a tree, with a commit detail'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -23,11 +23,11 @@ Change: `openspec/changes/ops-history-graph/`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the History mode shows the graph of the local branches: lanes, labels, subject, author, date, hash
-- [ ] #2 each commit names the branch it came on, also for a merged and deleted branch
-- [ ] #3 a branch stacked on another shows as a band headed with its name and parent
-- [ ] #4 a commit's detail shows its message, author, dates, parents and changed files; a file opens its diff
-- [ ] #5 both backends answer `graph` and `commit`; tests on fixture output and a small repo
+- [x] #1 the History mode shows the graph of the local branches: lanes, labels, subject, author, date, hash
+- [x] #2 each commit names the branch it came on, also for a merged and deleted branch
+- [x] #3 a branch stacked on another shows as a band headed with its name and parent
+- [x] #4 a commit's detail shows its message, author, dates, parents and changed files; a file opens its diff
+- [x] #5 both backends answer `graph` and `commit`; tests on fixture output and a small repo
 <!-- AC:END -->
 
 ## Verify

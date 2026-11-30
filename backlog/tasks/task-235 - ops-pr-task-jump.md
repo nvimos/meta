@@ -1,7 +1,7 @@
 ---
 id: TASK-235
 title: 'ops: from a pull request to its task, and back'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -19,7 +19,7 @@ Buttons that follow the commit marks from `ops-commit-task-marks`. A pull reques
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the review header jumps to each task and proposal the commits name, and shows an unknown id as text
-- [ ] #2 a task and a proposal open the review of the one matching branch, or a menu when there are two
-- [ ] #3 a hand link with no commit marks still opens that branch
+- [x] #1 the review header jumps to each task and proposal the commits name, and shows an unknown id as text
+- [x] #2 a task and a proposal open the review of the one matching branch, or a menu when there are two
+- [x] #3 a hand link with no commit marks still opens that branch
 <!-- AC:END -->

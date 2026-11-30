@@ -20,7 +20,7 @@ branch links, recents and rail order. Proposal: `openspec/changes/ops-prefs-keep
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a truncated or non-object state.json is renamed aside on load and is not overwritten by the next save
-- [ ] #2 a notice names the aside path
-- [ ] #3 a missing file still starts empty and is created on save, with no aside copy
+- [x] #1 a truncated or non-object state.json is renamed aside on load and is not overwritten by the next save
+- [x] #2 a notice names the aside path
+- [x] #3 a missing file still starts empty and is created on save, with no aside copy
 <!-- AC:END -->

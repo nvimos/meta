@@ -1,7 +1,9 @@
 # a resize costs only what moves
 
 Tags: performance
-Status: In Progress, for TASK-198.
+Status: In Progress, for TASK-198. Help, both sidebar panes and the rail are done; left: the
+keep-alive stack (tried and reverted 2026-11-20, see 1.5 and the task) and the hands-on resize
+check.
 
 ## Why
 

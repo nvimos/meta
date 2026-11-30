@@ -1,6 +1,8 @@
 # ops Tasks: watch the planning folder, reload only what changed
 
-Status: Open proposal, being discussed (backlog TASK-236)
+Status: Needs Test, for TASK-236. Built and merged 2026-11-30 (ops `67a75d9`, with the watcher
+commits in `d43a94b` and the search pass in `2ba2a5f`); the tests pass. Left: the relay path not
+tried against a real relay, the Linux watcher, and the hands-on look (5.5, 5.6, Verify).
 
 ## Why
 

@@ -1,7 +1,8 @@
 # settings in tabs, not one long list
 
 Tags: settings, ui
-Status: To Do, for TASK-233.
+Status: Done, for TASK-233. Built 2026-11-28 (ops `d88c94d`); every criterion is a widget
+test and they pass (2026-11-30, `test/settings_test.dart`).
 
 ## Why
 

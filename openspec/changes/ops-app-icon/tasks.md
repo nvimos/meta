@@ -10,5 +10,5 @@
 
 ## 2. Verify
 
-- [ ] 2.1 release build: the icon shows on the exe, the taskbar, the title bar and Alt+Tab
-- [ ] 2.2 readable at 16 px on a light and a dark taskbar
+- [x] 2.1 release build: the icon shows on the exe, the taskbar, the title bar and Alt+Tab
+- [x] 2.2 readable at 16 px on a light and a dark taskbar

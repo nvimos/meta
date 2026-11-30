@@ -21,7 +21,7 @@ in `openspec/changes/`, with specs half updated. Proposal:
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a failed spec write or a failed move leaves status, specs and the change folder as they were, and returns an error
-- [ ] #2 a successful fallback archive merges the specs, marks Done, and moves the folder
-- [ ] #3 the openspec CLI path is unchanged
+- [x] #1 a failed spec write or a failed move leaves status, specs and the change folder as they were, and returns an error
+- [x] #2 a successful fallback archive merges the specs, marks Done, and moves the folder
+- [x] #3 the openspec CLI path is unchanged
 <!-- AC:END -->

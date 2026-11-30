@@ -1,6 +1,7 @@
 # Tasks
 
-Built on `PR-tasks-incremental-reload` (2026-11-28, 5 commits); not merged yet.
+Built on `PR-tasks-incremental-reload` (2026-11-28, 5 commits), merged into ops `main` 2026-11-30
+(`67a75d9`).
 
 ## 1. Measure
 

@@ -18,7 +18,7 @@ The archive fallback writes spec files through the backend, then checks the dest
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a failed spec write or move restores the original bytes through the backend
-- [ ] #2 a created spec is deleted through the backend, and an existing destination is noticed before any write
-- [ ] #3 a planning folder outside the repo root is the one restored
+- [x] #1 a failed spec write or move restores the original bytes through the backend
+- [x] #2 a created spec is deleted through the backend, and an existing destination is noticed before any write
+- [x] #3 a planning folder outside the repo root is the one restored
 <!-- AC:END -->

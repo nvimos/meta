@@ -1,7 +1,7 @@
 ---
 id: TASK-238
 title: 'ops: a commit says which task and proposal it belongs to'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -18,7 +18,7 @@ The link from a pull request to a task or a proposal has to be text in the commi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a hash line or a trailer matches a task or proposal id loaded in this repository
-- [ ] #2 a bare issue number does not match a task id that merely ends with that number
-- [ ] #3 a hand link still wins, and a branch with no marks still matches by name
+- [x] #1 a hash line or a trailer matches a task or proposal id loaded in this repository
+- [x] #2 a bare issue number does not match a task id that merely ends with that number
+- [x] #3 a hand link still wins, and a branch with no marks still matches by name
 <!-- AC:END -->

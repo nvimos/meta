@@ -1,7 +1,9 @@
 # a commit says which task and proposal it belongs to
 
 Tags: tasks, git
-Status: To Do, for TASK-238.
+Status: Done, for TASK-238. Built 2026-11-28 (ops `2c9fa28` and `aa4153e`); every criterion is a
+test and they pass (2026-11-30, `test/commit_marks_test.dart`). No hands-on check, by the user's
+choice.
 
 ## Why
 
