@@ -18,9 +18,9 @@ ops: AsciiDoc files (`.adoc`, `.asciidoc`) render in the preview like markdown: 
 
 Change: `openspec/changes/ops-asciidoc-preview/`.
 
-On branch `PR-asciidoc-preview` (ops `15fca19`), stacked on `PR-dead-ignore-rules`, not merged.
-Not stacked on `PR-markdown-links` (which does not exist yet): when both merge, `preview_adapters.dart`,
-`preview_pane.dart` and `PLAN.md` may need a small conflict resolution.
+Merged into `main` (`PR-asciidoc-preview`, ops `15fca19` / merge `4a9d8eb`). It went in before
+`PR-markdown-links` (which still does not exist), alongside `PR-sec-links`; both merges were clean
+(a simulated merge of the stack onto `main` 1e4e33b needed no conflict resolution).
 
 There is no Dart AsciiDoc package, so the converter is ours (`packages/ops_asciidoc_on`): the common
 subset to HTML, drawn by `ops_html`; `include::` is shown as not followed.

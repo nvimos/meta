@@ -22,8 +22,12 @@ be decided for certain.
 
 Change: `openspec/changes/ops-dead-ignore-rules/`.
 
-On branch `PR-dead-ignore-rules` (ops `e48098e`), stacked on `PR-dev-icon`, not merged.
+Merged into `main` (2026-11-30, ops `e48098e`); the follow-up fixes are on `PR-ignore-mark-test-wait`.
 
 ## Notes
 
 - 2026-11-30: merged into `main` (ops `e48098e`), checked by test; the look in the app is left.
+- 2026-11-30: a full test run found the pane's text lagging the dead-line check (a superseded read
+  could leave the old text for a while, and `ignorefile_test` read it too early); fixed on
+  `PR-ignore-mark-test-wait` (ops `31965db`): the text goes up first, the marks follow, and the
+  tests wait for the pane.
