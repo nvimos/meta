@@ -48,6 +48,12 @@ From `todo-ideas.md`, section "ideas october".
 - no code and no pick between theirs and genja-ask yet; that is the next round's question
 - written in a background agent: PR branch `PR-llm-chat-survey` in meta
 
+## Progress
+
+- 2026-11-28: survey written into `backlog/docs/doc-7 - llm-chat-survey.md`, section "Survey
+  2026-11-28" (commit 00d8ad4): 13 plugins, best fits, what codecompanion lacks, ideas to take and
+  to avoid, arguments for theirs versus genja-ask; desk survey only, nothing installed or run
+
 ## Original notes
 
 ```markdown
