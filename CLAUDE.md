@@ -35,7 +35,7 @@ This is only a planning repo: unfinished or uncommitted work shouldn't pile up i
 - Commit a new proposal right away, without asking. The same goes for a new task, and for an edit to
   either.
   - commit straight on `main`, only your own paths
-- Push `main` automatically, without asking, once the changes not yet pushed add up to roughly 80,000
+- Push `main` automatically, without asking, once the changes not yet pushed add up to roughly 8,000
   characters of text.
   - check after committing: `git diff origin/main main | wc -c`
   - this rule is for this repo only; the other repos are pushed when the user asks
