@@ -30,7 +30,7 @@
 - [x] 4.3 web links go to the system (`FileManager.openUrl`); other local files open like the Open
   button
 - [x] 4.4 links show the pointer cursor
-- [ ] 4.5 a link's target as a tooltip (a `TextSpan` has no tooltip of its own; needs a hover
+- [x] 4.5 a link's target as a tooltip (a `TextSpan` has no tooltip of its own; needs a hover
   lookup or a custom link builder)
 
 ## 5. Done
