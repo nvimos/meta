@@ -1,7 +1,7 @@
 # an inspect button in the debug build
 
 Tags: ops, debug
-Status: Proposed, for TASK-203. Not started.
+Status: Needs Test, for TASK-203. Inspect button on PR-inspect-button-clean.
 
 ## Why
 
