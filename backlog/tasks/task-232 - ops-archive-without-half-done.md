@@ -1,7 +1,7 @@
 ---
 id: TASK-232
 title: 'ops: fallback archive does not mark Done before the move'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:

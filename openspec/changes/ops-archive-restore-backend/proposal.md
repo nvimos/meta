@@ -1,7 +1,7 @@
 # a failed archive puts the spec back through the same door that wrote it
 
 Tags: tasks
-Status: To Do, for TASK-237.
+Status: Done, for TASK-237.
 
 ## Why
 

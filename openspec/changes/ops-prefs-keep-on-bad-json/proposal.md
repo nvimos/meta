@@ -1,7 +1,7 @@
 # a bad state file is not treated as empty
 
 Tags: improve-grok47-nov-28
-Status: To Do, for TASK-230.
+Status: Done, for TASK-230.
 
 ## Why
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-228
 title: 'ops: quoted git paths in diffs and hunk patches'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:

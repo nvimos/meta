@@ -1,7 +1,7 @@
 # closing the app does not dispose a notifier that is still being listened to
 
 Tags: improve-grok47-nov-28
-Status: To Do, for TASK-231.
+Status: Done, for TASK-231.
 
 ## Why
 

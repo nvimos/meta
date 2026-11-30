@@ -1,7 +1,7 @@
 # archiving a change does not mark it Done before the move succeeds
 
 Tags: improve-grok47-nov-28
-Status: To Do, for TASK-232.
+Status: Done, for TASK-232.
 
 ## Why
 

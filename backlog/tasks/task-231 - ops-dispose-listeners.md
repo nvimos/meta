@@ -1,7 +1,7 @@
 ---
 id: TASK-231
 title: 'ops: close unsubscribes before it disposes'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:

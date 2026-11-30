@@ -1,7 +1,7 @@
 # quoted paths in diffs and hunk patches
 
 Tags: improve-grok47-nov-28
-Status: To Do, for TASK-228.
+Status: Done, for TASK-228.
 
 ## Why
 

@@ -1,7 +1,7 @@
 ---
 id: TASK-229
 title: 'ops: a refresh must not paint the previous file''s diff'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:

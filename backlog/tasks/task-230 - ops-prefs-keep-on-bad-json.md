@@ -1,7 +1,7 @@
 ---
 id: TASK-230
 title: 'ops: a bad state.json is kept aside, not overwritten'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:

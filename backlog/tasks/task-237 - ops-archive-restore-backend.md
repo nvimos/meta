@@ -1,7 +1,7 @@
 ---
 id: TASK-237
 title: 'ops: a failed archive restores the spec through the backend'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:

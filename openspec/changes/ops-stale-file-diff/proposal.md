@@ -1,7 +1,7 @@
 # a refresh must not paint the previous file's diff
 
 Tags: improve-grok47-nov-28
-Status: To Do, for TASK-229.
+Status: Done, for TASK-229.
 
 ## Why
 
