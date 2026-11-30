@@ -38,6 +38,16 @@ Change: `openspec/changes/bootstrap-and-ci/`.
 - the parser column comes from TASK-212's per-language lists
 - written in a background agent: PR branch `PR-bootstrap-plan` in meta
 
+## Progress
+
+- 2026-11-28: plan written (commit da0bb52): `openspec/changes/bootstrap-and-ci/dependencies.md`
+  (base tools, optional tools, linters, one table per language: executables, Mason packages,
+  parsers, extras) and `design.md` (CI plan: jobs, OS matrix, what can't run in CI); read from the
+  code, nothing installed or run; no scripts yet
+- found on the way: nvim-treesitter `main` wants Neovim 0.12+ and a tree-sitter CLI not from npm,
+  the config says 0.11+ and uses npm's CLI on Windows; `tests/Makefile` uses `pwsh.exe`, so it
+  won't run on Linux as is
+
 ## Original notes
 
 ```markdown
