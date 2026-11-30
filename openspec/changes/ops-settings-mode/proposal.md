@@ -3,6 +3,9 @@
 Status: Open proposal, not decided, not to be implemented yet. There is no backlog task yet; one gets
 made if we go ahead.
 
+Note (2026-11-30): Ops has a Settings mode with tabs now. Not built: deleting the branch after a
+merge, and Ctrl+comma.
+
 ## Why
 
 Ops has a few behaviors that are a matter of taste, and today each one is either hard-wired or hidden in

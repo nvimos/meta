@@ -1,6 +1,7 @@
 # ops own nvim
 
-Status: To Do
+Status: Open proposal, not decided. Written 2026-11-13; since then Ops started on its own opens a
+folder without Neovim, so check what is still wanted.
 
 ## Why
 

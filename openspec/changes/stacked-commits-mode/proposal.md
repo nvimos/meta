@@ -2,6 +2,9 @@
 
 Status: Open proposal, not decided. There is no backlog task yet; one gets made if we go ahead.
 
+Note (2026-11-30): `history-mode` covers merge order, merge next and restack, and the History graph
+shows stacks. Only here: fixing a lower piece, split, reorder, fold, move and drop.
+
 ## Why
 
 Big branches are hard to review and slow to merge. A stack is the usual answer: a chain of small
