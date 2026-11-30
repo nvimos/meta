@@ -30,7 +30,7 @@ changes a file I am editing").
 
 - [x] #1 `read-tree -m -u` from the old to the new base when base is checked out in the main checkout
   (`merge.finish` in the relay)
-- [x] #2 overlapping files are found before anything moves
+- [ ] #2 overlapping files are found before anything moves
 - [x] #3 the four choices on an overlap: stash/apply/pop, discard, move main only, refuse (2026-11-28:
   only refuse is built; the merge commit is kept in the merge worktree; decided the same day: build
   all four)
@@ -42,3 +42,8 @@ changes a file I am editing").
 - [ ] manual: stash, apply, pop with overlapping lines: markers in the file, the stash kept
 - [ ] manual: each of discard, move main only and refuse does what it says
 - [ ] manual: an open buffer on a merged file shows the merged text
+
+## Notes
+
+- 2026-11-30: #2 unticked: an untracked file where the merge adds one, or an edit in a renamed file,
+  is not found; base moves and `read-tree` fails (relay probe; local inferred from code).

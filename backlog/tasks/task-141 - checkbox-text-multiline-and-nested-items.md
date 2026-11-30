@@ -1,7 +1,7 @@
 ---
 id: TASK-141
 title: 'ops: checkbox text on more than one line, and items nested under a checkbox'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-13'
 labels:
@@ -37,19 +37,21 @@ Decide what an item is, then parse it that way. Questions:
 
 ## Acceptance Criteria
 
-- [ ] #1 a checkbox whose text wraps onto indented lines shows all of its text
-- [ ] #2 bullets, numbered steps and nested checkboxes under a checkbox show under it, in order
-- [ ] #3 the checkbox marks (`x`, `.`, `~`, `n`) and the toggle still work on the topic line and on nested
+- [x] #1 a checkbox whose text wraps onto indented lines shows all of its text
+- [x] #2 bullets, numbered steps and nested checkboxes under a checkbox show under it, in order
+- [x] #3 the checkbox marks (`x`, `.`, `~`, `n`) and the toggle still work on the topic line and on nested
   checkboxes
-- [ ] #4 the parser choice is written down in PLAN.md with the reason (tree-sitter or not)
-- [ ] #5 tests cover a wrapped item, a nested list, a nested checkbox and a fenced block under an item
+- [x] #4 the parser choice is written down in PLAN.md with the reason (tree-sitter or not)
+- [x] #5 tests cover a wrapped item, a nested list, a nested checkbox and a fenced block under an item
 
 ## Verify
 
-- [ ] test: a Verify item with `1.` `2.` steps under it shows the steps
-- [ ] test: an Acceptance Criteria item that wraps onto a second line shows both lines
-- [ ] test: tick a nested checkbox; the file changes on that line only
+- [x] test: a Verify item with `1.` `2.` steps under it shows the steps
+- [x] test: an Acceptance Criteria item that wraps onto a second line shows both lines
+- [x] test: tick a nested checkbox; the file changes on that line only
 
 ## Notes
 
 - Do not reformat existing Verify items into topic and steps until this is done: ops would drop the steps.
+
+- 2026-11-30: merged (`PR-ui-debt`, `1b04f88`); checked by test (`test/check_items_test.dart`, `check_row_test.dart`).

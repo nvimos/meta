@@ -1,7 +1,7 @@
 ---
 id: TASK-142
 title: 'ops: the text of every modal is selectable'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-14'
 labels:
@@ -35,16 +35,16 @@ What to build:
 
 ## Acceptance Criteria
 
-- [ ] #1 the title and the text of the discard, merge and archive modals can be selected and copied
-- [ ] #2 the discard, merge and archive questions use one shared confirm modal
-- [ ] #3 the form modals (new task, new change) show selectable text and their fields still work
-- [ ] #4 the buttons of every modal still click (Cancel, the action) and Esc still closes
-- [ ] #5 PLAN.md states the rule for modals
+- [x] #1 the title and the text of the discard, merge and archive modals can be selected and copied
+- [x] #2 the discard, merge and archive questions use one shared confirm modal
+- [x] #3 the form modals (new task, new change) show selectable text and their fields still work
+- [x] #4 the buttons of every modal still click (Cancel, the action) and Esc still closes
+- [x] #5 PLAN.md states the rule for modals
 
 ## Verify
 
-- [ ] test: the title and the text of the confirm modal are selectable (a SelectionArea around them, not the buttons)
-- [ ] test: Cancel returns false and the action returns true, the text being selectable
+- [x] test: the title and the text of the confirm modal are selectable (a SelectionArea around them, not the buttons)
+- [x] test: Cancel returns false and the action returns true, the text being selectable
 - [ ] manual: Changes, discard a hunk; drag over "Discard changes?" and the text below it; Ctrl+C; paste elsewhere shows both
 - [ ] manual: the same drag-and-copy on the merge modal (Pull request) and the archive modal (Tasks)
 - [ ] manual: in the discard modal click Cancel, then discard again and click Discard; both buttons work as before
@@ -55,3 +55,6 @@ What to build:
 
 - the manual steps are for the user to run after the change is in; the work goes on from what they find
 - the error details modal already uses a SelectionArea (`ErrorPane`); keep it as it is
+
+- 2026-11-30: merged (`PR-ui-debt`, `037e41b`); checked by test (`test/confirm_dialog_test.dart`,
+  `modal_text_test.dart`, `dialog_frame_test.dart`). The manual checks are open.

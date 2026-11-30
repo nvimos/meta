@@ -33,7 +33,7 @@ Change: `openspec/changes/merge-beside-checkout/` (sections "A clean merge, with
 - [x] #2 used only when base is not the branch checked out in the main checkout
 - [x] #3 base moved during the merge: nothing saved, Ops offers to rebase head onto the new base, then merge
   (2026-11-28: nothing saved and the error says so; the offer to rebase is not built)
-- [x] #4 `main` checked out in an agent's worktree: that worktree is left alone (the merge is refused
+- [ ] #4 `main` checked out in an agent's worktree: that worktree is left alone (the merge is refused
   and names the worktree)
 
 ## Verify
@@ -42,3 +42,8 @@ Change: `openspec/changes/merge-beside-checkout/` (sections "A clean merge, with
 - [ ] manual: main checkout on another branch: merging into `main` leaves the branch, files and buffers alone
 - [ ] manual: commit to `main` while the merge is running: no merge commit, the offer to merge again appears
 - [ ] manual: accept the offer: head is rebased onto the new `main`, then merged; `main` history is linear
+
+## Notes
+
+- 2026-11-30: #4 unticked after a read of the code: a conflict finish moves base even with base checked
+  out in another worktree, which is left stale (relay probe; local inferred from code).

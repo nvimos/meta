@@ -1,7 +1,7 @@
 ---
 id: TASK-148
 title: 'merge rules in plan.md'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-14'
 labels:
@@ -21,4 +21,8 @@ Change: `openspec/changes/merge-beside-checkout/`.
 
 ## Acceptance Criteria
 
-- [ ] #1 PLAN.md states the merge rules as built
+- [x] #1 PLAN.md states the merge rules as built
+
+## Notes
+
+- 2026-11-30: merged (`PR-ui-debt`, `4f9d453`).

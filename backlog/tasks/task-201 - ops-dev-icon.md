@@ -1,7 +1,7 @@
 ---
 id: TASK-201
 title: 'ops dev icon: a wrench on the debug build''s icon'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-23'
 labels:
@@ -27,3 +27,7 @@ On branch `PR-dev-icon` (ops `9f20ef2`), not merged.
   (checked by build: the Debug exe has the wrench and the Release exe the plain ring; the window and
   the taskbar load `IDI_APP_ICON` from the exe, inferred from `win32_window.cpp`, not tried by hand)
 <!-- AC:END -->
+
+## Notes
+
+- 2026-11-30: merged (`PR-dev-icon`, `9f20ef2`); the window and taskbar look is open.
