@@ -13,6 +13,8 @@ dependencies:
   - TASK-154
   - TASK-156
 ordinal: 159000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-161
 title: 'read-only local mode integration'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -40,4 +40,4 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] test: a temp repo drives all three modes through LocalBackend
 - [x] test: the Neovim backend still passes its mode tests
-- [ ] manual: open a real checkout locally and compare the list to `git status`
+- [x] manual: open a real checkout locally and compare the list to `git status`

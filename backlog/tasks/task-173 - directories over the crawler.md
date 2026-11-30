@@ -13,6 +13,8 @@ dependencies:
   - TASK-171
   - TASK-172
 ordinal: 173000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description

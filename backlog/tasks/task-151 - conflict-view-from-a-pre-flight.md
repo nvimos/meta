@@ -11,6 +11,8 @@ dependencies:
   - TASK-146
   - TASK-150
 ordinal: 151000
+milestone: resolve-conflict
+milestone_id: m-2
 ---
 
 ## Description

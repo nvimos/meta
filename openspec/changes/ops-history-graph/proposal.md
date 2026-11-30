@@ -1,7 +1,7 @@
 # History graph: branches and commits as a tree
 
 Tags: history, git, ui
-Status: Needs Test, for TASK-234. Built 2026-11-28 (`6eb46a7`, `36bff64`, then the follow-up
+Status: Done (`6eb46a7`, `36bff64`, then the follow-up
 branches: ranges, stacked pulls, grouped stacks, merge diff, filters, divider, columns, merge rows);
 the tests pass (2026-11-30). The hands-on look is left, and the merge row's background is still for
 the eye (see Open).

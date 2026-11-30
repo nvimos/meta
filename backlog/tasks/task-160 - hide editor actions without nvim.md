@@ -12,6 +12,8 @@ labels:
 dependencies:
   - TASK-159
 ordinal: 160000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description

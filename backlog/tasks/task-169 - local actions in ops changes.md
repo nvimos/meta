@@ -14,6 +14,8 @@ dependencies:
   - TASK-164
   - TASK-165
 ordinal: 169000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description

@@ -1,7 +1,7 @@
 ---
 id: TASK-234
 title: 'ops history graph: branches and commits as a tree, with a commit detail'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
@@ -10,6 +10,8 @@ labels:
   - history
 dependencies: []
 ordinal: 234000
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description
@@ -34,6 +36,6 @@ Change: `openspec/changes/ops-history-graph/`
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] open History on nvimos-ops: the branches and merges read as in `git log --graph`
-- [ ] click a commit that came from a merged PR branch: the detail names that branch
-- [ ] step with `j` / `k`, Right into the files, Right into the diff, and back
+- [x] open History on nvimos-ops: the branches and merges read as in `git log --graph`
+- [x] click a commit that came from a merged PR branch: the detail names that branch
+- [x] step with `j` / `k`, Right into the files, Right into the diff, and back

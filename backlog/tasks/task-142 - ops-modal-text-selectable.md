@@ -45,8 +45,8 @@ What to build:
 
 - [x] test: the title and the text of the confirm modal are selectable (a SelectionArea around them, not the buttons)
 - [x] test: Cancel returns false and the action returns true, the text being selectable
-- [ ] manual: Changes, discard a hunk; drag over "Discard changes?" and the text below it; Ctrl+C; paste elsewhere shows both
-- [ ] manual: the same drag-and-copy on the merge modal (Pull request) and the archive modal (Tasks)
+- [.] manual: Changes, discard a hunk; drag over "Discard changes?" and the text below it; Ctrl+C; paste elsewhere shows both
+- [.] manual: the same drag-and-copy on the merge modal (Pull request) and the archive modal (Tasks)
 - [ ] manual: in the discard modal click Cancel, then discard again and click Discard; both buttons work as before
 - [ ] manual: New task and New change: type in the field, then select the dialog's own text; neither disturbs the other
 - [ ] manual: Esc closes each modal

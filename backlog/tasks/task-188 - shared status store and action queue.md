@@ -1,7 +1,7 @@
 ---
 id: TASK-188
 title: 'shared status store and action queue'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
