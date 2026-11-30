@@ -9,13 +9,13 @@
 - [x] 1.2 one `ShellLauncher` seam over `ShellExecuteW`; remove every `cmd /c start` in
   `nvim_launcher.dart`, `repos.dart`, `editors.dart` and `terminals.dart`; a test with a folder named
   `a & b` starts only the editor
-- [ ] 1.3 one `GitCommand` builder shared by `Repo` and `LocalBackend._git`: `core.fsmonitor=false`,
+- [x] 1.3 one `GitCommand` builder shared by `Repo` and `LocalBackend._git`: `core.fsmonitor=false`,
   `core.pager=cat`, `core.editor=false`, `sequence.editor=false`, `GIT_TERMINAL_PROMPT=0`,
   `--no-textconv` on patches; route the remaining `GitDir.runCommand` calls through it
-- [ ] 1.4 write-op preflight: parse `git config --local --list -z`; refuse `add`, `commit`, `checkout`,
+- [x] 1.4 write-op preflight: parse `git config --local --list -z`; refuse `add`, `commit`, `checkout`,
   `merge` and `rebase` when `filter.*.clean|smudge|process`, `core.fsmonitor`, `core.hooksPath`,
   `core.sshCommand` or `credential.helper` is set; the notice names the key
-- [ ] 1.5 no hooks from the app: `core.hooksPath` to an empty temp dir, `--no-verify` on commit; a
+- [x] 1.5 no hooks from the app: `core.hooksPath` to an empty temp dir, `--no-verify` on commit; a
   repo with hooks gets one notice, with "commit in Neovim or a terminal" as the way to run them
 - [ ] 1.6 `resolveInside(root, path)` with link resolution and a case-insensitive Windows compare;
   use it for task files, ignore files, discard, rename and the relay's `repo.path()`
