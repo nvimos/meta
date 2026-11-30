@@ -1,7 +1,7 @@
 # tooltips without orphan accessibility nodes
 
 Tags: accessibility, ui
-Status: In progress, for TASK-199.
+Status: Needs Test, for TASK-199. The `make live` check (4.2) is left.
 
 ## Why
 

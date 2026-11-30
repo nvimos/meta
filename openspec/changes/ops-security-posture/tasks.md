@@ -2,11 +2,11 @@
 
 ## 1. Build
 
-- [ ] 1.1 link classification: `classifyLink(href)` allows `http`, `https`, `mailto`; every other
+- [x] 1.1 link classification: `classifyLink(href)` allows `http`, `https`, `mailto`; every other
   scheme is text plus Copy; `file:` and local paths stay in the preview; UNC is refused; tests for
   `ms-msdt:`, `search-ms:`, `smb:`, `javascript:`, `data:`, `file://server/share`,
   `\\server\share`, `C:\…`, `..\..\…`, control characters and a fragment
-- [ ] 1.2 one `ShellLauncher` seam over `ShellExecuteW`; remove every `cmd /c start` in
+- [x] 1.2 one `ShellLauncher` seam over `ShellExecuteW`; remove every `cmd /c start` in
   `nvim_launcher.dart`, `repos.dart`, `editors.dart` and `terminals.dart`; a test with a folder named
   `a & b` starts only the editor
 - [ ] 1.3 one `GitCommand` builder shared by `Repo` and `LocalBackend._git`: `core.fsmonitor=false`,

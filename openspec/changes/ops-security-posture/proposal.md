@@ -1,7 +1,7 @@
 # Untrusted repositories: the security posture
 
 Tags: security, ops
-Status: Proposed, for TASK-205. The P0 fixes below are in scope; the remaining findings are
+Status: In Progress, for TASK-205. The P0 fixes below are in scope; the remaining findings are
 follow-ups named at the end.
 
 ## Why
@@ -126,7 +126,8 @@ turns into S3.
   or with a direct `Process.start` plus `CREATE_NEW_CONSOLE` for console programs. On macOS and Linux
   the same `ShellLauncher` wraps `open` and `xdg-open`; the allowlist and the no-shell rule are
   identical, and the UNC refusal is Windows-only.
-- A `.cmd`/`.bat` shim is opened with ShellExecute, which handles the association without a shell.
+- A `.cmd`/`.bat` shim opened with ShellExecute still runs through `cmd` (checked 2026-11-30), so
+  an argument or path holding metacharacters is refused.
 - If any `cmd` use survives, quote and reject `& | ^ < > ( ) % ! "` in the argument it carries. A
   test uses a folder named `a & b` and asserts that only Neovim starts.
 

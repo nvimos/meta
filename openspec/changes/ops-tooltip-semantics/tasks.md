@@ -15,7 +15,7 @@
   (found by `traversalChildIdentifier`; the bubble node has no label)
 - [x] 2.2 call it from the view tests that show tooltips: Add and Ignore, Repos, Ignore dialog and
   pane, Settings, Log, rev picker, status bar, preview pane, merge actions, commit message, Tasks
-- [ ] 2.3 cover the rest: Directories, network dialog, checkout dialog, Help (place the call where
+- [x] 2.3 cover the rest: Directories, network dialog, checkout dialog, Help (place the call where
   tooltips are on screen), Pull request and Changes with data
 - [x] 2.4 fix `_SideTab` in Add and Ignore (`Semantics(container: true)`), so its test passes
 

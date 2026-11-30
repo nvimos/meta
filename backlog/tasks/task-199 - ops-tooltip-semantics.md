@@ -1,7 +1,7 @@
 ---
 id: TASK-199
 title: 'ops tooltip semantics: no orphan accessibility nodes from nested tooltips'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-20'
 labels:
@@ -20,7 +20,11 @@ Change: `openspec/changes/ops-tooltip-semantics/`
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 the cause is found and reproduced in a widget test
-- [ ] #2 a test helper shows every tooltip of a screen and fails on an orphan overlay node; the view tests of every mode call it
+- [x] #2 a test helper shows every tooltip of a screen and fails on an orphan overlay node; the view tests of every mode call it
 - [x] #3 similar problems in the code are looked for and listed in the proposal
 - [ ] #4 what the helper finds is fixed; a `make live` run shows no `Failed to update ui::AXTree` while hovering tooltips
 <!-- AC:END -->
+
+## Notes
+
+- 2026-11-30: 2.3 merged (ops `976568f`), checked by test. #4 waits for the `make live` run (4.2).

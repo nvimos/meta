@@ -28,3 +28,9 @@ Change: `openspec/changes/ops-snappy-ui-checks/`
 - [x] #4 `make snappy-app` measures frame timings in the real app in profile mode
 - [x] #5 a cursor move rebuilds only the list rows and the detail panel
 <!-- AC:END -->
+
+## Notes
+
+- 2026-11-30: 2.1 done (ops `976568f`): the old checks passed with per-read getters put back, so a check
+  was added that fails on them. 2.2: two green runs of the 17 covering files, not of the whole
+  `make test`, so the box stays open. 2.5 is hands-on.
