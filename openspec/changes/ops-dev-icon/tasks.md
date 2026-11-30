@@ -10,7 +10,9 @@
 
 - [x] 2.1 `make icon` writes `app_icon_dev.ico` too (`tool/icon.ps1 -Svg ... -Out ...`)
 - [x] 2.2 `Runner.rc` picks `app_icon_dev.ico` under `_DEBUG`
-- [ ] 2.3 one debug and one release build: the wrench only on the debug exe, its window and taskbar
-  (the exe icons compared on 2026-11-30: the debug exe has the wrench, the release exe the plain ring;
-  the resource script does see `_DEBUG`, the `FILEFLAGS` branch proves it. The window and the taskbar
-  load `IDI_APP_ICON` from the exe, so they follow; not tried by hand yet)
+- [x] 2.3 one debug and one release build: the wrench only on the debug exe, its window and taskbar
+  (2026-11-30: the exe icons were compared, and then a fresh Debug and a fresh Release build from
+  `main` were started and the icon each window registers read with `GetClassLongPtr(GCL_HICON)` —
+  the same HICON Windows draws in the title bar, the taskbar and Alt+Tab. Debug: the ring with the
+  wrench; Release: the plain ring. No screenshot was needed, and neither window set its own icon
+  with `WM_GETICON`, so both come from `IDI_APP_ICON` in the exe as `make icon` left it)

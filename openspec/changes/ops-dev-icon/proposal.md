@@ -1,9 +1,10 @@
 # a wrench on the dev build's icon
 
 Tags: ops, build
-Status: Needs Test, for TASK-201. Merged into `main` from `PR-dev-icon` (ops `9f20ef2`):
-the art, `make icon` and the `_DEBUG` pick are in; a debug and a release exe were compared, the
-window and taskbar are left for the hands-on pass (2.3).
+Status: Done, for TASK-201. Merged into `main` from `PR-dev-icon` (ops `9f20ef2`): the art,
+`make icon` and the `_DEBUG` pick are in. 2026-11-30: a fresh Debug build from `main` registers the
+wrench icon as its window's icon and a fresh Release build the plain ring (read from the running
+window, `GCL_HICON`, no screenshot), so the title bar, taskbar and Alt+Tab follow.
 
 ## Why
 
