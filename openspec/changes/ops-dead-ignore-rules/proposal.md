@@ -1,7 +1,9 @@
 # mark dead ignore rules
 
 Tags: integrate-purrage
-Status: Draft, for TASK-193. Follows `ops-ignore-pane`.
+Status: In Progress, for TASK-193. Built on branch `PR-dead-ignore-rules` (ops `e48098e`), stacked
+on `PR-dev-icon`, not merged. The shapes and the panes are tested; 2.2, the look in the app, is left
+for the hands-on pass.
 
 ## Why
 
@@ -25,14 +27,21 @@ The lines pane marks the dead lines (muted, struck through) with a tooltip sayin
   `.gitignore` above: "git never looks inside build/, so this cannot re-include anything"
 - a negation that re-includes nothing because no earlier rule excludes it: "nothing above
   excludes this"
-- a duplicate of an earlier line in the same file: "the same rule is on line 4"
+- a duplicate of an earlier line in the same file: "the same rule is on line 4" (when no rule between
+  the two could change what the second one does: a repeated exclusion with only exclusions between
+  is dead, a negation with an exclusion between is not)
 
 Only the shapes that can be decided with certainty are marked; a rule the check cannot decide is
-left alone, never marked wrongly.
+left alone, never marked wrongly. A folder counts as excluded only when the last rule that matches
+it, in the order git reads them, is an exclusion: `build/` then `!build/` brings the folder back,
+and then a negation inside it can act.
 
 ## Cost
 
 - No git call: the check works on the rules the pane already read, in memory.
+- The pane reads the `.gitignore` files above the selected one and `.git/info/exclude` with it, once
+  per read of a file (a few small files); a file of those it cannot read means no marks at all,
+  because the check could not prove them.
 - It runs when a file is read or edited, not per frame or per cursor move: a few hundred lines at
   most, cheap.
 - The work is in the matching: a negation against the folder rules above it. Literal folders

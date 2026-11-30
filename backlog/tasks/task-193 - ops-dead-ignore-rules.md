@@ -1,7 +1,7 @@
 ---
 id: TASK-193
 title: 'Mark dead ignore rules in the Ignore panes'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-11-19'
 labels:
@@ -21,3 +21,5 @@ a duplicate line. In memory over the rules the pane already read, no git call; o
 be decided for certain.
 
 Change: `openspec/changes/ops-dead-ignore-rules/`.
+
+On branch `PR-dead-ignore-rules` (ops `e48098e`), stacked on `PR-dev-icon`, not merged.
