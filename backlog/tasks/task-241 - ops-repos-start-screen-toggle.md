@@ -1,0 +1,50 @@
+---
+id: TASK-241
+title: 'ops Repos: Esc toggles between the repo list and the start screen, with keyboard navigation'
+status: To Do
+assignee: []
+created_date: '2026-12-01'
+labels:
+  - ops
+  - frontend
+  - repos
+  - keyboard
+dependencies: []
+ordinal: 241000
+---
+
+## Description
+
+ops: once a repository is open there is no way back to the start screen (recent folders and
+addresses, open folder, Connect to Neovim). In the Repos mode Esc toggles between the repo list and
+that screen, and the screen works from the keyboard.
+
+- showing the screen keeps the current session connected
+- picking a recent entry, opening a folder or connecting replaces the session and lands on the new
+  repo list
+- a failed connection stays on the screen with the error (the old session is already dropped)
+- the existing Esc steps come first: leave the filter, clear the filter text, then toggle
+- leaving the Repos mode and coming back shows the list
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Esc on the repo list (empty filter) shows the start screen in the Repos pane, the session
+      stays connected
+- [ ] #2 Esc on the start screen, also from a text field, returns to the repo list with the same
+      cursor
+- [ ] #3 Up / Down (and the other motion keys) move through the Recent rows, Enter opens the one
+      under the cursor
+- [ ] #4 Tab / Shift+Tab visit every stop of the screen and the mode rail; the fields and buttons
+      work from the keyboard
+- [ ] #5 connecting and Start Neovim work from the screen while a session is open
+- [ ] #6 `PLAN.md`, the Help key table and tests cover the keys
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] open a repo, Repos mode, Esc to the start screen and Esc back: same cursor
+- [ ] pick a recent folder with the keyboard only
+- [ ] connect to a Neovim from the screen while a local folder is open
+- [ ] an address nobody listens on: the error shows, a recent entry reopens the old repo
