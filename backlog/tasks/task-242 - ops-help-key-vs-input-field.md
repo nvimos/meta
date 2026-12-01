@@ -1,7 +1,7 @@
 ---
 id: TASK-242
 title: 'ops keys: the question mark opens Help where / focuses an input field'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-01'
 labels:
@@ -23,10 +23,10 @@ field too instead of opening Help. `?` opens Help in every mode; plain `/` keeps
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `?` from a list or pane opens Help in every mode, also where `/` focuses a field
-- [ ] #2 `?` in an empty search or filter field opens Help; `?` again goes back to that field
-- [ ] #3 `/` still focuses the field; the commit message and filled fields type `?`
-- [ ] #4 tests cover each mode with a `/` field; `PLAN.md` and the Help key table agree
+- [x] #1 `?` from a list or pane opens Help in every mode, also where `/` focuses a field
+- [x] #2 `?` in an empty search or filter field opens Help; `?` again goes back to that field
+- [x] #3 `/` still focuses the field; the commit message and filled fields type `?`
+- [x] #4 tests cover each mode with a `/` field; `PLAN.md` and the Help key table agree
 <!-- AC:END -->
 
 ## Verify
