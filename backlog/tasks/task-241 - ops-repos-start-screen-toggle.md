@@ -1,7 +1,7 @@
 ---
 id: TASK-241
 title: 'ops Repos: Esc toggles between the repo list and the start screen, with keyboard navigation'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-01'
 labels:
@@ -28,16 +28,16 @@ that screen, and the screen works from the keyboard.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Esc on the repo list (empty filter) shows the start screen in the Repos pane, the session
+- [x] #1 Esc on the repo list (empty filter) shows the start screen in the Repos pane, the session
       stays connected
-- [ ] #2 Esc on the start screen, also from a text field, returns to the repo list with the same
+- [x] #2 Esc on the start screen, also from a text field, returns to the repo list with the same
       cursor
-- [ ] #3 Up / Down (and the other motion keys) move through the Recent rows, Enter opens the one
+- [x] #3 Up / Down (and the other motion keys) move through the Recent rows, Enter opens the one
       under the cursor
-- [ ] #4 Tab / Shift+Tab visit every stop of the screen and the mode rail; the fields and buttons
+- [x] #4 Tab / Shift+Tab visit every stop of the screen and the mode rail; the fields and buttons
       work from the keyboard
-- [ ] #5 connecting and Start Neovim work from the screen while a session is open
-- [ ] #6 `PLAN.md`, the Help key table and tests cover the keys
+- [x] #5 connecting and Start Neovim work from the screen while a session is open
+- [x] #6 `PLAN.md`, the Help key table and tests cover the keys
 <!-- AC:END -->
 
 ## Verify
