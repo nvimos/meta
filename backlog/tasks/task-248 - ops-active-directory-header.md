@@ -1,7 +1,7 @@
 ---
 id: TASK-248
 title: 'ops: an Active Directory header across the top, right of the rail'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -28,10 +28,10 @@ PLAN.md (the shell, the status bar) describes it in the same commit as the code.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the five modes show the header at the top, right of the rail, the full width of the mode area
-- [ ] #2 it shows the Active Directory and the current branch, and follows a branch switch or a new directory
-- [ ] #3 the status bar no longer shows the directory and the branch
-- [ ] #4 one widget serves every mode; Tasks, Repos, Settings and Help have none
+- [x] #1 the five modes show the header at the top, right of the rail, the full width of the mode area
+- [x] #2 it shows the Active Directory and the current branch, and follows a branch switch or a new directory
+- [x] #3 the status bar no longer shows the directory and the branch
+- [x] #4 one widget serves every mode; Tasks, Repos, Settings and Help have none
 <!-- AC:END -->
 
 ## Verify
