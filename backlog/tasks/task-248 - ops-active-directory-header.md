@@ -7,6 +7,8 @@ created_date: '2026-12-02'
 labels:
   - ops
   - frontend
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 248000
 ---
@@ -25,6 +27,8 @@ strip at the top of the window, right of the mode rail, across the whole rest of
 - the other modes (Tasks, Repos, Settings, Help) have no header
 
 PLAN.md (the shell, the status bar) describes it in the same commit as the code.
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->

@@ -7,6 +7,8 @@ created_date: '2026-12-02'
 labels:
   - ops
   - frontend
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 246000
 ---
@@ -17,6 +19,8 @@ ops, Changes mode: today the selection follows a file that is staged or unstaged
 (`ChangesState._followMove`). So when I am at the top of CHANGES, hover the first file and click its
 add button, the file goes to STAGED and the diff (Unified or Split) still shows it, while the row I
 am looking at in CHANGES is now the next file. I want to keep working down the list I am in.
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 New behavior: when the file that moves is the selected one, the selection stays in the list it left
 and goes to the file that took its place (the next one in the order shown), or to the one above when

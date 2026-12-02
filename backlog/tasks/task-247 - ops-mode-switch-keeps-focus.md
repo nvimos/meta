@@ -8,6 +8,8 @@ labels:
   - ops
   - frontend
   - keys
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 247000
 ---
@@ -21,6 +23,8 @@ the mode that is shown.
 
 Follows TASK-181 (final mode rail and keys), where the rail and its keys were settled, and the
 OpenSpec change `ops-back-at-start` (Alt steps are not back places; unchanged here).
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 What I want:
 
