@@ -1,0 +1,3 @@
+{"seq":0,"startMs":0,"endMs":20000,"forced":true,"raw":"","normalized":"","skipped":"silence"}
+{"seq":1,"startMs":19600,"endMs":39600,"forced":true,"raw":"","normalized":"","skipped":"silence"}
+{"seq":2,"startMs":39200,"endMs":48880,"forced":false,"raw":"","normalized":"","skipped":"silence"}

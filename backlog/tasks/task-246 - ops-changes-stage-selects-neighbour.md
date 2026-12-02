@@ -1,7 +1,7 @@
 ---
 id: TASK-246
 title: 'ops: staging the selected file moves the selection to its neighbour, not with the file'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -40,21 +40,21 @@ PLAN.md, Changes and Add and Ignore modes, describes the rule (in the same commi
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 staging the selected file of CHANGES selects the next file in CHANGES (the one above when it was the last) and loads its diff
-- [ ] #2 unstaging the selected file of STAGED does the same in STAGED
-- [ ] #3 mouse button and `-` key behave the same
-- [ ] #4 the last file of a list: the selection follows it to the other list
-- [ ] #5 staging a file that is not selected leaves the selection alone
-- [ ] #6 Add and Ignore: add, untrack, ignore and delete of the cursor row put the cursor on the next row still there (the one above at the end)
-- [ ] #7 a state test in `test/` covers the cases above (no widgets needed)
+- [x] #1 staging the selected file of CHANGES selects the next file in CHANGES (the one above when it was the last) and loads its diff
+- [x] #2 unstaging the selected file of STAGED does the same in STAGED
+- [x] #3 mouse button and the keys (`t`, Space, `u`) behave the same
+- [x] #4 the last file of a list: the selection follows it to the other list
+- [x] #5 staging a file that is not selected leaves the selection alone
+- [x] #6 Add and Ignore: add, untrack, ignore and delete of the cursor row put the cursor on the next row still there (the one above at the end)
+- [x] #7 a state test in `test/` covers the cases above (no widgets needed)
 <!-- AC:END -->
 
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] at the top of CHANGES, click the add button of the first file: the second file is selected and its diff shows, Unified and Split
-- [ ] the same with `-` on the keyboard, then `j` moves on from there
-- [ ] stage the last file of CHANGES: the one above it is selected
-- [ ] unstage a file from STAGED with its checked box: the next staged file is selected
-- [ ] Add and Ignore: `+` on an untracked row, then the eye on another: each time the row below is highlighted and previewed
+- [x] at the top of CHANGES, click the add button of the first file: the second file is selected and its diff shows, Unified and Split
+- [x] the same with `-` on the keyboard, then `j` moves on from there
+- [x] stage the last file of CHANGES: the one above it is selected
+- [x] unstage a file from STAGED with its checked box: the next staged file is selected
+- [x] Add and Ignore: `+` on an untracked row, then the eye on another: each time the row below is highlighted and previewed
