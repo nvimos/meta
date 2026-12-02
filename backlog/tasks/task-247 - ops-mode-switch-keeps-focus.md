@@ -1,0 +1,58 @@
+---
+id: TASK-247
+title: 'ops: a mode switch gives the keys to the mode, where they were when it was left'
+status: To Do
+assignee: []
+created_date: '2026-12-02'
+labels:
+  - ops
+  - frontend
+  - keys
+dependencies: []
+ordinal: 247000
+---
+
+## Description
+
+ops: today Alt+[ / Alt+] (and Alt+1..9) switch the mode and put the keyboard on the mode rail
+(commit `6c62a75` in nvimos-ops, "Alt switches leave the rail focused"). Up / Down then walk the rail,
+not the mode. I switch modes with Alt+[ / Alt+], and the next plain key should already act inside
+the mode that is shown.
+
+Follows TASK-181 (final mode rail and keys), where the rail and its keys were settled, and the
+OpenSpec change `ops-back-at-start` (Alt steps are not back places; unchanged here).
+
+What I want:
+
+- after a mode switch the keyboard is in the mode, not on the rail: the pane right of the rail (the
+  mode's first list or pane) on the first visit
+- each mode remembers where the keyboard was when I left it: the pane or field and the item in it.
+  Example: in Add and Ignore on the third row, Alt+] to History, move around there, Alt+[ back: the
+  keyboard is on the third row of Add and Ignore again (or whatever row I left)
+- the same for every mode and every way of switching (Alt+[ / Alt+], Alt+1..9, a rail click, the
+  wheel over the rail); the rail is still one Tab stop and Left from a leftmost list still reaches it
+- a remembered element that is gone (the row's file was committed, a field that is hidden now): the
+  mode's own fallback, the nearest item in that list, else its first pane
+- the `?` / Help return already remembers "the mode and the element that had the keyboard"
+  (`_beforeHelp` in `lib/ui/shell.dart`); one mechanism should serve both
+
+PLAN.md (the mode rail, Keys) and Help describe the new behavior in the same commit as the code.
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 Alt+[ / Alt+] and Alt+1..9 leave the keyboard in the shown mode, not on the rail
+- [ ] #2 the first visit to a mode focuses its first pane right of the rail
+- [ ] #3 coming back to a mode puts the keyboard on the pane and item it had when the mode was left, in every mode
+- [ ] #4 a remembered item that is gone falls back to the nearest item, else the mode's first pane
+- [ ] #5 the rail stays reachable (Tab, Left from a leftmost list) and Help's `?` return keeps working
+- [ ] #6 a widget test switches away and back in each mode and checks the focused element and item
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] Alt+] from Changes to Add and Ignore, then `j`: the list moves, not the rail
+- [ ] Add and Ignore on the third row, Alt+] to History, move there, Alt+[ back: the third row has the keyboard
+- [ ] Changes with the keyboard in the diff, switch away and back: the diff has it again
+- [ ] a rail click into a mode, then `j`: it moves in the mode
