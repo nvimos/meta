@@ -1,7 +1,7 @@
 ---
 id: TASK-248
 title: 'ops: an Active Directory header across the top, right of the rail'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -40,4 +40,4 @@ Hands-on checks, kept apart from the build steps.
 
 - [x] Changes, Pull request, Add and Ignore, History, Log: the header shows the directory and branch at the top
 - [x] switch the branch in Changes: the header follows at once
-- [ ] the status bar has no directory or branch any more
+- [x] the status bar has no directory or branch any more
