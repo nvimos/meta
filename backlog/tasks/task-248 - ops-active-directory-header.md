@@ -38,6 +38,6 @@ PLAN.md (the shell, the status bar) describes it in the same commit as the code.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Changes, Pull request, Add and Ignore, History, Log: the header shows the directory and branch at the top
-- [ ] switch the branch in Changes: the header follows at once
+- [x] Changes, Pull request, Add and Ignore, History, Log: the header shows the directory and branch at the top
+- [x] switch the branch in Changes: the header follows at once
 - [ ] the status bar has no directory or branch any more
