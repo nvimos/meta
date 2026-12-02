@@ -1,7 +1,7 @@
 ---
 id: TASK-246
 title: 'ops: staging the selected file moves the selection to its neighbour, not with the file'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -31,7 +31,12 @@ it was the last. The diff shows that file, and the keyboard stays on that list.
 - the click is optimistic: the selection and the diff request move at once, not after git answers;
   the refresh keeps it, or puts the file back if staging failed
 
-PLAN.md, Changes mode, describes the rule (in the same commit as the code).
+The same in Add and Ignore (one list in sections): when add, untrack, ignore or delete takes the
+cursor row out of its place, the cursor and the highlight go to the next row still there, else the
+one above, and the preview shows it; with no other row left the cursor follows the file to its new
+section. Not in Pull request: its files don't move.
+
+PLAN.md, Changes and Add and Ignore modes, describes the rule (in the same commit as the code).
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
@@ -40,7 +45,8 @@ PLAN.md, Changes mode, describes the rule (in the same commit as the code).
 - [ ] #3 mouse button and `-` key behave the same
 - [ ] #4 the last file of a list: the selection follows it to the other list
 - [ ] #5 staging a file that is not selected leaves the selection alone
-- [ ] #6 a state test in `test/` covers the cases above (no widgets needed)
+- [ ] #6 Add and Ignore: add, untrack, ignore and delete of the cursor row put the cursor on the next row still there (the one above at the end)
+- [ ] #7 a state test in `test/` covers the cases above (no widgets needed)
 <!-- AC:END -->
 
 ## Verify
@@ -51,3 +57,4 @@ Hands-on checks, kept apart from the build steps.
 - [ ] the same with `-` on the keyboard, then `j` moves on from there
 - [ ] stage the last file of CHANGES: the one above it is selected
 - [ ] unstage a file from STAGED with its checked box: the next staged file is selected
+- [ ] Add and Ignore: `+` on an untracked row, then the eye on another: each time the row below is highlighted and previewed
