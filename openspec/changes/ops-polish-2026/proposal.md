@@ -1,7 +1,7 @@
 # ops: polish 2026
 
 Tags: ops, ui, performance
-Status: In Progress (backlog TASK-241 to TASK-248, TASK-250)
+Status: In Progress (backlog TASK-241 to TASK-248, TASK-250, TASK-251)
 Milestone: release26
 Milestone-Id: m-0
 
@@ -23,6 +23,8 @@ release, so what is done and what is left reads in one place.
 - TASK-248: the Active Directory header across the top, right of the rail (Done)
 - TASK-250: the repository watcher skips what git ignores, and History reloads only when the
   history moved (Needs Test)
+- TASK-251: the home folder stays snappy: Add and Ignore moves, status refreshes, a profile run on
+  it (To Do)
 
 ## TASK-250: a busy folder makes Ops reload all the time
 
