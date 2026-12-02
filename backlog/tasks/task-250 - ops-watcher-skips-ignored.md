@@ -1,7 +1,7 @@
 ---
 id: TASK-250
 title: 'ops: the repository watcher skips what git ignores; History reloads only when history moved'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -42,6 +42,6 @@ PLAN.md (the watcher, History) describes it in the same commit as the code.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] open the home folder, stay in History for a minute: the refresh indicator stays still
-- [ ] edit a tracked file there: Changes shows it, History doesn't reload
-- [ ] commit in a terminal: History shows the new commit
+- [x] open the home folder, stay in History for a minute: the refresh indicator stays still
+- [x] edit a tracked file there: Changes shows it, History doesn't reload (Changes caught up only once the Ops window got focus, 2026-12-02; status on home takes ~3 s)
+- [x] commit in a terminal: History shows the new commit

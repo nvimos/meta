@@ -22,7 +22,7 @@ release, so what is done and what is left reads in one place.
 - TASK-247: a mode switch gives the keys to the mode, where they were when it was left (Needs Test)
 - TASK-248: the Active Directory header across the top, right of the rail (Done)
 - TASK-250: the repository watcher skips what git ignores, and History reloads only when the
-  history moved (Needs Test)
+  history moved (Done)
 - TASK-251: the home folder stays snappy: Add and Ignore moves, status refreshes, a profile run on
   it (In Progress)
 - TASK-252: snappy checks for Changes, Add and Ignore and Pull request on a randomized file-list
