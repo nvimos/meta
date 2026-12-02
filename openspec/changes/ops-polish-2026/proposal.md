@@ -1,7 +1,7 @@
 # ops: polish 2026
 
 Tags: ops, ui, performance
-Status: In Progress (backlog TASK-241 to TASK-248, TASK-250, TASK-251)
+Status: In Progress (backlog TASK-241 to TASK-248, TASK-250 to TASK-252)
 Milestone: release26
 Milestone-Id: m-0
 
@@ -25,6 +25,8 @@ release, so what is done and what is left reads in one place.
   history moved (Needs Test)
 - TASK-251: the home folder stays snappy: Add and Ignore moves, status refreshes, a profile run on
   it (To Do)
+- TASK-252: snappy checks for Changes, Add and Ignore and Pull request on a randomized file-list
+  fixture (In Progress); a long-history fixture for History comes later
 
 ## TASK-250: a busy folder makes Ops reload all the time
 
