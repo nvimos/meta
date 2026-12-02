@@ -22,7 +22,7 @@ release, so what is done and what is left reads in one place.
 - TASK-247: a mode switch gives the keys to the mode, where they were when it was left (Needs Test)
 - TASK-248: the Active Directory header across the top, right of the rail (Done)
 - TASK-250: the repository watcher skips what git ignores, and History reloads only when the
-  history moved (To Do)
+  history moved (Needs Test)
 
 ## TASK-250: a busy folder makes Ops reload all the time
 

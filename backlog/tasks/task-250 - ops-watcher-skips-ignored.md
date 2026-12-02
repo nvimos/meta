@@ -1,7 +1,7 @@
 ---
 id: TASK-250
 title: 'ops: the repository watcher skips what git ignores; History reloads only when history moved'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -31,11 +31,11 @@ PLAN.md (the watcher, History) describes it in the same commit as the code.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 History and Pull request reload on a ref or index change, not on a working-tree write
-- [ ] #2 a write in a folder git ignores raises no event; a write in a tracked or untracked, not ignored file still does
-- [ ] #3 the ignore check is cached (no git call per event) and follows an edited `.gitignore`
-- [ ] #4 a burst of only ignored or quiet paths raises nothing
-- [ ] #5 tests drive the watcher with ignored and plain paths, and History with a paths-only event
+- [x] #1 History and Pull request reload on a ref or index change, not on a working-tree write
+- [x] #2 a write in a folder git ignores raises no event; a write in a tracked or untracked, not ignored file still does
+- [x] #3 the ignore check is cached (no git call per event) and follows an edited `.gitignore`
+- [x] #4 a burst of only ignored or quiet paths raises nothing
+- [x] #5 tests drive the watcher with ignored and plain paths, and History with a paths-only event
 <!-- AC:END -->
 
 ## Verify
