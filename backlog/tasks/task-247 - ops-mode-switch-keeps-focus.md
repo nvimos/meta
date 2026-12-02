@@ -42,7 +42,7 @@ PLAN.md (the mode rail, Keys) and Help describe the new behavior in the same com
 <!-- AC:BEGIN -->
 - [x] #1 Alt+[ / Alt+] and Alt+1..9 leave the keyboard in the shown mode, not on the rail
 - [x] #2 the first visit to a mode focuses its first pane right of the rail
-- [ ] #3 coming back to a mode puts the keyboard on the pane and item it had when the mode was left, in every mode
+- [x] #3 coming back to a mode puts the keyboard on the pane and item it had when the mode was left, in every mode
 - [ ] #4 a remembered item that is gone falls back to the nearest item, else the mode's first pane
 - [x] #5 the rail stays reachable (Tab, Left from a leftmost list) and Help's `?` return keeps working
 - [x] #6 a widget test switches away and back in each mode and checks the focused element and item
@@ -52,7 +52,7 @@ PLAN.md (the mode rail, Keys) and Help describe the new behavior in the same com
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Alt+] from Changes to Add and Ignore, then `j`: the list moves, not the rail
-- [ ] Add and Ignore on the third row, Alt+] to History, move there, Alt+[ back: the third row has the keyboard
-- [ ] Changes with the keyboard in the diff, switch away and back: the diff has it again
+- [x] Alt+] from Changes to Add and Ignore, then `j`: the list moves, not the rail
+- [x] Add and Ignore on the third row, Alt+] to History, move there, Alt+[ back: the third row has the keyboard
+- [x] Changes with the keyboard in the diff, switch away and back: the diff has it again
 - [ ] a rail click into a mode, then `j`: it moves in the mode
