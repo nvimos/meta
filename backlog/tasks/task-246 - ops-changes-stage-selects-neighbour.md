@@ -1,0 +1,53 @@
+---
+id: TASK-246
+title: 'ops: staging the selected file moves the selection to its neighbour, not with the file'
+status: To Do
+assignee: []
+created_date: '2026-12-02'
+labels:
+  - ops
+  - frontend
+dependencies: []
+ordinal: 246000
+---
+
+## Description
+
+ops, Changes mode: today the selection follows a file that is staged or unstaged to the other list
+(`ChangesState._followMove`). So when I am at the top of CHANGES, hover the first file and click its
+add button, the file goes to STAGED and the diff (Unified or Split) still shows it, while the row I
+am looking at in CHANGES is now the next file. I want to keep working down the list I am in.
+
+New behavior: when the file that moves is the selected one, the selection stays in the list it left
+and goes to the file that took its place (the next one in the order shown), or to the one above when
+it was the last. The diff shows that file, and the keyboard stays on that list.
+
+- the same both ways: unstage from STAGED selects the next staged file
+- the same for the mouse (the add button, the checked box) and the keys (`-` on a whole file)
+- a folder button or Stage / Unstage all that takes the selected file: the selection goes to the
+  nearest file left in that list after the moved ones
+- the list is empty after the move: the selection follows the file to the other list, as today
+- the moved file was not the selected one: the selection stays where it is
+- the click is optimistic: the selection and the diff request move at once, not after git answers;
+  the refresh keeps it, or puts the file back if staging failed
+
+PLAN.md, Changes mode, describes the rule (in the same commit as the code).
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 staging the selected file of CHANGES selects the next file in CHANGES (the one above when it was the last) and loads its diff
+- [ ] #2 unstaging the selected file of STAGED does the same in STAGED
+- [ ] #3 mouse button and `-` key behave the same
+- [ ] #4 the last file of a list: the selection follows it to the other list
+- [ ] #5 staging a file that is not selected leaves the selection alone
+- [ ] #6 a state test in `test/` covers the cases above (no widgets needed)
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] at the top of CHANGES, click the add button of the first file: the second file is selected and its diff shows, Unified and Split
+- [ ] the same with `-` on the keyboard, then `j` moves on from there
+- [ ] stage the last file of CHANGES: the one above it is selected
+- [ ] unstage a file from STAGED with its checked box: the next staged file is selected
