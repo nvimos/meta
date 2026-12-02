@@ -1,7 +1,7 @@
 ---
 id: TASK-249
 title: 'ops: a per-project rail arrangement, ticked in Settings'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -35,6 +35,6 @@ the user's.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] tick the box in one project, hide Tasks: another project still shows Tasks
-- [ ] reopen the first project: Tasks is still hidden there
-- [ ] untick the box: Tasks is back, the app-wide order shows
+- [x] tick the box in one project, hide Tasks: another project still shows Tasks
+- [x] reopen the first project: Tasks is still hidden there
+- [x] untick the box: Tasks is back, the app-wide order shows

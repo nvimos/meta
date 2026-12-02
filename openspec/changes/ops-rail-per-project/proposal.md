@@ -1,7 +1,7 @@
 # ops: the rail arranged per project
 
 Tags: ops, ui
-Status: In Progress (backlog TASK-249)
+Status: Done (backlog TASK-249)
 
 ## Why
 
