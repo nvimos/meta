@@ -8,11 +8,15 @@ labels:
   - ops
   - frontend
   - add-ignore
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 244000
 ---
 
 ## Description
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 ops: above the side pane of Add and Ignore sit the Ignore rules and Preview buttons, and the preview
 has its own Rendered / Text switch. The switch goes; the Preview button does both.

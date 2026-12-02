@@ -8,11 +8,15 @@ labels:
   - ops
   - frontend
   - ci
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 245000
 ---
 
 ## Description
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 ops: the multiplatform CI (`release-force.yml`, tests on Windows, Linux, Apple silicon and Intel Macs) showed
 tests written around Windows paths and Windows program names (`C:/repo`, `D:/notes`, `//host/share`,

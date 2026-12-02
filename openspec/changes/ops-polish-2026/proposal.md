@@ -1,7 +1,7 @@
 # ops: polish 2026
 
 Tags: ops, ui, performance
-Status: In Progress (backlog TASK-246, TASK-247, TASK-248, TASK-250)
+Status: In Progress (backlog TASK-241 to TASK-248, TASK-250)
 Milestone: release26
 Milestone-Id: m-0
 
@@ -13,6 +13,11 @@ release, so what is done and what is left reads in one place.
 
 ## Subtasks
 
+- TASK-241: Esc toggles the Repos start screen, which works from the keyboard (Needs Test)
+- TASK-242: `?` opens Help where `/` focuses a field (Needs Test)
+- TASK-243: a Tags toggle adds tags to the Pull request pickers (Needs Test)
+- TASK-244: the Preview button toggles rendered and raw (Needs Test)
+- TASK-245: Windows-only tests skip on macOS and Linux (To Do)
 - TASK-246: moving the selected file (stage, unstage, add, ignore) selects its neighbour (Done)
 - TASK-247: a mode switch gives the keys to the mode, where they were when it was left (Needs Test)
 - TASK-248: the Active Directory header across the top, right of the rail (Done)

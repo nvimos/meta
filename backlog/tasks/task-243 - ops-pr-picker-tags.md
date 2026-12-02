@@ -8,11 +8,15 @@ labels:
   - ops
   - frontend
   - pull-request
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 243000
 ---
 
 ## Description
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 ops: the base and head pickers of the Pull request mode list branches only. A toggle button on the
 view bar, after Unified, Split and Merge, adds the repository's tags to both drop-downs.

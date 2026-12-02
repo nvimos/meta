@@ -9,11 +9,15 @@ labels:
   - frontend
   - keyboard
   - bug
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 242000
 ---
 
 ## Description
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 ops: `/` and `?` share a key. In modes where `/` goes to an input field, Shift+slash focuses the
 field too instead of opening Help. `?` opens Help in every mode; plain `/` keeps going to the field.

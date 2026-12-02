@@ -9,11 +9,15 @@ labels:
   - frontend
   - repos
   - keyboard
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 241000
 ---
 
 ## Description
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
 
 ops: once a repository is open there is no way back to the start screen (recent folders and
 addresses, open folder, Connect to Neovim). In the Repos mode Esc toggles between the repo list and
