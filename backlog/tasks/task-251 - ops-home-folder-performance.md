@@ -1,7 +1,7 @@
 ---
 id: TASK-251
 title: 'ops: the home folder stays snappy: Add and Ignore moves, status refreshes, a profile run on it'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-02'
 labels:
