@@ -1,7 +1,7 @@
 ---
 id: TASK-247
 title: 'ops: a mode switch gives the keys to the mode, where they were when it was left'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -30,7 +30,7 @@ What I want:
   Example: in Add and Ignore on the third row, Alt+] to History, move around there, Alt+[ back: the
   keyboard is on the third row of Add and Ignore again (or whatever row I left)
 - the same for every mode and every way of switching (Alt+[ / Alt+], Alt+1..9, a rail click, the
-  wheel over the rail); the rail is still one Tab stop and Left from a leftmost list still reaches it
+  wheel over the rail: the user confirmed the wheel and Alt+N behave as Alt+[ / Alt+], 2026-12-02); the rail is still one Tab stop and Left from a leftmost list still reaches it
 - a remembered element that is gone (the row's file was committed, a field that is hidden now): the
   mode's own fallback, the nearest item in that list, else its first pane
 - the `?` / Help return already remembers "the mode and the element that had the keyboard"
@@ -40,12 +40,12 @@ PLAN.md (the mode rail, Keys) and Help describe the new behavior in the same com
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Alt+[ / Alt+] and Alt+1..9 leave the keyboard in the shown mode, not on the rail
-- [ ] #2 the first visit to a mode focuses its first pane right of the rail
+- [x] #1 Alt+[ / Alt+] and Alt+1..9 leave the keyboard in the shown mode, not on the rail
+- [x] #2 the first visit to a mode focuses its first pane right of the rail
 - [ ] #3 coming back to a mode puts the keyboard on the pane and item it had when the mode was left, in every mode
 - [ ] #4 a remembered item that is gone falls back to the nearest item, else the mode's first pane
-- [ ] #5 the rail stays reachable (Tab, Left from a leftmost list) and Help's `?` return keeps working
-- [ ] #6 a widget test switches away and back in each mode and checks the focused element and item
+- [x] #5 the rail stays reachable (Tab, Left from a leftmost list) and Help's `?` return keeps working
+- [x] #6 a widget test switches away and back in each mode and checks the focused element and item
 <!-- AC:END -->
 
 ## Verify
