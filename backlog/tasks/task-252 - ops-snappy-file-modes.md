@@ -1,7 +1,7 @@
 ---
 id: TASK-252
 title: 'ops: snappy checks for Changes, Add and Ignore and Pull request, on a big file-list fixture'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -40,11 +40,11 @@ Later, not now: a long history (thousands of commits) for History and Pull reque
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a randomized file-list fixture of about 1,500 rows, made by a tool from a repository, with no real names in it
-- [ ] #2 `make snappy` drives Changes, Add and Ignore and Pull request over it and gates on rebuilds
-- [ ] #3 `make snappy-app` measures the same interactions as frame timings, keyed per view and interaction, in the history and the baseline
-- [ ] #4 the throwaway repository and its files are cleaned up after the run
-- [ ] #5 Build notes in CLAUDE.md say what the fixture is and how to refresh it
+- [x] #1 a randomized file-list fixture of about 1,500 rows, made by a tool from a repository, with no real names in it
+- [x] #2 `make snappy` drives Changes, Add and Ignore and Pull request over it and gates on rebuilds
+- [x] #3 `make snappy-app` measures the same interactions as frame timings, keyed per view and interaction, in the history and the baseline
+- [x] #4 the throwaway repository and its files are cleaned up after the run
+- [x] #5 Build notes in CLAUDE.md say what the fixture is and how to refresh it
 <!-- AC:END -->
 
 ## Verify

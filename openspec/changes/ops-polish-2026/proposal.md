@@ -26,7 +26,7 @@ release, so what is done and what is left reads in one place.
 - TASK-251: the home folder stays snappy: Add and Ignore moves, status refreshes, a profile run on
   it (In Progress)
 - TASK-252: snappy checks for Changes, Add and Ignore and Pull request on a randomized file-list
-  fixture (In Progress); a long-history fixture for History comes later
+  fixture (Needs Test); a long-history fixture for History comes later
 
 ## TASK-250: a busy folder makes Ops reload all the time
 
