@@ -1,7 +1,7 @@
 ---
 id: TASK-262
 title: 'ops: History ref filter and labels for every remote'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:

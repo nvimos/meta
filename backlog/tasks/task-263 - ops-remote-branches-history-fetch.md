@@ -1,7 +1,7 @@
 ---
 id: TASK-263
 title: 'ops: History auto-fetch while shown, soft-fail header note'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03'
 labels:

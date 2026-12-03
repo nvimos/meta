@@ -1,7 +1,7 @@
 ---
 id: TASK-260
 title: 'ops: Changes remote checkout (Detach / Track it / Ask) and settings'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:

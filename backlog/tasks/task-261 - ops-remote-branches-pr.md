@@ -1,7 +1,7 @@
 ---
 id: TASK-261
 title: 'ops: Pull request base and head may be remote branches'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:
