@@ -37,12 +37,16 @@ Follow-ons: TASK-259 (picker), TASK-260 (Changes + settings), TASK-261 (Pull req
 - [ ] through `GitCommand` (no hooks); the TASK-205 preflight covers fetch and refuses a repo whose
       own config sets `core.sshCommand`, `credential.helper`, `remote.*.uploadpack` or
       `protocol.*.allow`
+- [ ] `RepoBackend.fastForward(branch)`: the checked-out one with `merge --ff-only @{upstream}`
+      (behind `CheckoutHow`), another with `fetch . refs/remotes/<r>/<n>:refs/heads/<branch>`;
+      git refuses a non-fast-forward
 - [ ] relay (`../nvimos-relay`, its own commit): `nvimos.git.remote_branches`, `nvimos.git.fetch`
       through `jobs.lua` (async, Neovim never blocks); an older relay degrades (no remote list, fetch
       missing reported as such)
 - [ ] tests: a bare remote plus a second remote (`makeRepo()`, `keepForCleanup`): the list with a
       nested name, every track shape, fetch moved / unmoved / one remote down / a hung remote
-      killed, the hostile-config refusal; both backends
+      killed, the hostile-config refusal; fast-forward of the checked-out and of another branch,
+      refused when diverged; both backends
 
 ## Verify
 

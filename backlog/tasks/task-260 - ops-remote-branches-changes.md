@@ -31,6 +31,8 @@ TASK-263) and History's ticks (TASK-262).
 - [ ] Ask: dialog with the name filled in and editable, a clash shown under the field; Track it or
       Detach
 - [ ] uncommitted changes: the stash / discard guard, as any switch
+- [ ] fast-forward bar for the checked-out branch when behind its upstream and not ahead (as in
+      TASK-261), behind the same guard
 - [ ] Help: Tasks branch marks and stack features are quiet while detached
 - [ ] `Prefs` per-repo value helper: global value, optional override per repo, unticking drops it;
       not the rail's `projectRails`
@@ -46,3 +48,4 @@ Hands-on checks, kept apart from the build steps.
 - [ ] with an edited file: the switch asks stash or discard first
 - [ ] Track it for this repository only: a local branch here, another repo still detaches
 - [ ] Track it when the local name exists: refused; Ask takes another name
+- [ ] checked-out branch behind its upstream: the bar asks; Fast-forward updates the working tree

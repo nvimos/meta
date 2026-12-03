@@ -12,7 +12,8 @@ and the History filter in parallel after the picker; auto-fetch last.
       sections, fold in Changes only, filter, F5 and the button
 - [ ] 1.3 **TASK-260**: Changes Detach / Track it / Ask; the per-repo pref helper and both
       settings
-- [ ] 1.4 **TASK-261**: Pull request remote base and head; merge and rebase only when both are local
+- [ ] 1.4 **TASK-261**: Pull request remote base and head; merge and rebase only when both are
+      local; the fast-forward bar (also in Changes, TASK-260)
 - [ ] 1.5 **TASK-262**: History ref filter (ticks per repo) and labels for every remote
 - [ ] 1.6 **TASK-263**: History auto-fetch while shown; header note
 

@@ -11,10 +11,12 @@ the branch switcher in Changes and the `merged` marks all see what was created o
 this machine, nothing else. History draws the local branches plus `origin/main` (or `master`) and
 has no way to choose what it draws.
 
-A branch that exists only on a remote is invisible. A colleague's branch on GitHub, a run branch on
-the Mac (`m1/mac-run/main`), a branch pushed from another machine: to look at one, I go to the
-terminal, fetch, create a local branch, then come back. Comparing against `origin/main` as it is on
-GitHub, rather than my possibly stale local `main`, isn't possible at all.
+A branch that exists only on a remote is invisible. A remote can be anywhere: a hosted
+repository, a bare repo on a server, another machine over ssh. A colleague's branch on `origin`, a
+run branch on the Mac (`m1/mac-run/main`), a branch pushed from another machine: to look at one, I
+go to the terminal, fetch, create a local branch, then come back. Comparing against `origin/main` as
+it is on the remote, rather than my possibly stale local `main`, isn't possible at all, and nothing
+tells me my local `main` has fallen behind.
 
 And remote branches are only as fresh as the last fetch. Fetching by hand is easy to forget, and a
 stale `origin/main` quietly gives the wrong picture: a branch looks behind when it isn't, a commit
@@ -50,9 +52,22 @@ request), tick several (History).
 ### Pull request
 
 Base and head each take any branch, local or remote: head `m1/mac-run/main` against base
-`origin/main` compares what is on the Mac with what is on GitHub. Merge and rebase need **both**
+`origin/main` compares what is on the Mac with what is on `origin`. Merge and rebase need **both**
 sides local (a remote-tracking ref is not something Ops updates); otherwise they are dimmed, with a
 tooltip naming the side that blocks. The default base and head stay local, as today.
+
+### Fast-forward when the upstream is ahead
+
+A local branch whose upstream has commits it lacks, and none of its own (`↓3`, no `↑`), is stale. Ops
+asks instead of quietly comparing against old data: a bar above the view, `main is 3 behind
+origin/main · Fast-forward`, with a close button.
+
+- where: Pull request, for a local base or head; Changes, for the checked-out branch
+- when: after a load or a fetch shows the branch behind; a closed bar comes back only when the
+  upstream moves again
+- a branch that has diverged (`↑2 ↓3`) gets no offer, only its marks: that is a merge or rebase, not
+  a fast-forward
+- fast-forwarding the checked-out branch uses the same guard for uncommitted changes as a switch
 
 ### Changes: switching to a remote branch
 
@@ -100,7 +115,7 @@ can be arranged per project (`ops-rail-per-project`). Unticking the box drops th
 ## Use cases
 
 - I open Pull request, set base to `origin/main` and head to `m1/mac-run/main` (Right on `m1`
-  opened its section). The file list shows what the Mac's run has that GitHub doesn't. Merge is
+  opened its section). The file list shows what the Mac's run has that `origin` doesn't. Merge is
   dimmed: neither side is a local branch.
 - In Changes I pick `origin/fix-login`, a colleague's branch I never had. The checkout is detached
   on its commit; the header says so. I had an edited file: Ops asks first, I choose stash.
@@ -114,6 +129,8 @@ can be arranged per project (`ops-rail-per-project`). Unticking the box drops th
   where they part. Next time I open this repo the ticks are still there.
 - In the Changes switcher, `main` shows `↑2`: two commits not on `origin/main` yet. No separate
   `origin/main` row there.
+- Back from a trip, I open Pull request with base `main`. History fetched; `main` is 3 behind
+  `origin/main`. The bar asks; I click Fast-forward and the comparison is against what is current.
 
 ## Technical
 
@@ -157,6 +174,10 @@ can be arranged per project (`ops-rail-per-project`). Unticking the box drops th
   (today's detached behaviour for its callers); `Session.switchingTo` is cleared when the switch is
   detached, or the switcher shows `…` for its 15 s wait. Track it is `git switch --track
   <remote>/<name>` with the same `CheckoutHow` guard
+- a new `RepoBackend.fastForward(String branch)`, both backends: the checked-out branch with
+  `git merge --ff-only @{upstream}` (behind the `CheckoutHow` guard), any other with
+  `git fetch . refs/remotes/<remote>/<name>:refs/heads/<branch>` (git refuses a non-fast-forward);
+  offered only when `behind > 0` and `ahead == 0`
 - Pull request stores base and head as shown (`main`, `origin/main`) and passes git the full ref
   (`refs/heads/...`, `refs/remotes/...`), so a local branch named like a remote one stays apart
 - History: `graph()` takes the ticked refs as `revs` (it already accepts them);
@@ -177,11 +198,6 @@ can be arranged per project (`ops-rail-per-project`). Unticking the box drops th
   the hostile-config skip, detach and track (with the name clash); widget tests for the sections
   and the fold in Changes only; History's timer on the fake clock (`pump(5 minutes)`), no tick
   while hidden, auto-fetch off after an older relay; `StatusStore` never calls `remoteBranches()`
-
-## Open questions
-
-- Pull request's default base: today the local default branch. When it is behind its upstream,
-  should the default become `origin/main`, which is what the Why is about, or stay local?
 
 ## Reviews
 
