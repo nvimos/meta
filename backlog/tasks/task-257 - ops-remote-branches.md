@@ -1,7 +1,7 @@
 ---
 id: TASK-257
 title: 'ops: remote branches and fetch in both backends'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:
