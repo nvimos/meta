@@ -27,6 +27,8 @@ release, so what is done and what is left reads in one place.
   it (In Progress)
 - TASK-252: snappy checks for Changes, Add and Ignore and Pull request on a randomized file-list
   fixture (Needs Test); a long-history fixture for History comes later
+- TASK-254: Page Up / Page Down scroll a page less one item, so the last row seen stays on screen
+  (In Progress)
 
 ## TASK-250: a busy folder makes Ops reload all the time
 
