@@ -1,7 +1,7 @@
 ---
 id: TASK-255
 title: 'ops: bootstrap the Mac runner and run the snappy checks there'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:
@@ -26,12 +26,12 @@ the two snappy widget tests there, prints the result and saves it to `out/mac/`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `make mac-bootstrap` sets up a Mac with only git and Xcode; a second run does nothing
-- [ ] #2 `~/ts/ops.git` is bare with `origin` on GitHub over HTTPS; `~/ts/ops` is its worktree
-- [ ] #3 the Windows checkout has the remote `m1` (`m1:ts/ops.git`)
-- [ ] #4 `make mac-snappy` pushes the branch and runs the snappy tests on the Mac; its exit code is theirs
-- [ ] #6 `dirty=1` runs the uncommitted changes without touching the checkout or the index; the output is saved in `out/mac/`
-- [ ] #5 the Makefile's help lists the targets; CLAUDE.md says how the Mac is used
+- [x] #1 `make mac-bootstrap` sets up a Mac with only git and Xcode; a second run does nothing
+- [x] #2 `~/ts/ops.git` is bare with `origin` on GitHub over HTTPS; `~/ts/ops` is its worktree
+- [x] #3 the Windows checkout has the remote `m1` (`m1:ts/ops.git`)
+- [x] #4 `make mac-snappy` pushes the branch and runs the snappy tests on the Mac; its exit code is theirs
+- [x] #6 `dirty=1` runs the uncommitted changes without touching the checkout or the index; the output is saved in `out/mac/`
+- [x] #5 the Makefile's help lists the targets; CLAUDE.md says how the Mac is used
 <!-- AC:END -->
 
 ## Verify
