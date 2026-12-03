@@ -1,9 +1,9 @@
 # ops: a Mac that builds and tests beside the Windows checkout
 
 Tags: ops, tooling, testing, macos
-Status: Proposed (backlog TASK-255)
-Milestone: harness
-Milestone-Id: m-1
+Status: In Progress (backlog TASK-255)
+Milestone: release26
+Milestone-Id: m-0
 
 ## Why
 
@@ -18,24 +18,27 @@ a one-time job by hand but a script in the repository that builds the whole thin
 
 ## What it looks like
 
-- I work in `ws/nvimos-ops` as today and commit (or not: a run can take the working tree's `HEAD`).
-- `make mac-snappy` pushes my branch to the Mac and runs the snappy checks there; the results come
-  back in my terminal and in `out/mac/`. My window and keyboard stay mine.
+- I work in `ws/nvimos-ops` as today.
+- `make mac-snappy` pushes my branch's `HEAD` to the Mac and runs the snappy checks there; with
+  `dirty=1` it takes my uncommitted changes too, as a temporary commit on a scratch ref (my checkout
+  and index stay as they are). The results print in my terminal and are saved to
+  `out/mac/<yyyy-mm-dd-HHMM>-<what>.txt`. My window and keyboard stay mine.
 - `make mac-test` runs the tests there, `make mac-build` builds the macOS app.
 - On a fresh Mac, `make mac-bootstrap` sets it all up; run again, it changes nothing.
 
 ## Layout on the Mac
 
-Everything lives under `~/ts`, so a reset or a cleanup is one folder:
+The repositories live under `~/ts`, so a cleanup of them is one folder; the toolchains live in
+`~/tools`, so that cleanup doesn't download them again:
 
 - `~/ts/ops.git`: a bare repository, cloned over HTTPS from `https://github.com/nvimos/ops.git` (no
   key on the Mac; the repository is public). `origin` is GitHub; fetching it keeps `main` current.
 - `~/ts/ops`: a worktree of `ops.git`, where builds and tests run. It is detached at the commit under
   test, because git refuses a push to a branch some worktree has checked out.
 - `~/ts/relay`: the relay, cloned over HTTPS; the tests find a `relay` folder beside the checkout.
-- `~/ts/tools/flutter`: the Flutter SDK at the same version as the Windows machine (3.50.0), cloned
-  from GitHub; `~/ts/tools/nvim`: Neovim's macOS arm64 release. No Homebrew, nothing system-wide:
-  the Mac has neither, and a reset wipes it anyway.
+- `~/tools/flutter`: the Flutter SDK at the same version as the Windows machine (3.50.0), cloned
+  from GitHub; `~/tools/nvim`: Neovim's macOS arm64 release. No Homebrew, nothing system-wide: the
+  Mac has neither, and a reset wipes it anyway.
 
 On the Windows side the bare repository is a remote: `git remote add m1 m1:ts/ops.git`. A run pushes
 the branch under test there (`git push m1 HEAD:refs/heads/<branch>`), then the Mac checks that commit
@@ -64,8 +67,9 @@ Later, each its own task:
   the Mac; it gets its own baseline (`snappy_app_baseline.macos.json`), since a Mac's frame times
   don't compare with this PC's
 
-## Open questions
+## Decisions (2026-12-03)
 
-- the milestone (harness, m-1, for now)
-- whether a run takes only committed work, or also the uncommitted changes (a temporary commit)
-- whether the results are copied back (`out/mac/`) or only printed
+- milestone release26 (m-0)
+- toolchains in `~/tools`, outside `~/ts`
+- a run takes `HEAD`; `dirty=1` takes the uncommitted changes too
+- results are printed and saved to `out/mac/`

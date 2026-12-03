@@ -1,27 +1,28 @@
 ---
 id: TASK-255
 title: 'ops: bootstrap the Mac runner and run the snappy checks there'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03'
 labels:
   - ops
   - tooling
   - macos
-milestone: harness
-milestone_id: m-1
+milestone: release26
+milestone_id: m-0
 dependencies: []
 ordinal: 255000
 ---
 
 ## Description
 
-Part of the OpenSpec change `ops-mac-runner` (milestone harness).
+Part of the OpenSpec change `ops-mac-runner` (milestone release26).
 
-A script in `tool/mac/` sets up `~/ts` on the Mac (`ssh m1`) from nothing: the bare `ops.git` cloned
-over HTTPS from GitHub, a worktree `ops`, the relay, Flutter 3.50.0 and Neovim under `~/ts/tools`.
-The Windows checkout gets the remote `m1`. `make mac-snappy` pushes the branch, checks it out on the
-Mac and runs the two snappy widget tests there.
+A script in `tool/mac/` sets up the Mac (`ssh m1`) from nothing: under `~/ts` the bare `ops.git`
+cloned over HTTPS from GitHub, a worktree `ops`, the relay; under `~/tools` Flutter 3.50.0 and
+Neovim. The Windows checkout gets the remote `m1`. `make mac-snappy` pushes `HEAD` (with `dirty=1`
+the uncommitted changes too, as a temporary commit on a scratch ref), checks it out on the Mac, runs
+the two snappy widget tests there, prints the result and saves it to `out/mac/`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
@@ -29,6 +30,7 @@ Mac and runs the two snappy widget tests there.
 - [ ] #2 `~/ts/ops.git` is bare with `origin` on GitHub over HTTPS; `~/ts/ops` is its worktree
 - [ ] #3 the Windows checkout has the remote `m1` (`m1:ts/ops.git`)
 - [ ] #4 `make mac-snappy` pushes the branch and runs the snappy tests on the Mac; its exit code is theirs
+- [ ] #6 `dirty=1` runs the uncommitted changes without touching the checkout or the index; the output is saved in `out/mac/`
 - [ ] #5 the Makefile's help lists the targets; CLAUDE.md says how the Mac is used
 <!-- AC:END -->
 
