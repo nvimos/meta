@@ -1,7 +1,7 @@
 ---
 id: TASK-259
 title: 'ops: shared branch picker with a section per remote'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-03'
 labels:
