@@ -1,7 +1,7 @@
 ---
 id: TASK-251
 title: 'ops: the home folder stays snappy: Add and Ignore moves, status refreshes, a profile run on it'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -52,12 +52,12 @@ future Flutter projects_, Profile). Nothing yet measures Add and Ignore, or a fo
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a profile build (or a profiled widget test) of Add and Ignore over a folder like home says where a move's time goes
-- [ ] #2 a cursor move in Add and Ignore rebuilds the moved rows and the preview, not the header, filter and list; a test pins it (rebuild count or `identical` derived data)
+- [x] #1 a profile build (or a profiled widget test) of Add and Ignore over a folder like home says where a move's time goes
+- [x] #2 a cursor move in Add and Ignore rebuilds the moved rows and the preview, not the header, filter and list; a test pins it (rebuild count or `identical` derived data)
 - [ ] #3 `addIgnore.move/paint` p50 under 16 ms in a profile build with ~1,500 rows
-- [ ] #4 the preview doesn't hold up the cursor: a step paints first, the file loads after (or is skipped while keys repeat)
-- [ ] #5 status refreshes on a slow repository don't stack: at most one runs, the next waits for it, and a burst gives one
-- [ ] #6 a fixture or snapshot with ~1,500 rows joins the snappy checks for Add and Ignore
+- [x] #4 the preview doesn't hold up the cursor: a step paints first, the file loads after (or is skipped while keys repeat)
+- [x] #5 status refreshes on a slow repository don't stack: at most one runs, the next waits for it, and a burst gives one
+- [x] #6 a fixture or snapshot with ~1,500 rows joins the snappy checks for Add and Ignore
 <!-- AC:END -->
 
 ## Verify

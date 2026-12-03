@@ -24,7 +24,7 @@ release, so what is done and what is left reads in one place.
 - TASK-250: the repository watcher skips what git ignores, and History reloads only when the
   history moved (Done)
 - TASK-251: the home folder stays snappy: Add and Ignore moves, status refreshes, a profile run on
-  it (In Progress)
+  it (Needs Test)
 - TASK-252: snappy checks for Changes, Add and Ignore and Pull request on a randomized file-list
   fixture (Needs Test); a long-history fixture for History comes later
 - TASK-254: Page Up / Page Down scroll a page less one item, so the last row seen stays on screen
