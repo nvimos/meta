@@ -1,7 +1,7 @@
 ---
 id: TASK-254
 title: 'ops: Page Up / Page Down scroll a page less one item, so the last row seen stays on screen'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:

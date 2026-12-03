@@ -59,6 +59,9 @@ out in the worktree.
 TASK-255: the bootstrap, the remote, and `make mac-snappy` running `test/snappy_tasks_test.dart` and
 `test/snappy_files_test.dart` on the Mac. The widget tests need no window, so they run over plain SSH.
 
+TASK-256: stricter snappy budgets on the Mac. It is much faster than the Windows machine, and the
+aim is an app that stays snappy on hardware slower than an M1.
+
 Later, each its own task:
 
 - `make mac-test`: the whole suite (Windows-only tests skip, TASK-245)

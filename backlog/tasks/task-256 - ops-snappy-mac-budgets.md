@@ -1,0 +1,42 @@
+---
+id: TASK-256
+title: 'ops: stricter snappy budgets on the Mac, which is faster than the Windows machine'
+status: To Do
+assignee: []
+created_date: '2026-12-03'
+labels:
+  - ops
+  - performance
+  - macos
+milestone: release26
+milestone_id: m-0
+dependencies:
+  - TASK-255
+ordinal: 256000
+---
+
+## Description
+
+Part of the OpenSpec change `ops-mac-runner` (milestone release26).
+
+The Mac runner (an M1 Pro) is much faster than the Windows machine, so a budget that passes on
+Windows says little there. The aim: Ops stays snappy on hardware slower than the M1, so the Mac runs
+the snappy checks with harsher limits.
+
+- the times the snappy tests print get a per-machine scale (or a budget file per platform), harsher
+  on the Mac; the widget counts stay the same everywhere (they don't depend on speed)
+- a time over the Mac's budget fails there, not only 10x the limit as in the debug widget tests
+- the first numbers come from `make mac-snappy` runs (`out/mac/`)
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 the snappy tests read their time budget per machine or platform; the Mac's is stricter
+- [ ] #2 a run on the Mac fails when a time is over its budget
+- [ ] #3 CLAUDE.md says where the budgets live and how to set them
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] `make mac-snappy` prints the Mac's budgets beside the times
