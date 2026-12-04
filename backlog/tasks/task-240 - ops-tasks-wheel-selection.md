@@ -1,7 +1,7 @@
 ---
 id: TASK-240
 title: 'ops Tasks: middle-wheel selection stays on the clicked row; only one highlight'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-01'
 labels:

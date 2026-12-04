@@ -1,7 +1,7 @@
 ---
 id: TASK-239
 title: 'ops session action log: auto-Done visible in Log with task link and copy'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-01'
 labels:

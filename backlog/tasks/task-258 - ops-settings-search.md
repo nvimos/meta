@@ -1,7 +1,7 @@
 ---
 id: TASK-258
 title: 'ops: search the settings, the page filters to what matches'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:

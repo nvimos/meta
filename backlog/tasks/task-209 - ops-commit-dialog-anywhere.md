@@ -1,7 +1,7 @@
 ---
 id: TASK-209
 title: 'ops commit dialog: write and commit the message from any mode'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-11-23'
 labels:
