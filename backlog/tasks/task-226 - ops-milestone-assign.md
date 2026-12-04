@@ -29,6 +29,17 @@ Change: `openspec/changes/ops-milestone-assign/`
 - [x] #4 a new name becomes a planned milestone; archive date and "Next" stay the fallback
 <!-- AC:END -->
 
+## Notes
+
+- 2026-12-04, found in the hands-on test: TASK-245 (`milestone: release26`) never showed in the
+  Milestones view. The view listed only OpenSpec changes, each with the one task its Status line
+  names; tasks sharing a proposal (`ops-polish-2026` has a dozen) or with none were missing.
+  Fixed on ops branch `PR-milestone-tasks` (`6e7c2b2`, not merged): a milestone lists every task
+  planned for it, under the proposal it names (`Part of the OpenSpec change` / `Change:` line,
+  else the change naming it), a proposal planned elsewhere dimmed as their heading, tasks without
+  a proposal last; Done tasks dimmed, a click opens the task, Move to… works on task lines too;
+  the list row counts tasks and its progress covers both.
+
 ## Verify
 
 - [ ] plan a task, a proposal without a task, and move a change in the Milestones view; each shows at once
