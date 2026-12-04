@@ -1,7 +1,7 @@
 ---
 id: TASK-266
 title: 'ops: snappy-app stress: a churn script ticks checkboxes in the planning files while the app is measured'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-04'
 labels:
@@ -35,11 +35,17 @@ agent, ticking and unticking checkboxes in tasks and proposals at random, and ru
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the tool toggles one checkbox per write in a random task or proposal file, at a random interval, with seed, rate, duration and dry-run options
-- [ ] #2 the tool refuses a folder outside the temp folder unless --force is given
-- [ ] #3 make snappy-app runs the churn on its fixture during the Tasks interactions and records the number of writes; churn=0 turns it off
-- [ ] #4 CLAUDE.md's snappy notes and make help describe it
+- [x] #1 the tool toggles one checkbox per write in a random task or proposal file, at a random interval, with seed, rate, duration and dry-run options
+- [x] #2 the tool refuses a folder outside the temp folder unless --force is given
+- [x] #3 make snappy-app runs the churn on its fixture during the Tasks interactions and records the number of writes; churn=0 turns it off
+- [x] #4 CLAUDE.md's snappy notes and make help describe it
 <!-- AC:END -->
+
+## What was built
+
+- `tool/planning_churn.dart` (ops branch `PR-planning-churn`): `make planning-churn dir=<temp copy> seconds=60`; unit tests in `test/planning_churn_test.dart`
+- `make snappy-app` runs it in-process over its temp fixture during the Tasks part (seed 266, 200-800 ms), adds `<view>/filtered switch` keys with `ops` typed, and records `churn` in the run JSON
+- first run (2026-12-04, churn on): 437 writes in 169 of 192 planning files; the filtered switches all within budget (raster 5-7 ms); exit 2, 12 keys over 16.7 ms, mostly Tasks keys under the churn (Open tasks/move build 36 ms, Done/* raster 17-20 ms) and Pull request mode/move (build 66 ms); memory peak 379 MB
 
 ## Verify
 
