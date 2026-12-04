@@ -1,6 +1,6 @@
 ---
 id: TASK-160
-title: 'hide editor actions without nvim'
+title: 'local mode opens files in the chosen editor, folders with the system'
 status: Needs Test
 assignee:
   - claude
@@ -19,23 +19,45 @@ priority: low
 
 ## Description
 
-When the active backend has no `EditorSession`, the editor-only UI must disappear instead of failing:
-Open in Neovim, the live cursor, show-at-revision and the editor key hints. A local session should
-look deliberately local, not broken.
+In a local folder (no Neovim, no relay) the editor actions open the editor chosen in Settings
+(nvim-qt, VS Code, ...) instead of disappearing: `o`, a click on a diff line, Open in the Tasks
+panels and the palette open the file there, at the line when the action has one. The buttons say
+"Open in editor" in a local folder and "Open in Neovim" with Neovim connected.
+
+Folders open with the system: Explorer on Windows, `open` on macOS, `xdg-open` on Linux; the
+editor only when Settings says folders go there. That holds in Repos and in Add and Ignore alike.
+
+A file as of a revision (a deleted line in Pull request, a narrowed commit) has no read-only buffer
+without Neovim: it is written as a copy to `<temp>/ops-show/<rev>/<path>` and that copy opens in the
+editor. Only what needs a live Neovim stays out: the live cursor in the status bar and a buffer's
+text.
+
+No editor set, or one that cannot start: the action shows a message, it does not throw. Notepad is
+the fallback on Windows only; on macOS and Linux nothing found says "pick one in Settings".
+
+2026-12-04: the user changed the requirement. The first version hid Open in Neovim, show-at-revision
+and the editor keys in local mode; the user asked why the editor picked in Settings (nvim-qt) can't
+open the file, and that folders open with the system (`xdg-open` on Linux).
 
 Change: `openspec/changes/purrage-local-git-backend/`.
 Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 ## Acceptance Criteria
 
-- [x] #1 Open in Neovim is hidden or disabled with a reason
-- [x] #2 the status bar shows no dead cursor for a local session
-- [x] #3 no key path calls a missing editor method
-- [x] #4 Pull request still opens the file when an editor is present
-- [x] #5 the same controls return when a Neovim backend is selected
+- [x] #1 in a local folder every open action starts the editor Settings names with the file and its line
+- [x] #2 the open buttons and the palette say "editor" in a local folder, "Neovim" with Neovim
+- [x] #3 a file at a revision opens as a copy named after the revision; the repository is untouched
+- [x] #4 folders open with the system's opener per platform (Explorer, `open`, `xdg-open`), or the editor when Settings says so, in Repos and in Add and Ignore
+- [x] #5 no editor, or one that cannot start, gives a message, not a throw; no Notepad fallback outside Windows
+- [x] #6 the status bar shows no dead cursor for a local session; the controls are the same with Neovim
+- [x] #7 the launcher is injected: tests start no real process
 
 ## Verify
 
-- [x] widget test: local mode has no Open in Neovim control
-- [x] widget test: Neovim mode still has it
-- [ ] manual: press the former editor keys in local mode; nothing throws
+Hands-on checks, kept apart from the build steps.
+
+- [ ] Settings, Editor: pick nvim-qt; open a local folder; Changes, click a diff line: nvim-qt opens the file at that line
+- [ ] Tasks: a task's Open in editor button (and `o`) opens the file in nvim-qt
+- [ ] Pull request: click a deleted line: a copy of the old file opens, named after the revision
+- [ ] Add and Ignore: open a folder row: Explorer shows it (Settings, Folders: editor sends it to nvim-qt)
+- [ ] Settings, Editor: a command that does not exist; an open action shows "Could not start", nothing crashes
