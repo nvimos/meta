@@ -1,0 +1,50 @@
+---
+id: TASK-266
+title: 'ops: snappy-app stress: a churn script ticks checkboxes in the planning files while the app is measured'
+status: In Progress
+assignee: []
+created_date: '2026-12-04'
+labels:
+  - ops
+  - performance
+  - tests
+milestone: release26
+milestone_id: m-0
+dependencies: []
+ordinal: 266000
+priority: medium
+---
+
+## Description
+
+Part of the OpenSpec change `ops-polish-2026` (milestone release26).
+
+TASK-236 made the Tasks mode read only the planning files that changed. Its hands-on check, "the
+facets switch at once with a filter typed while an agent edits tasks", needs an agent at work, and
+none was editing when the user tested it (2026-12-04). The user's idea: a script that plays the
+agent, ticking and unticking checkboxes in tasks and proposals at random, and runs during
+`make snappy-app`, so every measured Tasks interaction happens under that churn.
+
+- `tool/planning_churn.dart`: at a random interval it picks a task file or a change's `tasks.md` /
+  `proposal.md` and toggles one `- [ ]` / `- [x]` box; seed, rate, duration and dry-run options;
+  one line per write; it refuses a folder outside the temp folder without `--force`, so the real
+  planning repository is never touched by accident
+- `make planning-churn` runs it by hand
+- `make snappy-app` runs it against the unpacked Tasks fixture during the Tasks interactions, and
+  records how many writes landed; `churn=0` turns it off
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 the tool toggles one checkbox per write in a random task or proposal file, at a random interval, with seed, rate, duration and dry-run options
+- [ ] #2 the tool refuses a folder outside the temp folder unless --force is given
+- [ ] #3 make snappy-app runs the churn on its fixture during the Tasks interactions and records the number of writes; churn=0 turns it off
+- [ ] #4 CLAUDE.md's snappy notes and make help describe it
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] `make planning-churn dir=<a temp copy of nvimos-meta>` prints one line per toggled box, and Ops open on that copy follows each change
+- [ ] `make snappy-app` reports the churn writes beside the Tasks timings, and the Tasks keys stay within budget
+- [ ] `make snappy-app churn=0` runs without the churn

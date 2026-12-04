@@ -1,7 +1,7 @@
 # ops: polish 2026
 
 Tags: ops, ui, performance
-Status: In Progress (backlog TASK-241 to TASK-248, TASK-250 to TASK-252, TASK-254, TASK-264, TASK-265)
+Status: In Progress (backlog TASK-241 to TASK-248, TASK-250 to TASK-252, TASK-254, TASK-264 to TASK-266)
 Milestone: release26
 Milestone-Id: m-0
 
@@ -33,6 +33,8 @@ release, so what is done and what is left reads in one place.
   batched diff for the list, a cache, the selection notified on its own (To Do)
 - TASK-265: column labels above every Tasks list; a click on one sorts by that column, a second
   click reverses (In Progress)
+- TASK-266: a churn script ticks checkboxes in the planning files at random while `make snappy-app`
+  measures the Tasks mode (In Progress)
 
 ## TASK-250: a busy folder makes Ops reload all the time
 
