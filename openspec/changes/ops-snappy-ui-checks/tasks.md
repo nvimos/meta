@@ -32,7 +32,8 @@
 
 - [x] 2.1 the structural checks fail with the per-read getters put back (`Task.labels`,
   `Change.taskId`) and pass without them
-- [ ] 2.2 `make test` stays green on two runs in a row (no flaky threshold)
+- [x] 2.2 `make test` stays green on two runs in a row (no flaky threshold)
+  (2026-12-04, ops `00e4353` on Windows: both runs +1056 ~1, all passed, 16:22 and 15:46)
 - [x] 2.3 the `nvimos_*` count in `%TEMP%` is the same before and after a run
 - [x] 2.4 the profile-mode run prints the frame timings per view; thresholds set from its numbers
   (2026-11-28: p90 build at most 6 ms, raster at most 14 ms, all under one frame)
