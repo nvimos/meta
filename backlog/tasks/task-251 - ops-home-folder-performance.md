@@ -61,6 +61,18 @@ future Flutter projects_, Profile). Nothing yet measures Add and Ignore, or a fo
 - [x] #6 a fixture or snapshot with ~1,500 rows joins the snappy checks for Add and Ignore
 <!-- AC:END -->
 
+## Notes
+
+- 2026-12-04, the user's hands-on check: the cursor keeps up, but the preview waits too long (it
+  showed nothing until 120 ms after the key was let go; the same with the wheel). "I'd rather use
+  more memory for a buffer to preload."
+- Built on ops branch `PR-add-ignore-preview-speed` (`7ae4d43`, not merged): `PreviewState` keeps
+  what it read (500 files / 32 MB of file bytes, checked against a `stat` per show, so an edit is
+  read again), the view reads 12 rows ahead and 4 behind, a stored file draws in the step, a miss
+  keeps the old preview dimmed and loads at most every 40 ms while the key is held. Widget test on
+  real files (`test/add_ignore_preview_speed_test.dart`): 1 of 20 held steps showed its own file
+  before, 20 of 20 after; the resting file 113 ms after the last step before, at once after.
+
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
