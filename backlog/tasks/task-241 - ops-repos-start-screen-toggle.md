@@ -53,3 +53,14 @@ Hands-on checks, kept apart from the build steps.
 - [ ] pick a recent folder with the keyboard only
 - [ ] connect to a Neovim from the screen while a local folder is open
 - [ ] an address nobody listens on: the error shows, a recent entry reopens the old repo
+
+## Notes
+
+- 2026-12-04, the user's hands-on round: the repo list keeps its cursor and a recent folder opens
+  from the keyboard, but on the start screen (1) Esc away and back lost the Recent cursor, (2) the
+  filter above it did not filter, (3) `/` did not focus it. Causes: the screen is built only while
+  shown, so its cursor went with it; the filter row was `ExcludeFocus`ed while the screen showed.
+  Fix (ops `22d02a9`, branch `PR-repos-start-screen`): the Repos view keeps the Recent cursor; the
+  filter takes the keyboard on both screens, narrows Recent on the start screen (no repo is
+  picked), `/` there focuses it, Esc / Down / Tab go back to Recent, Enter opens the first match.
+  Test: `test/start_screen_test.dart` (TASK-241 test).
