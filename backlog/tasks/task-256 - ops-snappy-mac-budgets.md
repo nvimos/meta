@@ -8,8 +8,8 @@ labels:
   - ops
   - performance
   - macos
-milestone: release26
-milestone_id: m-0
+milestone: Q1 2027
+milestone_id: m-3
 dependencies:
   - TASK-255
 ordinal: 256000
@@ -18,7 +18,11 @@ priority: low
 
 ## Description
 
-Part of the OpenSpec change `ops-mac-runner` (milestone release26).
+Part of the OpenSpec change `ops-mac-runner`. Moved from release26 to Q1 2027 (2026-12-04): the
+Mac is no longer available, and the app is already snappy on an M1, so it is not urgent.
+
+The target for snappiness (the user, 2026-12-04): Ops is usable on a CPU from about 2018. The
+budgets aim at that class of machine, not at the M1.
 
 The Mac runner (an M1 Pro) is much faster than the Windows machine, so a budget that passes on
 Windows says little there. The aim: Ops stays snappy on hardware slower than the M1, so the Mac runs
