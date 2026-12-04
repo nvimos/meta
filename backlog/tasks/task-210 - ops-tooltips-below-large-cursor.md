@@ -4,7 +4,7 @@ title: 'ops tooltips: place them below a large mouse pointer'
 status: Needs Test
 assignee: []
 created_date: '2026-11-23'
-updated_date: '2026-11-30'
+updated_date: '2026-12-04'
 labels:
   - ops
   - ui
@@ -19,6 +19,18 @@ ops: with Windows' large mouse pointer (Accessibility > Mouse pointer size), too
 
 Change: `openspec/changes/ops-tooltips-below-large-cursor/`
 
+## Notes
+
+2026-12-04, the user tried it: tooltips sat too far from the pointer, and Automatic picked a size
+that did not match the pointer. New rule from the user, built on branch `PR-tooltip-placement`:
+- a tooltip sits just above the pointer's tip, centred on it; the gap is half the pointer's size,
+  at most 8 px (the user said "half the cursor size but no more than 8 pixels", read that way)
+- near the top edge of the window, where it does not fit, it goes below the whole pointer
+- what Automatic got wrong: Windows draws the pointer at `CursorBaseSize` times the display scale,
+  so in the app's logical px it is the base size itself; Automatic also divided by the scale (an
+  80 px pointer read as 64 at 125 %), and the old placement measured from the control's centre
+- the Settings number is now the pointer size; Automatic shows "pointer 80 px"
+
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 with a large pointer every tooltip shows fully below it
@@ -30,6 +42,7 @@ Change: `openspec/changes/ops-tooltips-below-large-cursor/`
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Accessibility pointer sizes 1, 6 and 15: tooltips sit clear of the pointer (Automatic)
+- [ ] Accessibility pointer sizes 1, 6 and 15: tooltips sit just above the pointer, at most 8 px away (Automatic)
+- [ ] a control at the top of the window: the tooltip shows below the pointer, clear of it
 - [ ] Changing the pointer size in Windows moves the next tooltip without a restart
 - [ ] Settings → Window → TOOLTIPS: Automatic shows what was found; a fixed number overrides it
