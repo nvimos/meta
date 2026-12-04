@@ -61,3 +61,16 @@ Hands-on checks, kept apart from the build steps.
 - [x] Add and Ignore on the third row, Alt+] to History, move there, Alt+[ back: the third row has the keyboard
 - [x] Changes with the keyboard in the diff, switch away and back: the diff has it again
 - [ ] a rail click into a mode, then `j`: it moves in the mode
+
+## Notes
+
+- 2026-12-04, test round, three findings (nvimos-ops `fb794ae`, tests in `test/mode_focus_test.dart`)
+  - Crawler to Tasks lost the keys: did not reproduce on main `48388a6` (Repos, Log, the Repos start
+    screen, a pick that reconnects to another repo; rail click, Alt+N, Alt+[ / Alt+]); a test pins
+    Repos and Log to Tasks, then `j`. If it shows again, note what was on screen before the switch
+  - Settings ignored `j` and took `?` as its search (it matched the slash key, not the character):
+    `?` opens Help, `/` the search, `j` / `k` and the arrows scroll the page, Page Up / Down a view
+    less one line
+  - Help's Left / Right went to a key out of view, or out of the grid (Flutter's directional focus):
+    the grid now moves by its own neighbours and scrolls the key into view; an arrow from the mode
+    itself takes the first key in view

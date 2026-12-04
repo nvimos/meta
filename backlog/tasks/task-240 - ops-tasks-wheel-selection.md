@@ -58,3 +58,13 @@ Hands-on checks, kept apart from the build steps.
 - [ ] repeat across facet/group changes: never two rows lit as selected at once
 - [ ] plain wheel (scroll mode) still scrolls the viewport without moving the selection unless
       Shift+wheel / step mode says otherwise
+
+## Notes
+
+- 2026-12-04, test round: a middle click over the Repos list did nothing; Tasks and Add and Ignore
+  switch the wheel to step the cursor
+  - the Repos list now sits in `WheelMode` as they do (a notch steps a row, Shift + the wheel the
+    wheel step, the next middle click scrolls again)
+  - the list never brought its cursor into view, so `j` or a step walked it off screen; every move
+    now reveals its row; `test/repos_view_test.dart` steps past the bottom edge (nvimos-ops
+    `6adb9f6`)

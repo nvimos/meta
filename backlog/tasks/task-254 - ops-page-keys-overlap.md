@@ -51,3 +51,12 @@ Hands-on checks, kept apart from the build steps.
 - [ ] a diff: Page Down keeps the last visible line at the top
 - [ ] the preview of a long file: the same
 - [ ] Page Up back: the view returns to where it was
+
+## Notes
+
+- 2026-12-04, test round: Page Up / Down in Add and Ignore's preview paged the list, not the preview
+  - the build tested predated nvimos-ops `eb1945f` (Tab and Right reach the side pane), which gave
+    the preview the keys; with it, a click in the preview or Right from the list pages it
+  - the step still used an 18 px line where a preview line is 16.9 (`T.code`); it now uses
+    `PreviewPane.lineHeight`; `test/add_ignore_preview_page_test.dart` pins raw text and rendered
+    markdown (nvimos-ops `9be0c1d`)
