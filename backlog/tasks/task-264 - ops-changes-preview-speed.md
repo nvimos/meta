@@ -1,7 +1,7 @@
 ---
 id: TASK-264
 title: 'ops: the Changes diff shows at once when the cursor moves; the previews are snappy'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-04'
 labels:
@@ -55,13 +55,30 @@ The plan, cheapest first, each measured with `changes.diff` and `make snappy`:
 
 ## Checks
 
-- [ ] untracked: the diff from the file, no git; binary and oversize files say so
-- [ ] the batched diff cache, invalidated per path by the watcher and the index
-- [ ] a hit draws without the debounce; a miss loads the one file
-- [ ] the selection notifier; the old diff dimmed until the new one comes
-- [ ] the prefetch window and its cap, if (2) does not cover the fixture
-- [ ] the relay's batched call; an older relay degrades to one file per call
-- [ ] spans: `changes.diff` (hit / miss), `addIgnore.preview`; a `make snappy` gate on steps
+- [x] untracked: the diff from the file, no git; binary and oversize files say so
+- [x] the batched diff cache, invalidated per path by the watcher and the index
+- [x] a hit draws without the debounce; a miss loads the one file
+- [x] the selection notifier; the old diff dimmed until the new one comes
+- [x] the prefetch window and its cap, if (2) does not cover the fixture
+- [x] the relay's batched call; an older relay degrades to one file per call
+- [x] spans: `changes.diff` (hit / miss), `addIgnore.preview`; a `make snappy` gate on steps
+
+What was built (2026-12-04):
+
+- a step in the snappy test: 288 ms p50 before, 92 ms after (the new diff's lines; the lists
+  are not rebuilt), 47 ms on the Mac; a wheel step 16 ms there. The snappy gate "a move rebuilds
+  no headers or folder rows" is a real gate for Changes now (Pull request still pending)
+- untracked files: read by Ops, no git; over 1 MB or not a plain file still go to git. Binary as
+  git decides it (a NUL in the first 8,000 bytes)
+- the cache: each side's batch after every status change, single files as loaded, at most 400;
+  a batch over 200,000 lines is not kept. Renames stay out of it: the whole-tree diff pairs the
+  old and new path, the one-file diff the hunk actions use does not
+- read ahead: three files each way around the cursor, the way it moves first; tracked files wait
+  for their batch
+- the window size stays fixed (3): the batch covers the tracked files of the fixture, so no
+  setting was needed
+- relay: `nvimos.git.diff_all`; an older relay answers "a nil value", Ops loads one by one
+- spans: `changes.diff` (a miss), `changes.diff.hit`, `changes.diffAll`, `addIgnore.preview`
 
 ## Verify
 
