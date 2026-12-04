@@ -1,7 +1,7 @@
 # ops: polish 2026
 
 Tags: ops, ui, performance
-Status: In Progress (backlog TASK-241 to TASK-248, TASK-250 to TASK-252, TASK-254, TASK-264)
+Status: In Progress (backlog TASK-241 to TASK-248, TASK-250 to TASK-252, TASK-254, TASK-264, TASK-265)
 Milestone: release26
 Milestone-Id: m-0
 
@@ -31,6 +31,8 @@ release, so what is done and what is left reads in one place.
   (In Progress)
 - TASK-264: the Changes diff shows at once when the cursor moves: no git for an untracked file, one
   batched diff for the list, a cache, the selection notified on its own (To Do)
+- TASK-265: column labels above every Tasks list; a click on one sorts by that column, a second
+  click reverses (In Progress)
 
 ## TASK-250: a busy folder makes Ops reload all the time
 
