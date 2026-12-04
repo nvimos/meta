@@ -13,6 +13,7 @@ milestone_id: m-0
 dependencies:
   - TASK-255
 ordinal: 256000
+priority: low
 ---
 
 ## Description

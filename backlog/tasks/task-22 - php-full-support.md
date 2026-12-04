@@ -12,7 +12,7 @@ labels:
   - release-v2026
 dependencies: []
 ordinal: 22000
-priority: medium
+priority: high
 milestone: release26
 milestone_id: m-0
 ---
