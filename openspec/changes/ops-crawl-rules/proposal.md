@@ -1,0 +1,63 @@
+# the Repos crawl: fewer calls, better skip rules, seven levels
+
+Status: Built 2026-12-06 on the branch `PR-crawl-rules` (ops), not yet tried in the app.
+
+## Why
+
+The Repos mode's crawl finds the checkouts below a start folder. On a home folder it spends most of
+its time in folders that never hold one: package stores, browser caches, tool installs, build
+caches. Its skip list is short, matched by name only, and also skips names people give their own
+folders (`build`, `bin`, `out`, `target`, `dist`, `vendor`), so a checkout inside one of those is
+never found. And every folder costs two calls: a stat for `.git`, then the listing.
+
+With better rules the crawl can go deeper for the same cost, so the default depth goes from 5 to 7.
+
+## The idea
+
+- One call per folder
+  - above the depth limit, a folder is listed once; a `.git` in that listing (a folder for a clone,
+    a file for a worktree or submodule, any casing) makes it a repository, with no stat
+  - only folders at the depth limit, which are never listed, get the one stat for `.git`
+- Skip by name and place, before a folder is opened
+  - packages (`node_modules`, `site-packages`, `.m2`, `.gradle`, `.pub-cache`, ...), bytecode
+    (`__pycache__`, `.pytest_cache`, ...), build caches (`.dart_tool`, `.next`, `.turbo`, ...),
+    browser caches (`Cache_Data`, `GPUCache`, `Code Cache`, `Service Worker`, ...), `.cache`, trash,
+    other version control data (`.hg`, `.svn`), editor settings (`.idea`, `.vscode`)
+  - by place: `AppData/Local/Temp`, `AppData/Local/Microsoft`, `AppData/Local/Packages`,
+    `go/pkg/mod`, `.local/share/nvim`, `scoop/apps`, ...: the end of the path must match
+  - tool installs and their clones: `.rustup`, `.cargo`, `.nvm`, `.pyenv`, `.conda`, plugin
+    managers' folders; these hold repositories, but not the user's
+  - system folders at the root of any drive (`Windows`, `Program Files`, `ProgramData`,
+    `$WinREAgent`, ...), not only on `C:`; `/usr`, `/proc` and the like at `/` elsewhere
+- Skip by layout, from the listing the walk already has, whatever the folder is called
+  - a browser cache (`index`, `data_0`, `data_1`), a browser profile (`Local State` with `Default`),
+    a Python environment (`pyvenv.cfg`, or `Scripts`, `Lib`, `Include`), a Rust build folder
+    (`deps`, `incremental`, `build`, `examples`), a bare repository (`HEAD`, `objects`, `refs`)
+  - a checksum store: most subfolders named `00`-`ff`, or nearly all names hex or UUIDs
+  - a folder of mostly compiled files (`.pyc`, `.class`, `.o`)
+- Names people use themselves are walked: `build`, `bin`, `out`, `target`, `dist`, `obj`,
+  `vendor`, `coverage`. Missing a repository is worse than walking a cache; a real cache under such
+  a name is caught by its layout.
+- The browsed folder itself is never skipped by its layout: it is where the user asked to look.
+- The default depth is 7 (was 5); the setting keeps its range of 1 to 12.
+
+## Use cases
+
+- I open Repos on `C:/Users/me`. The checkouts in `~/ws/<group>/<project>` six levels down now
+  show up without touching the setting, and the crawl does not open `AppData/Local/Packages` or
+  the Chrome profile.
+- I keep a clone in `~/bin/tools`. It used to be invisible, since `bin` was skipped; now it is
+  listed.
+- A Rust project outside git has a `target` folder: the crawl opens it once, sees the build
+  layout, and goes no further.
+
+## Technical
+
+- `lib/local/crawl_rules.dart`: `CrawlRules.byName(path, windows:)` and
+  `CrawlRules.byLayout(children)`, each returning the reason or null; no calls of their own
+- `lib/local/browser.dart`: the walk lists a folder and checks the listing for `.git`; the stat
+  only at the depth limit; `skip` and `skipTrees` replaced by the rules; `depthDefault = 7`
+- `maxDirectories` stays at 20,000
+- tests in `test/local_browser_test.dart`: the repository from the listing with one stat at the
+  limit; a checkout inside `build` found; caches skipped by name, place and layout; system folders
+  on `D:`
