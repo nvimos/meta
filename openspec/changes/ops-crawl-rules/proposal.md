@@ -65,6 +65,18 @@ With better rules the crawl can go deeper for the same cost, so the default dept
   tab: 1,000 to 1,000,000, default 20,000 as before. Like the depth it applies to the next crawl.
   The message of a stopped crawl says to narrow the folder or raise the limit in Settings.
 
+- The crawl runs from the command line too: `ops.exe --crawl [folder] [--depth N] [--limit N]
+  [--skips]` starts no window, walks, prints the report and exits
+  - one line per item, the kind first: `match` (a repository), `skip` (how many folders each rule
+    skipped, by its reason), `slow` and `wide` (the slowest and widest folders), `done` (time,
+    depth, folders, repositories, skips); `--skips` adds a `drop` line for every skipped folder
+    with its reason; a crawl stopped at the folder limit says so and names `--limit`
+  - exit code 0 when done, 1 when the folder is not there, 2 for a bad flag; `--help` prints the
+    usage
+  - depth and limit take the defaults, not the saved settings
+  - `make crawl dir=C:/ depth=7 skips=1` runs it and waits, since the shell does not wait for a
+    window program
+
 ## Use cases
 
 - I open Repos on `C:/Users/me`. The checkouts in `~/ws/<group>/<project>` six levels down now
@@ -85,6 +97,10 @@ With better rules the crawl can go deeper for the same cost, so the default dept
   `CrawlRules.byLayout(children)`, each returning the reason or null; no calls of their own
 - `lib/local/browser.dart`: the walk lists a folder and checks the listing for `.git`; the stat
   only at the depth limit; `skip` and `skipTrees` replaced by the rules; `depthDefault = 7`
+- `lib/local/crawl_cli.dart`: `parseCrawlArgs`, `runCrawl`, `formatCrawl`; `lib/main.dart` calls
+  them before the app starts and exits; `windows/runner/main.cpp` binds stdout and stderr to the
+  parent's console when the command line has `--crawl`, unless they were redirected; `ScanReport`
+  gains `skipReasons` and `skips`, filled when `RepoBrowser.collectSkips` is on
 - `maxDirectories` becomes `RepoBrowser.maxFolders` (an instance field, like `maxDepth`), with
   `folderLimitMin`, `folderLimitMax` and `folderLimitDefault`; the pref key is `scanFolderLimit`;
   `SettingsState.typeScanFolderLimit` saves a valid number and calls `onFolderLimit`, which the
