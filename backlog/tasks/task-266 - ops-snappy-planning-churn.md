@@ -54,3 +54,11 @@ Hands-on checks, kept apart from the build steps.
 - [ ] `make planning-churn dir=<a temp copy of nvimos-meta>` prints one line per toggled box, and Ops open on that copy follows each change
 - [ ] `make snappy-app` reports the churn writes beside the Tasks timings, and the Tasks keys stay within budget
 - [ ] `make snappy-app churn=0` runs without the churn
+
+## Decision (review) 2026-12-06
+
+Pull request mode/move (66 ms build) is fixed in branch `PR-snappy-budget` (0bb4383): a file step no
+longer notifies the whole state. Judged from the widget-count run only (`make snappy` passes); not yet
+re-measured in `make snappy-app`. The Tasks interactions during the churn (Open tasks, Done, All tasks
+switch) and Changes mode/stage were not touched: they need a CPU profile of a reload, and the churn
+runs on a debug-loaded machine (raster 16-19 ms is near the budget even idle). Left open on purpose.
