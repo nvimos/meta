@@ -15,5 +15,5 @@ Hands-on checks, kept apart from the build steps.
 
 - [ ] 2.1 Repos on the home folder: the console's scan report shows fewer folders visited and a
   shorter time than on `main` with the same depth
-- [ ] 2.2 a checkout inside a folder named `bin` or `build` is listed
+- [ ] 2.2 a checkout inside a folder named `build` is listed; nothing inside `bin` or `vendor` is
 - [ ] 2.3 with depth 7, the crawl does not stop at the 20,000-folder limit on the home folder

@@ -19,7 +19,8 @@ With better rules the crawl can go deeper for the same cost, so the default dept
     a file for a worktree or submodule, any casing) makes it a repository, with no stat
   - only folders at the depth limit, which are never listed, get the one stat for `.git`
 - Skip by name and place, before a folder is opened
-  - packages (`node_modules`, `site-packages`, `.m2`, `.gradle`, `.pub-cache`, ...), bytecode
+  - programs: `bin` anywhere, which covers `/bin`, `/usr/bin`, `/usr/local/bin` and `.local/bin`
+  - packages (`node_modules`, `vendor`, `site-packages`, `.m2`, `.gradle`, `.pub-cache`, ...), bytecode
     (`__pycache__`, `.pytest_cache`, ...), build caches (`.dart_tool`, `.next`, `.turbo`, ...),
     browser caches (`Cache_Data`, `GPUCache`, `Code Cache`, `Service Worker`, ...), `.cache`, trash,
     other version control data (`.hg`, `.svn`), editor settings (`.idea`, `.vscode`)
@@ -33,11 +34,14 @@ With better rules the crawl can go deeper for the same cost, so the default dept
   - a browser cache (`index`, `data_0`, `data_1`), a browser profile (`Local State` with `Default`),
     a Python environment (`pyvenv.cfg`, or `Scripts`, `Lib`, `Include`), a Rust build folder
     (`deps`, `incremental`, `build`, `examples`), a bare repository (`HEAD`, `objects`, `refs`)
+  - other people's packages under any name: Composer's (`autoload.php` beside `composer/`, as in
+    every WordPress plugin's `vendor`), Go's (`modules.txt` and only folders named after hosts,
+    such as `golang.org/`)
   - a checksum store: most subfolders named `00`-`ff`, or nearly all names hex or UUIDs
   - a folder of mostly compiled files (`.pyc`, `.class`, `.o`)
-- Names people use themselves are walked: `build`, `bin`, `out`, `target`, `dist`, `obj`,
-  `vendor`, `coverage`. Missing a repository is worse than walking a cache; a real cache under such
-  a name is caught by its layout.
+- Names people use themselves are walked: `build`, `out`, `target`, `dist`, `obj`, `coverage`.
+  Missing a repository is worse than walking a cache; a real cache under such a name is caught by
+  its layout. `bin` and `vendor` stay skipped: programs and other people's code.
 - The browsed folder itself is never skipped by its layout: it is where the user asked to look.
 - The default depth is 7 (was 5); the setting keeps its range of 1 to 12.
 
@@ -46,8 +50,10 @@ With better rules the crawl can go deeper for the same cost, so the default dept
 - I open Repos on `C:/Users/me`. The checkouts in `~/ws/<group>/<project>` six levels down now
   show up without touching the setting, and the crawl does not open `AppData/Local/Packages` or
   the Chrome profile.
-- I keep a clone in `~/bin/tools`. It used to be invisible, since `bin` was skipped; now it is
-  listed.
+- I keep a clone in `~/ws/build/tools`. It used to be invisible, since `build` was skipped; now
+  it is listed.
+- A WordPress site under `Local Sites` has 8 plugins, each with a Composer `vendor`: none of them
+  is opened.
 - A Rust project outside git has a `target` folder: the crawl opens it once, sees the build
   layout, and goes no further.
 
