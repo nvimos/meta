@@ -9,6 +9,9 @@
 - [x] 1.4 tests: one stat at the limit; a checkout inside `build`; caches by name, place and
   layout; system folders on another drive
 
+- [x] 1.5 the folder limit as a setting (Crawl limit, 1,000 to 1,000,000, default 20,000), with
+  tests for the state, the stop message and the Settings tab
+
 ## 2. Verify
 
 Hands-on checks, kept apart from the build steps.
@@ -17,3 +20,5 @@ Hands-on checks, kept apart from the build steps.
   shorter time than on `main` with the same depth
 - [ ] 2.2 a checkout inside a folder named `build` is listed; nothing inside `bin` or `vendor` is
 - [ ] 2.3 with depth 7, the crawl does not stop at the 20,000-folder limit on the home folder
+- [ ] 2.4 Settings > Opening > Crawl limit: type 50000, crawl again; a number below 1,000 is flagged
+  and not saved; the value is still there after a restart

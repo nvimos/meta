@@ -44,6 +44,9 @@ With better rules the crawl can go deeper for the same cost, so the default dept
   its layout. `bin` and `vendor` stay skipped: programs and other people's code.
 - The browsed folder itself is never skipped by its layout: it is where the user asked to look.
 - The default depth is 7 (was 5); the setting keeps its range of 1 to 12.
+- The ceiling on how many folders one crawl opens becomes a setting, Crawl limit in the Opening
+  tab: 1,000 to 1,000,000, default 20,000 as before. Like the depth it applies to the next crawl.
+  The message of a stopped crawl says to narrow the folder or raise the limit in Settings.
 
 ## Use cases
 
@@ -63,7 +66,10 @@ With better rules the crawl can go deeper for the same cost, so the default dept
   `CrawlRules.byLayout(children)`, each returning the reason or null; no calls of their own
 - `lib/local/browser.dart`: the walk lists a folder and checks the listing for `.git`; the stat
   only at the depth limit; `skip` and `skipTrees` replaced by the rules; `depthDefault = 7`
-- `maxDirectories` stays at 20,000
+- `maxDirectories` becomes `RepoBrowser.maxFolders` (an instance field, like `maxDepth`), with
+  `folderLimitMin`, `folderLimitMax` and `folderLimitDefault`; the pref key is `scanFolderLimit`;
+  `SettingsState.typeScanFolderLimit` saves a valid number and calls `onFolderLimit`, which the
+  shell points at the browser; the Settings view's `_WheelField` became the general `_NumberField`
 - tests in `test/local_browser_test.dart`: the repository from the listing with one stat at the
   limit; a checkout inside `build` found; caches skipped by name, place and layout; system folders
   on `D:`
