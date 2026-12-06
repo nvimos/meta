@@ -23,6 +23,12 @@ into master, branches develop and v2026 made; CLAUDE.md ## Release 2026)
 
 From `todo-2026-neovim011.md`, section "release v2026".
 
+## Progress
+
+- 2026-12-06: not touched, your decision. State: nvim `v2026` is at 8121496 and the 18-item checklist is done there except
+  items 1 (TASK-41, one machine-specific failure left), 3 (TASK-43, hand tests) and anything left in TASK-86. The branch
+  `PR-release26-cleanup` (cleanup tasks 87-93, TASK-116, TASK-27) is made from `v2026` and not merged.
+
 ## Original notes
 
 ```markdown

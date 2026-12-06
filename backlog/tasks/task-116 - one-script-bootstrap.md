@@ -1,7 +1,7 @@
 ---
 id: TASK-116
 title: 'one-script bootstrap'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-08'
 labels:
@@ -48,6 +48,25 @@ Change: `openspec/changes/bootstrap-and-ci/`.
 - found on the way: nvim-treesitter `main` wants Neovim 0.12+ and a tree-sitter CLI not from npm,
   the config says 0.11+ and uses npm's CLI on Windows; `tests/Makefile` uses `pwsh.exe`, so it
   won't run on Linux as is
+
+## Progress
+
+- 2026-12-06: `bootstrap.ps1` and `bootstrap.sh` written in the nvim repo (branch `PR-release26-cleanup`, commit a02b1a3;
+  change `bootstrap-and-ci`, tasks 1.1 and 1.2). They install the base tools only (Neovim, git, curl, ripgrep, fd, make,
+  C compiler, Node, Python, pwsh) and skip what is on PATH; `-Extra` / `--extra` adds Go and PHP, `-Optional` adds lazygit
+  and glow; `-WhatIf` / `--dry-run` change nothing. `install.md` points at them. The `.sh` passed `sh -n`; the `.ps1`
+  parsed and ran as `-WhatIf` (nothing missing on this machine). Neither ran an install; CI (1.3, 1.4) not started.
+
+**Decision (review):** 2026-12-06: scope kept small: no Mason packages or treesitter parsers (lazy.nvim and Mason do that on
+first start), no Nerd Font, WSL, Docker or AI tools (manual, per install.md). The Linux script does not install Neovim
+0.11+ when the distro's is older; it says so. Package names for dnf, pacman and Termux are inferred, as in `dependencies.md`.
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] `bootstrap.ps1 -WhatIf` and `bootstrap.sh --dry-run` list what you expect
+- [ ] on a clean Windows VM and an isolated `NVIM_APPNAME` profile (change tasks 2.1, 2.2)
 
 ## Original notes
 

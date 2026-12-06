@@ -1,7 +1,7 @@
 ---
 id: TASK-27
 title: 'llm chat in a buffer'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-11-05'
 labels:
@@ -54,6 +54,23 @@ From `todo-ideas.md`, section "ideas october".
 - 2026-11-28: survey written into `backlog/docs/doc-7 - llm-chat-survey.md`, section "Survey
   2026-11-28" (commit 00d8ad4): 13 plugins, best fits, what codecompanion lacks, ideas to take and
   to avoid, arguments for theirs versus genja-ask; desk survey only, nothing installed or run
+
+## Progress
+
+- 2026-12-06: the cheap route taken: codecompanion (installed, Claude Code over ACP) with answered questions folded closed
+  by a `foldexpr` on its `## Me` headers: `lua/genja/chat-folds.lua`, enabled from `lua/lazyp/langs-comps/codecompanion.lua`
+  (nvim branch `PR-release26-cleanup`, commit d930624; change `llm-chat-buffer` task 1.3). The question being typed never
+  folds; answers stay open; `zo` / `za` open a question. Checked headless on a sample buffer, not in a real chat.
+
+**Decision (review):** 2026-12-06: picked "use codecompanion" over building on genja-ask (survey doc-7: no streaming, cancel
+or provider code to own). That is the open choice of change task 1.2; revert it if you want genja-ask extended instead.
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] `:CodeCompanionChat`, ask twice: the first question is folded, the current one is not, answers are open
+- [ ] a ten-turn conversation on two providers (change task 2.1)
 
 ## Original notes
 

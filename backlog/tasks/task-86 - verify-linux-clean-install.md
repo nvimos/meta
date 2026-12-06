@@ -30,6 +30,12 @@ From `legacy/todo-cleanup-release-2026.md`, section "cleanup release 2026".
 - [ ] #2 test on a VPS / free shell
 - [ ] #3 try it in an isolated NVIM_APPNAME profile
 
+## Progress
+
+- 2026-12-06: not done: needs a Linux or WSL machine, and none was used in this round. What could be checked from here:
+  `bootstrap.sh` (TASK-116) passes `sh -n`; `tests/Makefile` still sets `SHELL := pwsh.exe`, so the tests will not run on
+  Linux as they are (found in `dependencies.md`); nvim-treesitter `main` wants Neovim 0.12+.
+
 ## Original notes
 
 ```markdown

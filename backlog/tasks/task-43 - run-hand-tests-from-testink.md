@@ -30,6 +30,15 @@ From `todo-2026-neovim011.md`, section "release v2026".
   - `backlog/docs/doc-74 - untested-2026-11-05.md`: Untested features, 2026-11-05 (auto-todo-20261105-2109)
   - `backlog/docs/doc-75 - untested-2026-11-10.md`: Untested, 2026-11-10 (auto-todo-20261110-0032)
 
+## Progress
+
+- 2026-12-06: not done, it is hands-on by definition. State of the lists: `doc-9 - testink-now.md` has 2 open items; the
+  untested lists hold open items (doc-69: 30, doc-70: 3, doc-71: 5, doc-72: 6, doc-73: 5, doc-74: 32, doc-75: 9; `- [ ]`
+  lines, counted by grep).
+
+**Decision (review):** 2026-12-06: the task says "all, or a must-pass subset: open". Proposal: the must-pass subset is
+doc-9 plus doc-75 and doc-74 (the newest, 43 items); the older lists are mostly features since superseded. Your call.
+
 ## Original notes
 
 ```markdown
