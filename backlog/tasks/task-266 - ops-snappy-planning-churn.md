@@ -62,3 +62,16 @@ longer notifies the whole state. Judged from the widget-count run only (`make sn
 re-measured in `make snappy-app`. The Tasks interactions during the churn (Open tasks, Done, All tasks
 switch) and Changes mode/stage were not touched: they need a CPU profile of a reload, and the churn
 runs on a debug-loaded machine (raster 16-19 ms is near the budget even idle). Left open on purpose.
+
+## Decision (review) 2026-12-06, second pass (branch `PR-snappy-budget2`, de08d91)
+
+Cause of the Tasks keys over budget under the churn: a reload of one planning file built every list
+row again (907 widgets, 250-500 ms in the debug test). `TaskRows` now keeps a row's content while its
+task/change is the same object and its change/branch/task are equal; gate `test/tasks_reload_cost_test.dart`.
+`make snappy-app` after it (2026-12-06, another test running on the machine): every Tasks key has build
+0.2-1.7 ms (was 36 ms for Open tasks/move). Still over 16.7 ms: raster only (To Do/switch 22, Needs
+Test/click 22, Needs Test/detail 24, Done/switch 18) and Pull request mode (move build 14.6 ms,
+raster 19-24). Judged a loaded debug-machine raster artefact for Tasks, not chased. Not done: the
+sidebar (287 widgets) and list header (144) still rebuild on a reload; Changes mode/stage (build 2.6,
+raster 18.8) was not profiled; Pull request mode/move build is still 14.6 ms in the app though the
+widget-count gate passes. The user may want to review these.
