@@ -19,6 +19,10 @@ With better rules the crawl can go deeper for the same cost, so the default dept
     a file for a worktree or submodule, any casing) makes it a repository, with no stat
   - only folders at the depth limit, which are never listed, get the one stat for `.git`
 - Skip by name and place, before a folder is opened
+  - coding tools' state: inside `.claude` and `.grok` everything is skipped except `worktrees`,
+    whose checkouts are the user's
+  - game saves: `Saves`, `Game Save` and `Game Saves` anywhere below a `Documents` folder; the
+    same names elsewhere are walked
   - WordPress's own code: `wp-includes` and `wp-admin`; `wp-content` (plugins, themes) is walked
   - programs: `bin` anywhere, which covers `/bin`, `/usr/bin`, `/usr/local/bin` and `.local/bin`
   - packages (`node_modules`, `vendor`, `site-packages`, `.m2`, `.gradle`, `.pub-cache`, ...), bytecode
