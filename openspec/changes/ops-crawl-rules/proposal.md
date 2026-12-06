@@ -39,6 +39,18 @@ With better rules the crawl can go deeper for the same cost, so the default dept
     such as `golang.org/`)
   - a checksum store: most subfolders named `00`-`ff`, or nearly all names hex or UUIDs
   - a folder of mostly compiled files (`.pyc`, `.class`, `.o`)
+  - a catalogue: 20 or more folders named with one character (`A`-`Z`, `0`-`9`, `#`), making up
+    90 % or more of its folders, like a collection of ROMs sorted by first letter
+  - an installed program: an uninstaller (`unins000.exe`, `uninstall.exe`), the Unity player
+    (`UnityPlayer.dll`, or a `*_Data` folder beside an `.exe`), Steam's library (`steam_api.dll`),
+    or 16 or more `.dll` files beside an `.exe`; a repository's own folder is never judged by
+    this, since its `.git` is found first, and a folder with DLLs but no `.exe` is walked
+  - an install prefix: `bin` and `lib` beside `share`, `include` or `etc`
+- Skip dead ends, from what the walk has already seen
+  - a folder with 40 or more subfolders whose first 8 listed ones are plain leaves (no folder
+    inside, no `.git`): the rest are not opened. A collection with a folder per item is the typical
+    case, and it needs no names. A repository or a subfolder among the first 8 keeps the group
+    walked. Known limit: a repository after 8 plain leaves among 40 or more siblings is missed.
 - Names people use themselves are walked: `build`, `out`, `target`, `dist`, `obj`, `coverage`.
   Missing a repository is worse than walking a cache; a real cache under such a name is caught by
   its layout. `bin` and `vendor` stay skipped: programs and other people's code.
@@ -55,6 +67,8 @@ With better rules the crawl can go deeper for the same cost, so the default dept
   the Chrome profile.
 - I keep a clone in `~/ws/build/tools`. It used to be invisible, since `build` was skipped; now
   it is listed.
+- I have a games folder with a ZX Spectrum collection of 9,000 folders, sorted into `A` to `Z`.
+  The crawl no longer opens any of them. Crawling `C:/` falls from 14 s to under 1 s.
 - A WordPress site under `Local Sites` has 8 plugins, each with a Composer `vendor`: none of them
   is opened.
 - A Rust project outside git has a `target` folder: the crawl opens it once, sees the build

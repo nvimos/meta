@@ -12,6 +12,12 @@
 - [x] 1.5 the folder limit as a setting (Crawl limit, 1,000 to 1,000,000, default 20,000), with
   tests for the state, the stop message and the Settings tab
 
+- [x] 1.6 rules from the games and tools folders: catalogue, installed program, install prefix,
+  `pub-cache` names, and the dead-end group in the walk; tests for each, with a case that must not
+  be skipped
+- [x] 1.7 measured on the real disk against the old crawl: the same repositories found on `C:/` and
+  the home folder, at depth 5 and 7
+
 ## 2. Verify
 
 Hands-on checks, kept apart from the build steps.
