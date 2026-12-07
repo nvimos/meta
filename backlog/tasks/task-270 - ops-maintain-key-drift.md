@@ -1,0 +1,40 @@
+---
+id: TASK-270
+title: 'ops: test that Help keyTable and PLAN Keys stay in sync'
+status: Needs Test
+assignee: []
+created_date: '2026-12-07'
+labels:
+  - ops
+  - maintainability
+  - keys
+milestone: release26
+milestone_id: m-0
+dependencies: []
+ordinal: 270000
+priority: high
+---
+
+## Description
+
+Part of OpenSpec change `ops-maintainability`.
+
+A new key today must land in the handler, Help `keyTable`, and PLAN `### Keys`. Add a test (and
+optional `make key-drift`) that compares chords on both doc sides with an explicit alias map
+(`M-]` ↔ `Alt+[]`, and similar). Fail when a chord exists on only one side. Do not parse every
+`KeySequence` in v1. When TASK-268 moves Keys, retarget the PLAN path in the same commit as the
+move.
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 a test fails if a PLAN Keys chord has no Help counterpart (after aliases)
+- [ ] #2 a test fails if a Help chord has no PLAN counterpart (after aliases)
+- [ ] #3 alias map is documented in the test or a tiny helper; no silent ignore of real drift
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] temporarily drop one Help row in a worktree; the test names it
+- [ ] `make analyze` and the new test file pass on a clean tree
