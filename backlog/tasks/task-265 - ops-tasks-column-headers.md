@@ -1,7 +1,7 @@
 ---
 id: TASK-265
 title: 'ops Tasks: column labels above every list, a click sorts by that column'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-04'
 labels:
