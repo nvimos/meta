@@ -24,6 +24,8 @@ becomes an initiative, and this proposal is its first part.
 
 ## Where Ops stands (2026-12-07)
 
+The relay, the Neovim config and this repo are in [baseline.md](baseline.md).
+
 Read from the workflows, make targets, local settings and task files; no tests were run. The other
 projects have not been looked at.
 
