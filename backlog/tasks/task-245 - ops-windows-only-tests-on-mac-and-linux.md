@@ -8,11 +8,11 @@ labels:
   - ops
   - frontend
   - ci
-milestone: release26
-milestone_id: m-0
 dependencies: []
 ordinal: 245000
-priority: low
+priority: medium
+milestone: release26
+milestone_id: m-0
 ---
 
 ## Description
