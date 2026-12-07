@@ -133,4 +133,6 @@ them. Where should the one copy be?
 
 ### Not checked
 
-- Does Backlog.md keep an unknown `initiatives` folder and `Initiative:` line untouched?
+- Backlog.md and an unknown `initiatives` folder or `Initiative:` line: its source says both are
+  left alone (details and sources in `ops-initiatives`, open questions). Not tried by running it,
+  and not against the installed version.
