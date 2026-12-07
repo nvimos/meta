@@ -22,6 +22,10 @@ only the matching settings, from all tabs, grouped by tab, with the matches high
 controls working in place. Clearing it brings the tabs back. Every setting becomes an entry in one
 list, so the tabs and the results come from the same data.
 
+When TASK-260 has landed, typing `remote` should find the two `ops-remote-branches` settings
+(Detach / Track it / Ask, and History auto-fetch) via label or description — keep that in the verify
+list once those entries exist. No hard dependency: search works on whatever settings are registered.
+
 ## Checks
 
 - [ ] settings as data (`SettingEntry` list); the tabs built from it, nothing lost
@@ -39,3 +43,4 @@ Hands-on checks, kept apart from the build steps.
 - [ ] a word that is only in a description finds the setting, highlighted
 - [ ] Escape brings back the tab that was open before
 - [ ] a query with no match says so, and the tabs come back when it is cleared
+- [ ] after TASK-260: `remote` finds the two remote-branches settings
