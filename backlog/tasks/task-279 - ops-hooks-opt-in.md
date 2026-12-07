@@ -19,14 +19,17 @@ ordinal: 279000
 OpenSpec change `ops-hooks-opt-in`. The notice reads "Git hooks skipped for security reasons", is
 shown once per repository and recorded in its own state file (`%APPDATA%/nvimos/hooks.json`).
 Settings gets a switch for showing it for new repositories and a per-project switch to run hooks.
-Running hooks reverses a TASK-205 decision: see the pushback and open questions in the proposal
-before building.
+Default is untrusted: no trust prompt, hooks run only when turned on in Settings. A project is
+tracked by directory and remotes, so a moved one is recognized. This changes a TASK-205 decision:
+see the pushback and open questions in the proposal before building.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [ ] #1 new wording, shown once per repository across restarts; returns when the record is removed
 - [ ] #2 the state is in its own file, not in `state.json`
 - [ ] #3 Settings: notice for new repositories, and the per-project hooks switch (off by default)
+- [ ] #4 no trust prompt anywhere; a moved project is recognized by its remote, on any host
+- [ ] #5 no credential from a remote URL is stored
 <!-- AC:END -->
 
 ## Verify

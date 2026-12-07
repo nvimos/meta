@@ -25,14 +25,19 @@ details keep the hooks folder and how to run them (Settings, or commit in Neovim
 
 ### Its own state file
 
-`%APPDATA%/nvimos/hooks.json`, apart from `state.json`, one entry per repository:
+`%APPDATA%/nvimos/hooks.json`, apart from `state.json`, one entry per project: its directory and the
+names and URLs of its remotes.
 
 ```json
 {
   "version": 1,
   "noticeForNewRepos": true,
   "repos": {
-    "c:/users/mara/ws/acme": { "noticeShown": "2027-01-12T09:14:00", "runHooks": false }
+    "c:/users/mara/ws/acme": {
+      "remotes": { "origin": "git.example.org/mara/acme" },
+      "noticeShown": "2027-01-12T09:14:00",
+      "runHooks": false
+    }
   }
 }
 ```
@@ -51,23 +56,38 @@ On the Git tab:
 - A list of the repositories with a record, each with its two states and **Forget** (which removes
   the entry, so the notice comes back and hooks are off).
 
+### No trust prompt
+
+Decided: Ops never asks "do you trust this repository?", not on opening a new one and not later.
+Every project starts untrusted and its hooks do not run. The only way to run them is the user going
+to Settings and turning them on for that project.
+
+### A project that moved
+
+Decided: a project is tracked by its directory and also by its remotes, on any host (nothing relies
+on GitHub). When a project without a record has the remote of a record whose directory is elsewhere,
+Ops says "we had this project somewhere else" and keeps its settings. How far that goes for the
+hooks switch is pushback 9 and open question 4.
+
 ## Use cases
 
 - Mara opens `acme`, which has a `pre-commit`, and commits. She sees "Git hooks skipped for security
   reasons (pre-commit)". Tomorrow she commits again and sees nothing.
 - `acme` is her own project and she wants its linter. In Settings, Git, she turns on **Run git hooks
-  in this repository**, reads what will run, and confirms. Her next commit runs `pre-commit`; a
+  in this repository**, next to the folder and hook names it lists. Her next commit runs
+  `pre-commit`; a
   failure stops the commit and shows the hook's output.
 - Jonas never wants the notice. He turns off the first setting. Hooks stay off everywhere.
+- Mara moves `acme` to another drive and opens it. Ops recognizes it by its remote: the notice is not
+  repeated, and Settings says "enabled earlier at <old path>" beside the switch.
 - Mara deletes `hooks.json`. Every repository is back to hooks off, and the notice shows once again.
 
 ## Pushback
 
-1. **This reverses a settled decision.** `ops-security-posture` says: "The app never runs repo
-   hooks. Not behind a flag, not after a trust dialog." It also lists a per-repo trusted flag under
-   its ideas for later. Building this needs that decision, `SECURITY.md`, Help and `PLAN.md` changed
-   on purpose. The first three parts (wording, said once, the notice setting) do not need it and can
-   ship alone. Recommendation: build them as step one and decide on running hooks separately.
+1. **This changes a settled decision.** `ops-security-posture` says: "The app never runs repo
+   hooks. Not behind a flag, not after a trust dialog." The user decided to build the per-project
+   switch, with the choice made in Settings and never by a prompt. `SECURITY.md`, Help, `PLAN.md` and
+   that proposal must be changed to say so. The notice changes can still ship first.
 2. **"Said once" means it is easy to forget.** Months later a missing hook is silent. Idea: a small
    permanent "hooks skipped" mark near the commit field in such a repository, with the names in its
    tooltip. It costs one line and replaces nagging.
@@ -93,13 +113,39 @@ On the Git tab:
    with no notice. Either the settings say "local mode only", or the relay gets the same rule in its
    own change. Recommendation: say it now, decide the relay with this change.
 
+9. **A remote URL is not proof of identity.** Anyone can write it into `.git/config`: an unpacked
+   archive with a copied `origin` and its own `pre-commit` looks like the moved project. Carrying the
+   hooks opt-in by URL alone would run untrusted code. Recommendation:
+   - the notice-shown marker carries over silently
+   - the hooks opt-in is only offered in Settings ("enabled earlier at <old path>") and stays off
+     until the user turns it on
+
+## Matching by remote
+
+- **Directory first.** A record for the directory wins; remotes are looked at only without one.
+- **Normalisation:** `git@host:team/acme.git`, `ssh://git@host/team/acme` and
+  `https://host/team/acme.git` are one remote: stored as host and path, no scheme, user, trailing
+  slash or `.git`; the host lowercased, the path as written. A non-default port stays. A local path
+  remote is stored canonical. Hosts that use different paths for ssh and https will not match, which
+  errs on the safe side.
+- **Credentials:** anything before `@`, and query strings, are dropped before the URL is stored,
+  shown or logged. A token in `https://user:token@host/...` never reaches `hooks.json`.
+- **Two clones at once:** while the old directory still exists, the second clone is a new project, not
+  a move: its hooks are off and nothing is offered as "moved".
+- **Forks:** a fork has another URL and starts new. A shared `upstream` is not a match: compare
+  `origin`, or the only remote when it has another name.
+- **Several remotes:** all are stored with their names; only the one above is matched.
+- **No remote:** tracked by directory only; a moved one starts over.
+- **Several old records match:** offer nothing; start as new.
+- **Remotes changed in place:** the directory still matches; the stored remotes are updated.
+
 ## Design notes
 
-- **Key:** the canonical path of the repository's common git directory
+- **Directory key:** the canonical path of the repository's common git directory
   (`git rev-parse --git-common-dir`), lowercased on Windows. Worktrees share their hooks folder, so
-  they share the entry. Never a key from inside the repository (config, `.nvimos`, remote URL).
-  A moved or copied repository starts again from off. The open case: a different repository put at a
-  path that was opted in; the hook hashes of point 3 cover it.
+  they share the entry. Nothing inside the repository (config, `.nvimos`, remote URL) can turn hooks on; remotes only
+  recognize a moved project. The open case: a different repository put at a path that was opted in;
+  the hook hashes of point 3 cover it.
 - **Lifting the guard** (`GitCommand.build`) takes both: no `-c core.hooksPath=<empty folder>` and no
   `--no-verify` on commit, for that repository only. The other flags (`core.fsmonitor`, no textconv,
   the filter and driver refusals) stay.
@@ -115,15 +161,16 @@ On the Git tab:
 
 ## Open questions
 
+Closed by the user: running hooks is built; the switch is in Settings only, with no prompt.
+
 1. "Their options should include two": read here as the two settings above (the notice for new
    repositories; running hooks per project). Is the second option something else, for example a
    choice between "show for every new repository" and "never show"?
-2. Should running hooks be built at all, or only steps one (point 1)?
-3. Does a hook change turn the opt-in off (recommended), or only warn?
-4. Husky-style repositories (point 5): support, or refuse as today?
+2. Does a hook change turn the opt-in off (recommended), or only warn?
+3. Husky-style repositories (point 5): support, or refuse as today?
+4. A moved project: is the hooks opt-in only offered again (recommended, point 9), or carried over by
+   itself when the old directory is gone and the hook hashes match?
 5. Relay mode (point 8): same rule, or documented as running hooks?
-6. Where is the per-project switch: only the open repository in Settings, or also from the notice
-   itself? Recommendation: Settings only, with the notice linking there.
 
 ## Done means
 
@@ -131,5 +178,6 @@ On the Git tab:
    brings it back.
 2. `hooks.json` holds the state; `state.json` does not.
 3. The notice setting works for repositories without a record.
-4. If hooks are in scope: off by default, on only after a confirm for that repository, proven by the
-   marker fixture, and `SECURITY.md`, Help, Keys and `PLAN.md` say so.
+4. Hooks are off by default, on only through Settings for that project, with no trust prompt
+   anywhere, proven by the marker fixture, and `SECURITY.md`, Help, Keys and `PLAN.md` say so.
+5. A moved project is recognized by its remote; no credential is ever in `hooks.json`.
