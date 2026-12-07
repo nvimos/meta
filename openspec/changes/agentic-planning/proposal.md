@@ -2,8 +2,8 @@
 
 Tags: planning, agents, process, openspec, backlogmd, multi-agent
 Status: To Do (proposal; no backlog task yet)
-Milestone: release26
-Milestone-Id: m-0
+Milestone: Q1 2027
+Milestone-Id: m-3
 Started by: DeepSeek V4.1, 2026-12-07
 
 ## Why
@@ -148,6 +148,9 @@ different things.
 ## What I propose for release26
 
 ### 1. Split `PLAN.md` by area
+
+Taken out of this proposal on 2026-12-07: the split stays in release26 as TASK-268 (into a
+`plan-md/` folder), the rest of this proposal moved to Q1 2027.
 
 Keep `PLAN.md` as a short index and the place for cross-cutting rules. Move the normative details
 into files that one feature can own.
