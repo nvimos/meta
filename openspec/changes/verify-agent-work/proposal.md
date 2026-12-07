@@ -1,0 +1,81 @@
+# Verification first, part one: shared rules, a baseline, and the initiative itself
+
+Tags: initiative, process, testing, agents
+Status: To Do (backlog TASK-267)
+Milestone: Q1 2027
+Milestone-Id: m-3
+Initiative: verification first (part 1)
+
+## Why
+
+Agents now build faster than I can check. On 2026-12-07 this planning repo had 214 tasks, of which
+107 were `Needs Test` and 60 `Done`; the `## Verify` sections held 387 open boxes and 166 ticked
+ones. The work of finding out whether something is right has not become cheaper, and it is waiting
+on me.
+
+The starting point was a video, "SpaceX Engineer Explains: The New Rules of Building with AI" (Nate
+Herk, summarising a talk by Lauren Tan and others, https://www.youtube.com/watch?v=M7DZS0WnrGA).
+Its five rules: done means proven; use what was built like a user; the builder does not grade it;
+one-way doors get the human attention; every correction becomes a check.
+
+I compared Ops against them the same day. This is more than an Ops matter: the relay, the Neovim
+config and this planning repo are built with agents too. It is also too big for one change, so it
+becomes an initiative, and this proposal is its first part.
+
+## Where Ops stands (2026-12-07)
+
+Read from the workflows, make targets, local settings and task files; no tests were run. The other
+projects have not been looked at.
+
+| Concept                      | Status  | Gap                                        |
+|------------------------------|---------|--------------------------------------------|
+| Done means proven            | partly  | no stated proof per change                 |
+| Use it like a user           | partly  | `make shots` covers Phase 1, no assertions |
+| Builder does not grade       | missing | no review in a fresh context               |
+| One-way doors                | partly  | no single list                             |
+| Corrections become checks    | partly  | many rules are only prose                  |
+| Feature map                  | partly  | no short list of features                  |
+| Saved verify recipe          | partly  | no verify skill                            |
+| Performance holds            | yes     | the app-level run is manual                |
+| Release gate                 | yes     | none seen                                  |
+| Agent walks each release     | missing |                                            |
+| Revert or escape rate        | missing |                                            |
+| Judge for subjective taste   | missing | low priority                               |
+
+## What an initiative is
+
+The word is Linear's: a long-term effort that groups work across projects. A milestone (here,
+`Q1 2027`) says when; an initiative says what it all adds up to, and can outlive several milestones.
+Our planning files have milestones and no initiatives.
+
+## Part one: what this change does
+
+- Move the rules out of Ops. They are now in `nvimos-ops/claude27.md` (not committed on
+  2026-12-07); they get one shared home that each repo's instructions point to.
+- Take the same baseline for the relay, the Neovim config and this repo.
+- Record the initiative in the planning files: its goal, its parts, which projects each touches.
+  A first idea, not decided: `backlog/initiatives/i-0 - verification-first.md`, shaped like the
+  milestone files, with a proposal naming it in an `Initiative:` line as this one does.
+
+## Later parts
+
+Each gets its own proposal when it is taken up. The order is a suggestion.
+
+| Part | What                                                                  | Projects          |
+|------|-----------------------------------------------------------------------|-------------------|
+| 2    | Sort open Verify boxes: machine or my eyes; automate the first        | all               |
+| 3    | A second grader: fresh-context review before a `PR-*` merge           | all               |
+| 4    | Proof with each change: a verify skill, evidence, what was not checked| all               |
+| 5    | Rules into checks: tests that fail where prose is skipped today       | ops, relay, nvim  |
+| 6    | One-way door list: ask or block for each                              | all               |
+| 7    | Ops reads and shows initiatives                                       | ops, meta         |
+| 8    | Release walk and outcome numbers; judges for taste                    | ops first         |
+
+Part 7 is how initiatives get into the tooling. Part 8 waits until parts 2 to 5 hold.
+
+## Open questions
+
+- Where do the shared rules live: this repo, or user-level instructions or a skill?
+- Do initiatives live only in this repo, or also in Linear?
+- Is Q1 2027 meant for part one alone, or for how many of the parts?
+- Does Backlog.md keep an unknown `initiatives` folder and `Initiative:` line untouched? Not checked.
