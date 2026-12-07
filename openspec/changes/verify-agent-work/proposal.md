@@ -73,8 +73,32 @@ Each gets its own proposal when it is taken up. The order is a suggestion.
 
 Part 7 is how initiatives get into the tooling. Part 8 waits until parts 2 to 5 hold.
 
+## Two kinds of checks (my thoughts, 2026-12-07)
+
+Not decided; for parts 2, 4 and 8.
+
+- Repeated checks: what we want checked every time we build. Mechanical tests from the user's seat,
+  not only code tests, later part of testing before a release and of releasing.
+- One-off checks: they answer one question about one change, then are not run again.
+  - Typical case: compare the previous version with the new one, as with the faster Git directory
+    crawl.
+  - By hand that is checking out the old version, building it, recording what the UI shows, doing
+    the same with the new one and comparing: 5 to 10 minutes of my time per feature or proposal,
+    which does not scale. An agent should do it.
+  - They are committed, run and, once they pass, retired: committed but forgotten.
+
+### Where a retired check goes
+
+- Git history only (where I lean): nothing left on disk that never runs. Risk: the history is
+  dropped or rewritten some day.
+- An archive folder only: visible without searching the log. Cost: files that never run pile up.
+- Middle ground (a good convention): move it to an archive folder, delete it from there after some
+  months, and mark the deleting commit with a special tag so the log finds it again.
+
 ## Open questions
 
+- One-off checks: how many months in the archive, and what the mark on the deleting commit is
+  (a Git tag, a trailer, or a hash line in the message).
 - Where do the shared rules live: this repo, or user-level instructions or a skill?
 - Do initiatives live only in this repo, or also in Linear?
 - Is Q1 2027 meant for part one alone, or for how many of the parts?
