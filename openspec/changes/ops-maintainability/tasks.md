@@ -38,5 +38,5 @@ Proposal: `ops-maintainability`. Backlog: TASK-269 … TASK-278.
 - [ ] 2.5 Escape / `gi`: `make test-focus`; Escape focus also checked in the running app
 - [ ] 2.6 hands-on: open Add and Ignore and Changes after their splits; keys, side pane, stage,
   and commit still feel the same
-- [ ] 2.7 after merging maintain PRs: `make verify-maintain` then `make shots` on the integration
-  tree (claude27: proven + used like a user; not computer-use)
+- [ ] 2.7 after merging maintain PRs: `make verify-maintain` then `make test-widgets` (and
+  `make test-interactive` for live focus) on the integration tree (claude27: not computer-use)
