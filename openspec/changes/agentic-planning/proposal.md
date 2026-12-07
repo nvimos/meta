@@ -9,7 +9,10 @@ Started by: DeepSeek V4.1, 2026-12-07
 ## Why
 
 `PLAN.md` is one large file that every feature touches. Two worktrees adding behavior in different
-areas still edit the same file, so the merge is often a conflict in prose, not in code. Splitting
+areas still edit the same file. Measured (see the review by Opus 5.5 below), that rarely stops a
+merge: of 32 merges since 2026-11-01 where both sides edited `PLAN.md`, one conflicted, and that
+one was a real disagreement. The cost of one file is more its size (about 169 KB that an agent
+reads or searches for every change) and that no part of it has an owner. Splitting
 the plan is the obvious first fix, but the research question was whether something more clever
 exists for keeping features and plans for agentic work.
 
@@ -166,10 +169,11 @@ conflict with anything, and it would not match the document a reader has today.
 - The index links to every file and says what it owns. No file exists without a link.
 
 This is a small change with no new dependency. It removes the common case of two unrelated
-features editing the same prose file. It does not remove a conflict inside one area, and it was
-not measured here against past merges: many merges touch `PLAN.md`, and no leftover conflict
-markers were found in its history. The split is still the right first move, because the file is
-the shared surface whether or not a given week produced a conflict.
+features editing the same prose file. It does not remove a conflict inside one area. Replaying
+the 122 merges since 2026-11-01 with `git merge-tree` found 32 where both sides edited `PLAN.md`
+and one textual conflict (the `gi` row of the Keys table, defined differently by two branches):
+a real conflict that a split would not have avoided. The split is still worth doing for reading
+cost and ownership, not as a conflict fix.
 
 ### 2. Use OpenSpec for the in-flight design
 
@@ -301,7 +305,8 @@ The release26 sequence I would follow:
   two sessions cannot take the same number. That is a known answer, not a decision for this
   proposal.
 - Which area files actually remove the most conflicts? The first split should be measured by merge
-  history, not by folder aesthetics.
+  history, not by folder aesthetics. Measured on 2026-12-07: one conflict in 32 shared edits, in
+  the Keys table, so merge history does not pick the split; size and ownership do.
 
 ## Review, Grok 4.7 (2026-12-07)
 
@@ -349,6 +354,86 @@ overlap gets missed.
 I did not count how often a merge of `PLAN.md` actually stopped. Many merge commits touch the
 file, and `git log -S '<<<<<<<' -- PLAN.md` did not show a commit that left markers in it. The
 split is still worth doing. It is not yet a measured conflict rate.
+
+## Review, Opus 5.5 (2026-12-07)
+
+Edited into the text above: the conflict count (the Why, section 1, the last open question).
+Everything below is opinion, not decided.
+
+### The measurement, and what it changes
+
+`git merge-tree --write-tree` replays a merge and reports conflicts even where they were resolved
+by hand, which a search for leftover markers cannot see. Over the 122 merges in `nvimos-ops` since
+2026-11-01: 32 had `PLAN.md` edited on both sides, 1 conflicted there (2026-11-19,
+`PR-picker-item-keys`, two definitions of `gi`), 9 conflicted in code files. One caveat: a branch
+rebased onto `main` before its merge (the `prish` flow does that) resolved its conflicts in the
+rebase, so the replay undercounts. Even doubled, the number is small.
+
+So git already merges the prose well, because features add paragraphs in different places. The
+conflict that did happen was a real one and should stop a merge. What a split buys is reading
+cost and ownership: an agent that changes Pull request should not load 169 KB to find its part.
+That is reason enough, and the Why now says so. It also means the multi-agent machinery is not
+justified by the plan file; it has to be justified by agents colliding in code.
+
+### Tooling: yes, but aimed at the failures this repo actually has
+
+I agree with leaning toward more tooling. I would aim it at small checks and commands that agents
+run from the shell, not at a coordination engine or a new view. The agents are the ones writing
+these files, so a check they run before a merge is used every day; a view is used when the user
+remembers to open it. In the order I would build them:
+
+1. **Next task id.** CLAUDE.md spells out a manual routine for this (look through every
+   worktree, every branch's `backlog/tasks`, untracked files, then take the highest number plus
+   one). That is exactly the routine an agent gets wrong. A `make next-task` (or a git-ref claim,
+   as in the last open question) replaces a paragraph of instructions with one command. This is
+   the clearest win and needs no lanes.
+2. **A consistency check, in the spirit of Spec Kit's `analyze`.** Read-only, run before a merge:
+   every `Task:` / `Proposal:` trailer and `#TASK-n` mark names something that exists; a task's
+   proposal link points back; `Status:` and `Milestone-Id:` values are known ones; a proposal with
+   a task follows the task's milestone. None of this needs the OpenSpec CLI.
+3. **Keys in three places.** A new key goes into the handler, `keyTable` and the Keys table of
+   `PLAN.md` by hand. The one measured conflict was in that table. Generate the plan's table from
+   `keyTable`, or check that they match; either removes a drift no split fixes.
+4. **A claim command before a claim view.** If the multi-agent trial happens, `ops claim <lane>
+   <paths>` / `ops release` writing one file per event (below) lets agents claim from the shell
+   and refuses an overlap. The Split work view, if it ever comes, reads the same files.
+
+What I would not add: the OpenSpec or Backlog.md CLIs as required tools (neither is installed on
+this machine; Ops reads and archives these files itself, build step 17), Beads or Dolt, or any
+daemon. Agreed with the proposal on all of those.
+
+### Where I read the sources differently
+
+- **Spec Kit `converge`.** I do not know this command and could not check it here; the list I
+  know ends at `implement`. Check the docs page before keeping it.
+- **Beads.** The repository was `steveyegge/beads`; `gastownhall/beads` may be a move, and the
+  five-minute lease and the lock-cell detail are specific enough to need a source line. I did not
+  verify them. The conclusion (keep the claim semantics, not the database) holds either way.
+- **OpenSpec bulk-archive detection.** Agree with Grok: unverified. The proposal leans on it only
+  lightly, so marking it as unverified is enough.
+- **Coordination.** The section proposes one JSONL per lane and then argues against it in the next
+  paragraph; release26 step 3 and an open question still say per-lane logs. I agree with Grok:
+  one file per event (`.ops/coordination/<feature>/<timestamp>-<lane>-<event>.json`). Once that is
+  decided, make the three places say the same thing.
+- **Append-only trackers.** The point is right; the takeaway for this repo is narrower: the only
+  thing that would ever be appended is claims, and those are short-lived. Committing them is an
+  open question for a reason: I would keep them local (untracked) for the one-machine trial.
+
+### What should not change
+
+- Backlog.md as the human ledger, one task per file, the `## Verify` section.
+- OpenSpec change folders, archive after merge, a human decision on a requirement clash.
+- The default of one agent, one worktree, one task, one pull request.
+- Refuse an overlapping claim instead of warning about it (Grok's lean, and mine).
+- Splitting `PLAN.md` along its existing `##` headings first, not a guessed mode map.
+
+### What I would change in the plan
+
+- The title promises "add a multi-agent mode"; the strongest parts are the split and the checks.
+  I would retitle it along the lines of "Agentic planning: split the plan, add checks, try lanes
+  by hand", and move the Split work view to a follow-up proposal, as Grok suggests.
+- Release26 sequence: 1. split `PLAN.md`; 2. next-task-id and the consistency check; 3. the key
+  table check; 4. a hand-run three-lane trial with a claim command; 5. only then a view or Beads.
 
 ## References
 
