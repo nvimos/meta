@@ -25,11 +25,11 @@ mode, on the Tasks snapshot (`test/fixtures/tasks_snappy.json`). They get the th
 Changes, Add and Ignore, and Pull request.
 
 - a second fixture beside the Tasks one: a file list in the shape of my home folder's `git status`
-  (about 1,500 rows: staged, changed, untracked, the folder depths and counts, the extensions), with
-  the names randomized; the names don't need to make sense, only to load a poor implementation the
-  way the real list does
-- a tool makes it from a repository (`make snapshot-files from=<repo>` or the like) and writes only
-  the randomized list, never a real name
+  (about 1,500 rows: staged, changed, untracked, the folder depths and counts, the extensions).
+  Shipped as a **one-off** capture with real names and selective real text under a private rules
+  file (see TASK-253); not randomized names as first sketched, and not a fixture to refresh later
+- a tool can rebuild it from a repository (`make snapshot-files from=<repo>`) under
+  `%APPDATA%/nvimos/files-fixture.rules`; ordinary work does not re-run it
 - the snappy checks build a throwaway repository from it (files, a stage, commits on a branch for
   Pull request) and load it together with the Tasks fixture
 - the interactions: cursor moves (keys and the wheel), a stage / unstage, a mode switch into the
