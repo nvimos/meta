@@ -40,3 +40,9 @@ Proposal: `ops-maintainability`. Backlog: TASK-269 … TASK-278.
   and commit still feel the same
 - [ ] 2.7 after merging maintain PRs: `make verify-maintain` then `make test-widgets` (and
   `make test-interactive` for live focus) on the integration tree (claude27: not computer-use)
+
+## 3. After release26
+
+- [ ] 3.1 once release26 is pushed and its release is built: remove `make test-maintain`,
+  `make verify-maintain` and the `maintain_tests` list from the Ops Makefile (kept until then, for
+  the compression and optimization still to come)
