@@ -95,11 +95,40 @@ Not decided; for parts 2, 4 and 8.
 - Middle ground (a good convention): move it to an archive folder, delete it from there after some
   months, and mark the deleting commit with a special tag so the log finds it again.
 
-## Open questions
+## Decided (the user, 2026-12-07)
 
-- One-off checks: how many months in the archive, and what the mark on the deleting commit is
-  (a Git tag, a trailer, or a hash line in the message).
-- Where do the shared rules live: this repo, or user-level instructions or a skill?
-- Do initiatives live only in this repo, or also in Linear?
-- Is Q1 2027 meant for part one alone, or for how many of the parts?
-- Does Backlog.md keep an unknown `initiatives` folder and `Initiative:` line untouched? Not checked.
+- A retired one-off check stays in the archive folder for 3 months, then is deleted.
+- Initiatives live in this repo for now (as lines in proposals and tasks), not in Linear. A view in
+  the UI is wanted later: proposal `ops-initiatives`.
+- Q1 2027 covers part one only. When part two comes is left open.
+
+## Open questions, explained
+
+### What mark does the deleting commit get?
+
+After 3 months the archived check is deleted. Later you may want it back ("how did we compare the
+old and new crawl?"). The mark is what lets you find the deleting commit without remembering file
+names. The commit before it still has the file.
+
+| Mark | You find it with | Note |
+|---|---|---|
+| Git tag, e.g. `retired/crawl-compare` | `git tag -l 'retired/*'` | one tag per deletion; tags are pushed separately |
+| Trailer, `Retired-Check: crawl-compare` | `git log --grep Retired-Check` | like the `Task:` lines we already write |
+| Hash line, `#retired-check` | `git log --grep '#retired-check'` | like the `#TASK-n` lines |
+
+### Where do the shared rules live?
+
+The rules for checking agent work (done means proven, a second grader, and so on) are in
+`CLAUDE27.md` in the Ops repository. An agent working in the relay or the Neovim config never reads
+them. Where should the one copy be?
+
+| Home | Who sees it | Cost |
+|---|---|---|
+| This planning repo, each repo's instructions point to it | agents that have this repo beside theirs | missing in CI and lone checkouts |
+| User-level instructions (`~/.claude/CLAUDE.md`) | every project on this computer | not in Git; the Mac and other machines lack it |
+| A skill | agents that load it | only read when called for |
+| A copy in each repo | always there | copies drift apart |
+
+### Not checked
+
+- Does Backlog.md keep an unknown `initiatives` folder and `Initiative:` line untouched?
