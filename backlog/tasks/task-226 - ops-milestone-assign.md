@@ -1,7 +1,7 @@
 ---
 id: TASK-226
 title: 'ops milestone assign: plan tasks and proposals for milestones by hand'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
