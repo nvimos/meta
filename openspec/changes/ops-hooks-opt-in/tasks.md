@@ -2,7 +2,7 @@
 
 ## 1. Notice and state
 
-- [ ] 1.1 answer the open questions in the proposal
+- [x] 1.1 settle the open questions (see Decisions in the proposal)
 - [ ] 1.2 `%APPDATA%/nvimos/hooks.json`: load, save, broken file kept aside, a test override
 - [ ] 1.3 key by the canonical common git directory; store remote names and normalised URLs, no
   credentials
@@ -15,7 +15,9 @@
 - [ ] 2.1 per-project switch in Settings only, showing the folder and the hooks; no trust prompt
 - [ ] 2.1a a moved project: "enabled earlier at <old path>" beside the switch, off until turned on
 - [ ] 2.2 `GitCommand`: no empty hooks folder and no `--no-verify` for an opted-in repository
-- [ ] 2.3 hook hashes; a change turns the opt-in off
+- [ ] 2.3 hook hashes; a changed or added hook turns the opt-in off and names the file
+- [ ] 2.3a a repository with its own `core.hooksPath` stays refused; Settings says it is not supported
+- [ ] 2.3b Settings and Help: the switch is local mode only, relay mode runs hooks; no relay change
 - [ ] 2.4 running state, Cancel, time limit, output on failure
 - [ ] 2.5 update `ops-security-posture`, `SECURITY.md`, Help
 

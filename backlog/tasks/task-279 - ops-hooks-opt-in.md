@@ -21,7 +21,8 @@ shown once per repository and recorded in its own state file (`%APPDATA%/nvimos/
 Settings gets a switch for showing it for new repositories and a per-project switch to run hooks.
 Default is untrusted: no trust prompt, hooks run only when turned on in Settings. A project is
 tracked by directory and remotes, so a moved one is recognized. This changes a TASK-205 decision:
-see the pushback and open questions in the proposal before building.
+see the pushback and decisions in the proposal before building. Repositories with their own
+`core.hooksPath` stay refused; relay mode keeps running hooks and is documented as such.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
@@ -30,6 +31,7 @@ see the pushback and open questions in the proposal before building.
 - [ ] #3 Settings: notice for new repositories, and the per-project hooks switch (off by default)
 - [ ] #4 no trust prompt anywhere; a moved project is recognized by its remote, on any host
 - [ ] #5 no credential from a remote URL is stored
+- [ ] #6 a changed or added hook turns hooks off; after a move they are only offered again
 <!-- AC:END -->
 
 ## Verify

@@ -67,7 +67,7 @@ to Settings and turning them on for that project.
 Decided: a project is tracked by its directory and also by its remotes, on any host (nothing relies
 on GitHub). When a project without a record has the remote of a record whose directory is elsewhere,
 Ops says "we had this project somewhere else" and keeps its settings. How far that goes for the
-hooks switch is pushback 9 and open question 4.
+hooks switch is pushback 9: it is only offered again.
 
 ## Use cases
 
@@ -92,7 +92,7 @@ hooks switch is pushback 9 and open question 4.
    permanent "hooks skipped" mark near the commit field in such a repository, with the names in its
    tooltip. It costs one line and replaces nagging.
 3. **Hooks change after the opt-in.** A pull, a branch switch or an agent can add or rewrite a hook.
-   Recommendation: store a hash of each hook file with the opt-in; any change turns hooks off for
+   Decided: store a hash of each hook file with the opt-in; any change turns hooks off for
    that repository and says which file changed. Without this, "yes" once means "yes to any future
    code".
 4. **A hash does not cover what a hook calls.** `pre-commit` may run a script in the working tree,
@@ -100,8 +100,8 @@ hooks switch is pushback 9 and open question 4.
    so.
 5. **Husky-style repositories would still be refused.** A repository that sets `core.hooksPath` in
    its own config is refused every write today (`refusedEntries` in `git_preflight.dart`). Turning
-   hooks on must either allow that one key for the opted-in repository (and treat the folder, often
-   tracked, as in point 4) or say plainly that such repositories are not supported.
+   hooks on does not lift that: such repositories are not supported in the first version
+   (decision 3).
 6. **The opt-in is not only hooks of this repository.** Today the user's global `core.hooksPath` is
    switched off too. Opting in means "run what git would run in a terminal", global hooks included.
 7. **Some hooks never run, opted in or not.** Ops does not push, so `pre-push` in the notice is
@@ -110,12 +110,12 @@ hooks switch is pushback 9 and open question 4.
    name only hooks that an Ops action would have run, and say which actions do not run them.
 8. **Relay mode already runs hooks.** The relay's `commit` and `checkout` call plain git; only fetch
    switches hooks off. So today the same click is safe in local mode and runs hooks through Neovim,
-   with no notice. Either the settings say "local mode only", or the relay gets the same rule in its
-   own change. Recommendation: say it now, decide the relay with this change.
+   with no notice. The settings and Help say "local mode only"; the relay stays as it is
+   (decision 5).
 
 9. **A remote URL is not proof of identity.** Anyone can write it into `.git/config`: an unpacked
    archive with a copied `origin` and its own `pre-commit` looks like the moved project. Carrying the
-   hooks opt-in by URL alone would run untrusted code. Recommendation:
+   hooks opt-in by URL alone would run untrusted code. Decided:
    - the notice-shown marker carries over silently
    - the hooks opt-in is only offered in Settings ("enabled earlier at <old path>") and stays off
      until the user turns it on
@@ -159,18 +159,22 @@ hooks switch is pushback 9 and open question 4.
 - **Tests:** a temp folder for the file (as `Prefs.baseOverride`), the existing marker-hook fixture in
   `test/git_hooks_test.dart`; default off stays proven.
 
-## Open questions
+## Decisions
 
-Closed by the user: running hooks is built; the switch is in Settings only, with no prompt.
+The user decided: running hooks is built, the switch is in Settings only with no prompt, and the
+recommendations below are taken. No open questions are left.
 
-1. "Their options should include two": read here as the two settings above (the notice for new
-   repositories; running hooks per project). Is the second option something else, for example a
-   choice between "show for every new repository" and "never show"?
-2. Does a hook change turn the opt-in off (recommended), or only warn?
-3. Husky-style repositories (point 5): support, or refuse as today?
-4. A moved project: is the hooks opt-in only offered again (recommended, point 9), or carried over by
-   itself when the old directory is gone and the hook hashes match?
-5. Relay mode (point 8): same rule, or documented as running hooks?
+1. **Two switches:** the notice for new repositories, and running hooks per project.
+2. **A changed or added hook turns hooks off** for that project, and says which file.
+3. **Repositories with their own `core.hooksPath` (Husky) stay refused** in the first version.
+   Reason: their hooks folder is usually tracked, so a checkout changes what runs, and supporting
+   them means opening the one refusal that comes from the repository's own config. Settings says
+   they are not supported.
+4. **After a move, hooks are only offered again** ("enabled earlier at <old path>"); only the
+   notice-shown mark carries over by itself.
+5. **Relay mode is documented as running hooks; the relay is not changed.** Reason: there git runs
+   inside the user's own Neovim, which can already run the repository's code in other ways, and a
+   rule in the relay is a change of its own. Settings and Help say the switch is for local mode.
 
 ## Done means
 
