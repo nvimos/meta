@@ -1,8 +1,8 @@
 # Ask before work is lost
 
 Tags: ops, git, safety
-Status: In progress (2026-12-08). Cases 1, 3 and 6 are built and merged into `main` of Ops and relay,
-not tried by hand yet. Cases 2, 4, 5 and 7 are being built.
+Status: In progress (2026-12-08). Cases 1, 4 and 7 are built and merged into `main` of Ops and relay,
+not tried by hand yet. Cases 2, 3, 5 and 6 are being built.
 Backlog: TASK-289 (merging), TASK-290 (switching and updating branches), TASK-291 (ignoring).
 
 ## Why
