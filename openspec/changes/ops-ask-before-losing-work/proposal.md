@@ -1,11 +1,9 @@
 # Ask before work is lost
 
 Tags: ops, git, safety
-Status: In progress (2026-12-08). Cases 1, 4 and 7 are built and merged into `main` of Ops and relay,
-not tried by hand yet. Cases 2, 3, 5 and 6 are built on
-`PR-losing-work`, not merged. In case 2 the scenario "Nothing was done in the merge" cannot happen:
-the offer comes after Finish, which needs every file resolved. A further case, a rebase overwriting
-ignored files, is open (`tasks.md` 2.4).
+Status: Needs Test (2026-12-08). Cases 1 to 7 and a later one, rebase (`tasks.md` 2.4), are merged,
+not tried by hand. In case 2 the scenario "Nothing was done in the merge" cannot happen: the offer
+comes after Finish, which needs every file resolved.
 Backlog: TASK-289 (merging), TASK-290 (switching and updating branches), TASK-291 (ignoring).
 
 ## Why
