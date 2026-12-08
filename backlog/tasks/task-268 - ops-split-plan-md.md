@@ -1,7 +1,7 @@
 ---
 id: TASK-268
 title: 'ops: split PLAN.md into a plan-md/ folder, PLAN.md a short index'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-07'
 labels:
