@@ -13,13 +13,11 @@ bringing the window to the front and typing into it. On the machine I work at, t
 popping up and the keyboard taken for a few minutes; anything I type meanwhile goes into the test,
 and the test's keys can land in my editor.
 
-`hidden=1` (2026-12-08) is the first answer: the window opens off-screen without focus and
-AutoHotkey posts the keys to its view (`ControlSend`). It keeps my desktop quiet, but it changes what
-is tested. Posted keys don't go through the system's keyboard state, so a modifier chord (Escape then
-Alt+], Shift+C) may reach Flutter differently from a real one; the window is never active, so
-activation and focus on activation are not what a user gets; and a check that reads the system focus
-through UI Automation sees my window, not the app's. A case that passes hidden is good evidence, not
-the same proof.
+A quiet run in my own session was tried and dropped (2026-12-08): the window off-screen without
+focus, AutoHotkey posting the keys to its view (`ControlSend`). Escape, Shift+C and Alt+] got
+through, but Alt+1..9 did not switch modes: posted keys don't change the system's keyboard state, so
+the app saw a digit without Alt, and every verify case stopped at its first mode switch. Even where it
+works, a window that is never active is not what a user gets.
 
 A session of its own gives back the real thing without touching my desktop: the window is active and
 the keys are typed, as for a user, but in a desktop nobody looks at.
@@ -30,7 +28,7 @@ the keys are typed, as for a user, but in a desktop nobody looks at.
   session on this machine and prints the same lines and `out/verify/result-<commit>.json` as today.
 - Nothing appears on my screen, my keyboard and clipboard stay mine, and a case that wants the
   foreground gets it there.
-- `hidden=1` stays for a quick run; the session run is the one a verify box is ticked from.
+- A run on my own desktop (today's `make test-interactive`) still works, for when I'm away from it.
 
 ## Options to weigh
 
