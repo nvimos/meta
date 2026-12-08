@@ -1,7 +1,25 @@
 # Let agents use Ops through MCP
 
 Tags: ops, mcp, agents
-Status: Open proposal (2026-12-08), aimed at Q1 2027. Nothing is built.
+Status: Justified by the use case below (2026-12-08), aimed at Q1 2027. What it offers and how is
+still open. Nothing is built.
+
+## The use case that justifies it
+
+In my words (2026-12-08, tidied from voice):
+
+> Imagine a person building something important, offline, with offline agents. They need to review
+> what was done, and do it effectively. This is the tool for that. I would want to use it, for work
+> too, even with online agents: when your reputation is on the line, reviewing the code is not
+> optional.
+
+What it asks of the design:
+
+- the review is the centre: getting from what an agent did to my judgement of it, and my remarks
+  back to the agent, with little effort
+- it works with no network: the app, the agent and the connection between them are all on the
+  machine
+- it is the same with an offline agent and an online one
 
 ## Why
 
