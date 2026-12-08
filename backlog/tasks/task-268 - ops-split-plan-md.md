@@ -57,6 +57,9 @@ sections, and the proposals that cite `PLAN.md` sections.
 - [ ] #5 done in one commit while no open branch edits `PLAN.md`
 <!-- AC:END -->
 
+Merged 2026-12-08 (`88f258d`). Open: criterion #4, `CLAUDE.md` and the `update-plan` skill still name
+`PLAN.md`; waiting for the owner to allow the edit.
+
 ## Verify
 
 Hands-on checks, kept apart from the build steps.

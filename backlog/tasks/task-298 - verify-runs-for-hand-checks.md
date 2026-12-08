@@ -1,7 +1,7 @@
 ---
 id: TASK-298
 title: 'ops: verify runs, the real app works through hand checks'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-08'
 labels:
@@ -59,6 +59,15 @@ In my words (2026-12-08, from voice, lightly edited):
 - `CLAUDE27.md` in `nvimos/ops`: use it like a user; the builder does not grade
 - `openspec/changes/verify-agent-work` (TASK-267, Q1 2027): the wider initiative this starts
 - `openspec/changes/ops-test-interactive-prove-behavior`: the draft about the real-window harness
+
+## Built (2026-12-08), not run yet
+
+On `PR-verify-run` in `nvimos/ops`, local only. Five checks: switching with an ignored file in the way
+(TASK-290, case 6), switching with untracked files in the way (case 4), ignore and untrack with a
+staged version (TASK-291, case 7), `?` in the commit message (TASK-242), an outside `git commit`
+showing up in Changes (TASK-186). Worth keeping as lasting tests: the first and the fourth; the other
+three are one-off. Not covered: any Neovim backend, and a merge again after a restart (needs a mouse
+click). Run `make dev`, then `make test-interactive case=verify-*`; report in `out/verify/report.md`.
 
 ## Acceptance Criteria
 
