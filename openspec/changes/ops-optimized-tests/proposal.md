@@ -212,6 +212,18 @@ is an indication. Counted the same day (Dart lines without blank and comment lin
 `test/` 24,050 in 181 test files, tools and integration tests 1,371. So there is less test code than
 code, and the cost (minutes, repeated work) says more than the line count.
 
+### Abstract the file system and Git
+
+- We test the logic for the most part, not Git. Git is trusted to work.
+- A first step to try: put the file system behind an interface and run it in memory in tests, not on
+  the real disk. That could save a lot.
+- Measure first. No guessing about what is slow; the measurements decide.
+
+A note on reach, from the agent: a Git process reads the real disk, so a file system in memory only
+helps where Git is stood in for as well, behind its own interface. What Git really does with our
+arguments (file names read as patterns, a merge that refuses to write) shows only with real Git; some
+tests would keep it.
+
 ### Shared with `ops-maintainability`
 
 The code under test is to be tightened too. That half is recorded there, under the same date.
