@@ -13,6 +13,33 @@ In my words (2026-12-08, tidied from voice):
 > integrate GitHub PRs fully. Maybe not in Q1 2027, probably in Q3 2027. An MCP seems like peanuts
 > compared to that.
 
+## Before going deeper: get feedback
+
+**A reminder to myself: get feedback before going any deeper into this project.** That comes before
+the integrations below, and before more planning of them.
+
+In my words (2026-12-08, from voice, lightly edited):
+
+> I need feedback, and potentially to find grants or sponsors, or maybe sell it as a project to a
+> local company. It is still going to be open source; that is not going to change, I think. But I
+> want to talk to some local agency and maybe get a 50% position. It does not even have to be at the
+> market rate for my experience; I could go lower, in exchange for them putting their name on it as
+> a sponsor, integrating their priorities and tools, and working with their team. I think that is
+> worth exploring.
+>
+> For any integration with a third party I have to be pragmatic. I cannot spend months and years on
+> it without at least exploring the possibility of getting sponsored.
+>
+> There are no hidden plans here. I think it is an honest approach, I have nothing to hide, and I
+> don't mind if this is on the internet.
+
+Two notes go with this. They are in `nvimos/ops` under `doc-wip/`, on my machine and not committed:
+
+- `doc-wip/readme.2026-12-08.excitement-check.md`: whether the excitement has run ahead of the
+  evidence, and what to ask the people I talk to
+- `doc-wip/readme.2026-12-08.sponsor-pitch.md`: who might finance it, what to have in place first,
+  and a draft pitch page
+
 ## The first step, kept lean
 
 - **GitHub pull requests, integrated fully:** with comments and the rest of a review, not only the
