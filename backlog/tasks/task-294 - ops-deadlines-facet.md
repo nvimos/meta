@@ -1,7 +1,7 @@
 ---
 id: TASK-294
 title: 'ops: a Deadlines facet in Tasks'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-08'
 labels:

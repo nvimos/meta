@@ -1,7 +1,7 @@
 ---
 id: TASK-293
 title: 'ops: record due dates on tasks and proposals'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-08'
 labels:

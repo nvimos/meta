@@ -1,7 +1,7 @@
 ---
 id: TASK-295
 title: 'ops: set and show a due date'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-08'
 labels:

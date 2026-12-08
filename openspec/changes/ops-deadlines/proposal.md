@@ -1,7 +1,7 @@
 # Deadlines: record due dates and see them in one place
 
 Tags: ops, tasks
-Status: To Build (2026-12-08); a first version now, in 2026, to be fine-tuned after use.
+Status: Needs Test (2026-12-08); a first version is merged, to be fine-tuned after use.
 Backlog: TASK-293 (record), TASK-294 (the Deadlines facet), TASK-295 (set and show a date).
 
 ## Why
