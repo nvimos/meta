@@ -4,6 +4,7 @@ title: 'limit weekly ops hours, against looking for a job'
 status: To Do
 assignee: []
 created_date: '2026-12-08'
+due_date: '2027-01-24'
 labels:
   - ops
 milestone: Q1 2027
@@ -15,8 +16,10 @@ priority: high
 
 ## Description
 
+**Due: 24 January 2027.**
+
 Set a limit on the hours I spend on Ops, and decide how much effort goes into it versus looking for a
-job. This should come up again in Q1 2027, and I should answer it then.
+job. This should come up again in Q1 2027, and I should answer it by then.
 
 In my words (2026-12-08, from voice, lightly edited):
 
