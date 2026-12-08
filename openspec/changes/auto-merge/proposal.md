@@ -150,6 +150,11 @@ Companies' results are their own claims.
   merges those. Neither runs tests, so `prish-merge` is not yet a merge queue
 - `ops-commit-task-marks` is about naming the task and proposal in each commit, and
   `merge-beside-checkout` about merging without touching my checkout. The cube needs both
+- a worked example, done by hand with agents: the big merge of about 20 `PR-*` branches into Ops'
+  `main` on 2026-12-08, with its plan (inventory, merge order in phases, dry runs, notes per
+  branch, commands) and the status board the agents kept while they worked
+  ([example-big-merge-2026-12-08.md](example-big-merge-2026-12-08.md)). It shows the steps the
+  cube would take over, and where they needed judgment
 - Ops has unit, widget and Neovim tests, integration tests that run the Windows app (PDF preview
   and `make snappy-app`), and a GitHub test workflow. Hands-on checks are under `## Verify`
 
@@ -366,6 +371,9 @@ For a later round. "Suggested" marks a starting point, not a decision.
 61. What would make you stop the project, or keep only pull requests without automatic merging?
 
 ## Sources
+
+Our own: [example-big-merge-2026-12-08.md](example-big-merge-2026-12-08.md), the plan and the
+status board of a merge of about 20 branches done with agents (Ops, 2026-12-08).
 
 Read (Symphony and Gas Town only in part, as noted above):
 
