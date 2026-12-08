@@ -183,6 +183,39 @@ These overrule the ideas above where they differ (section 3 in particular).
 - Slow or thick files: measure first, then choose.
 - Small files from the splits are not folded back.
 
+## The user's thoughts (2026-12-08)
+
+Newer than the draft sections above, and they overrule them where they differ.
+
+### The goal
+
+- The suite is bloated and too slow. About 14 minutes to test the app is not acceptable.
+- How low it can go is not known. On another project it went from 4 minutes to 12 seconds; a gain of
+  that order is hoped for here. This names no time budget.
+- No sacrifice of quality: the checks stay the same.
+- Redundant work is unacceptable, in tests especially. It might pass if the tests ran fast on plenty
+  of hardware, which is not the case now.
+
+### How to go about it
+
+- Find out why the tests are slow.
+- Reason about each test case as a whole: what is being tested here, can it be done faster, can the
+  work shrink while the checks stay the same?
+- Ask independent agents that do not carry the context of the session; they give a second opinion.
+- Apply the test guidelines already written for efficient tests (read as: `gitcrawl`'s `plan.md` and
+  `CLAUDE.md`). Its planting of bugs stays ruled out here, as decided above.
+
+### More test code than code?
+
+The user's thought: there is probably more test code than code, which is not a problem by itself but
+is an indication. Counted the same day (Dart lines without blank and comment lines): `lib/` 35,359,
+`test/` 24,050 in 181 test files, tools and integration tests 1,371. So there is less test code than
+code, and the cost (minutes, repeated work) says more than the line count.
+
+### Shared with `ops-maintainability`
+
+The code under test is to be tightened too. That half is recorded there, under the same date.
+
 ## Open questions, explained
 
 ### Saved parity answers or live Git?

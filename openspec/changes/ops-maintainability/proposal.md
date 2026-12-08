@@ -124,6 +124,20 @@ mode registered, never leave an unlabeled modal scope holding Alt+[/]. Tests cov
 Shift+P and Shift+C. Directories `gi` is fixed in the same focus pass or its own task if the repro
 needs the live app.
 
+## The user's thoughts (2026-12-08)
+
+- The code itself is to be tightened, not only moved into more files. The project will be worked on a
+  lot and cannot become bloated.
+- Compressing the code is to be taken up now: dead code, wrappers, work done twice.
+- The key catalog is to be built: one list of keys in the code that Help comes from. It answers the
+  allowlist question below as far as Help goes.
+
+### Shared with `ops-optimized-tests`
+
+Tightening applies to tests and to the code they test alike: redundant work goes, behaviour and
+checks stay. Get a second opinion from independent agents without the session's context. The test
+half, with the goal for the suite's running time, is recorded there.
+
 ## Open questions
 
 **How strict is the key allowlist?** A harsh compare will fail on every notation mismatch already
