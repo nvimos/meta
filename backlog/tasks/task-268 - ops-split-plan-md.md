@@ -1,7 +1,7 @@
 ---
 id: TASK-268
 title: 'ops: split PLAN.md into a plan-md/ folder, PLAN.md a short index'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-07'
 labels:
@@ -53,12 +53,13 @@ sections, and the proposals that cite `PLAN.md` sections.
 - [ ] #1 `plan-md/` holds the area files; `PLAN.md` is an index of links (one line per file, what it owns) plus the cross-cutting rules
 - [ ] #2 no text lost or duplicated: the area files plus the index hold the old text, moved verbatim (checked with a line-by-line comparison)
 - [ ] #3 the Keys table is in exactly one file
-- [ ] #4 `CLAUDE.md`, the `update-plan` skill and other references point at the new files
+- [x] #4 `CLAUDE.md`, the `update-plan` skill and other references point at the new files
 - [ ] #5 done in one commit while no open branch edits `PLAN.md`
 <!-- AC:END -->
 
-Merged 2026-12-08 (`88f258d`). Open: criterion #4, `CLAUDE.md` and the `update-plan` skill still name
-`PLAN.md`; waiting for the owner to allow the edit.
+Merged 2026-12-08 (`88f258d`). `CLAUDE.md` and the `update-plan` skill point at `plan-md/` since
+2026-12-09 (`8be7716`). The idea files name `PLAN.md`, the index, and stay; older proposals that cite
+its sections were left as written.
 
 ## Verify
 
