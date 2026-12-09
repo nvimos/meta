@@ -1,7 +1,7 @@
 ---
 id: TASK-305
 title: 'ops interactive: a run replaces the report and the result file of the run before'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-09'
 labels:
@@ -29,13 +29,17 @@ rest.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a run of one case keeps the other cases' sections in `report.md`, with the run time of each
-- [ ] #2 `result-<commit>.json` is merged by case name, so a second run of one case does not drop the others
-- [ ] #3 a failed run is kept in the JSON until the same case runs again
+- [x] #1 a run of one case keeps the other cases' sections in `report.md`, with the run time of each
+  - within one checkout state: a new commit, or clean after dirty, starts a new file
+- [x] #2 `result-<commit>.json` is merged by case name, so a second run of one case does not drop the others
+- [x] #3 a failed run is kept in the JSON until the same case runs again
+  - proven without a window, through the reader on a made-up JSON with a failed case; not by a real failed run
 <!-- AC:END -->
 
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] run two cases, then one of them: the report and the JSON still hold both
+- [x] run two cases, then one of them: the report and the JSON still hold both
+  - 2026-12-09 in the real window (Ops branch `PR-ti5-sonnet-task-305`; not merged): two cases in two
+    runs, then one again: the report and the JSON held both, each with its own run time

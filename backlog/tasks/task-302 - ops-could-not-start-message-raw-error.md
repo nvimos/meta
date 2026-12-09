@@ -1,7 +1,7 @@
 ---
 id: TASK-302
 title: 'ops: the "Could not start" notice shows the raw Dart error and an engine source path'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-09'
 labels:
@@ -30,9 +30,13 @@ the Flutter engine. "Your choice" also reads oddly; it is whatever label the ope
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the notice names the command that could not start and Windows' reason, with no source path
-- [ ] #2 the label before the colon says what was being opened (the editor, the folder), not "Your choice"
+- [x] #1 the notice names the command that could not start and Windows' reason, with no source path
+- [x] #2 the label before the colon says what was being opened (the editor, the folder), not "Your choice"
+  - "Could not start the editor <program>: <reason>"; the folder opener keeps "Could not open the folder"
+    and drops the source position. The terminal and trash messages have the same raw text; left alone
 - [ ] #3 a widget test holds the text, and `verify-local-editor-missing` still verifies
+  - the test is done (`test/local_editor_open_test.dart`, Ops branch `PR-ti5-sonnet-task-302`); the
+    window case is on `PR-ti4-by-sonnet-task-160`, outside this stack, so it was not run on this change
 <!-- AC:END -->
 
 ## Verify

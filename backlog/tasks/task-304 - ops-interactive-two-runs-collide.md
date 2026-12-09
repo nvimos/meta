@@ -1,7 +1,7 @@
 ---
 id: TASK-304
 title: 'ops interactive: two runs on one desktop collide, and a run does not say so'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-09'
 labels:
@@ -29,13 +29,19 @@ message about a mode.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a run takes a machine-wide lock (a named mutex) and a second run waits for it, up to a limit, saying who holds it
-- [ ] #2 a case that fails to reach its first mode says, in its verdict, when another run holds the desktop
-- [ ] #3 the lock is released when the run is killed
+- [x] #1 a run takes a machine-wide lock (a named mutex) and a second run waits for it, up to a limit, saying who holds it
+- [x] #2 a case that fails to reach its first mode says, in its verdict, when another run holds the desktop
+  - for a runner without the lock (an older checkout): the failure message names another run on the
+    machine; the hint also shows for a run that is only waiting, so it can be wrong
+- [x] #3 the lock is released when the run is killed
 <!-- AC:END -->
 
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] start two runs at once from two checkouts: the second waits, then runs, and both report verified
+- [x] start two runs at once from two checkouts: the second waits, then runs, and both report verified
+  - 2026-12-09 (Ops branch `PR-ti5-sonnet-task-304`; not merged): two runs of `verify-key-tokens`
+    started 4 s apart from one checkout: the second printed who held the desktop, waited, and both
+    verified. From two checkouts not tried. Without a window: a waiter after a normal and a killed
+    holder, and a waiter giving up after its limit

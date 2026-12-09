@@ -1,7 +1,7 @@
 ---
 id: TASK-303
 title: 'ops interactive: the key sender has no arrow tokens'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-09'
 labels:
@@ -27,13 +27,18 @@ Add `left`, `right`, `home`, `end`, `pageup`, `pagedown` and `delete`, and list 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `left`, `right`, `home`, `end`, `pageup`, `pagedown` and `delete` are tokens
-- [ ] #2 the README lists every token the sender knows
+- [x] #1 `left`, `right`, `home`, `end`, `pageup`, `pagedown` and `delete` are tokens
+- [x] #2 the README lists every token the sender knows
 - [ ] #3 the TASK-160 cases say `right` where they mean Right
+  - open: those cases are on `PR-ti4-by-sonnet-task-160`, outside this stack; change `l` to `right` there after both merge
 <!-- AC:END -->
 
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] a case that sends each new token runs in a window and the status shows the effect
+- [x] a case that sends each new token runs in a window and the status shows the effect
+  - verified 2026-12-09 in the real window (Ops branch `PR-ti5-sonnet-task-303`, `verify-key-tokens`,
+    stack on `PR-ti5-sonnet`; not merged): home, end, left, right and delete changed the Tasks filter
+    text as expected. Page up and page down were only accepted by the sender; their effect in a list
+    was not checked
