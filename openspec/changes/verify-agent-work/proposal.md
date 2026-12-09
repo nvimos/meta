@@ -77,8 +77,10 @@ startup not counted. Their results are `results/verify/result-2464a78.json` in `
   the Neovim backend, and the buttons that go ahead and overwrite.
 - The run takes the keyboard, so it can't run while I work or unattended
   (`ops-interactive-own-session`).
-- The three removed cases were deleted outright, not moved to an archive folder for 3 months as
-  decided below. They are in Git history.
+- The three one-off cases were first deleted outright, against the decision below; the rule was not
+  looked up when the cleanup was done. They are now in `tool/interactive/archive/`, to be deleted
+  after 2027-03-09. The first retirement also shows what part 4 needs: the rule where the one who
+  retires a check will read it.
 
 ### Recommendations (not decided)
 
