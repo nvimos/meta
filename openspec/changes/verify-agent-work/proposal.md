@@ -44,6 +44,16 @@ projects have not been looked at.
 | Revert or escape rate        | missing |                                            |
 | Judge for subjective taste   | missing | low priority                               |
 
+## Closing the gap (my thoughts, 2026-12-09)
+
+A leaning, from voice, lightly edited:
+
+> Can we do most of what needs testing for release26 the way we did the first five? That is what I am
+> leaning towards. It is not perfect, but it is better than checks sitting in the list for weeks or
+> months, because I am not going to do them by hand. I will only do things by hand when I have a real
+> task in the application, and not before. It is a real gap that we need to close if we want to move
+> forward with this application.
+
 ## What the first verify run showed (2026-12-09)
 
 An early try of parts 2, 4 and 5 in Ops, ahead of schedule (TASK-298): five open Verify boxes were
