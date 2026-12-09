@@ -1,7 +1,7 @@
 ---
 id: TASK-242
 title: 'ops keys: the question mark opens Help where / focuses an input field'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-01'
 labels:
@@ -38,8 +38,13 @@ field too instead of opening Help. `?` opens Help in every mode; plain `/` keeps
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Repos: `?` right after entering the mode opens Help, `?` goes back
-- [ ] every mode with a search field: Shift+slash from the list opens Help, `/` focuses the field
+- [x] Repos: `?` right after entering the mode opens Help, `?` goes back
+  - verified 2026-12-09 by a verify run with real keys, local backend, Ops `0a91b03`
+    (`verify-help-keys`, `results/verify/result-0a91b03-dirty.json`; the checkout was clean, the
+    `-dirty` was the runner's fault, fixed in `f7b3fc1`)
+- [x] every mode with a search field: Shift+slash from the list opens Help, `/` focuses the field
+  - History, Add and Ignore, Tasks and Settings: the same run, real keys
+  - Repos from its list: `test/help_key_test.dart` only
 - [x] a commit message accepts `?`
   - verified 2026-12-09 by a verify run with real keys, local backend, Ops `2464a78`
     (`results/verify/result-2464a78.json`); kept as a lasting check

@@ -35,7 +35,9 @@ Proposal: `ops-maintainability`. Backlog: TASK-269 … TASK-278.
 - [ ] 2.3 `make test-parity`: new cases fail if LocalBackend and NvimBackend disagree on the fixture
 - [ ] 2.4 flaky targets: 10 local runs of the fixed file without a spurious fail, or documented
   quarantine; covered again by `make test-maintain` (archive_fallback + status_store)
-- [ ] 2.5 Escape / `gi`: `make test-focus`; Escape focus also checked in the running app
+- [x] 2.5 Escape / `gi`: `make test-focus`; Escape focus also checked in the running app
+  - checked 2026-12-09: `make test-focus` 32 passed (Ops `c424b4d`); `make test-interactive` on
+    `0a91b03` passed `escape-alt-bracket` (Shift+C) and `dirs-gi`; Shift+P by a widget test only
 - [ ] 2.6 hands-on: open Add and Ignore and Changes after their splits; keys, side pane, stage,
   and commit still feel the same
 - [ ] 2.7 after merging maintain PRs: `make verify-maintain` then `make test-widgets` (and

@@ -36,5 +36,9 @@ clear drift only, no drive-by rewrites.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] reproduce both bugs.md steps; confirm fixed
-- [ ] update `bugs.md` statuses
+- [x] reproduce both bugs.md steps; confirm fixed
+  - verified 2026-12-09 in the real window with real keys, local backend, Ops `0a91b03`: `dirs-gi`
+    (Down, then `gi`, twice) and `escape-alt-bracket` (Shift+C, Escape, Escape, Alt+])
+  - Shift+P, Escape, Escape, Alt+] and Alt+[: a widget test only (`70ec0fa`)
+- [x] update `bugs.md` statuses
+  - both set to fixed (Ops `c424b4d`)
