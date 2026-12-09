@@ -52,6 +52,22 @@ the keys are typed, as for a user, but in a desktop nobody looks at.
 - Does the Mac runner's pattern (`make mac-test`: push, run elsewhere, print and save the output) fit
   well enough to reuse its shape?
 
+## Evidence from 2026-12-09
+
+Two Claude sessions ran `make test-interactive` on one desktop at once, from two checkouts (the
+second round of `verify-agent-work`). Each run has its own app, APPDATA and status files, so only the
+keyboard and the foreground window were shared, and that was enough:
+
+- a case did not reach its first mode (`focus 'tasks' not reached (status mode='pullRequest'
+  focus='shell')`), and a run ended with `ops.exe exited (code -1) before a window`; both passed when
+  run alone
+- one session also moved the main checkout to another branch while the other worked in it
+- the owner at the machine loses the keyboard for the length of every run, several runs in a row
+
+A machine-wide lock now makes a second run wait and say who holds the desktop (TASK-304, on a branch
+not merged yet). It only orders the runs; none of the above goes away until the runs have a session
+of their own. This is the strongest reason so far to bring the milestone forward.
+
 ## Not in scope
 
 - Changing the cases themselves; they stay as they are, the session only changes where they run.
