@@ -44,6 +44,55 @@ projects have not been looked at.
 | Revert or escape rate        | missing |                                            |
 | Judge for subjective taste   | missing | low priority                               |
 
+## What the first verify run showed (2026-12-09)
+
+An early try of parts 2, 4 and 5 in Ops, ahead of schedule (TASK-298): five open Verify boxes were
+turned into scripts that drive the built app with real keys, check what a person would have checked,
+and write a report with screenshots. All five held. The cases took about 44 seconds together,
+startup not counted. Their results are `results/verify/result-2464a78.json` in `nvimos/ops`.
+
+### The five rules, for this approach
+
+| Rule                      | How well     | Why                                                   |
+|---------------------------|--------------|-------------------------------------------------------|
+| Done means proven         | largely      | each check named what must hold and what it left out  |
+| Use it like a user        | best covered | real app, real keys, screenshots, can be run again    |
+| Builder does not grade    | partly       | another agent ran it; builder's side wrote and graded |
+| One-way doors             | partly       | losses picked, mostly only the safe answer pressed    |
+| Corrections become checks | weakest      | the one fix it led to was left with no lasting check  |
+
+### Observations
+
+- A check pays before it first runs: writing the untrack case showed that the "Drop the staged
+  version?" question had no button with the keys, although the builder had reported Cancel as the
+  default on every such question.
+- Scripts that were only parse-checked are not proven either: on the first real run every case
+  stopped at its first `git init`, on a fault in the runner itself.
+- "One-off or lasting" was judged by the feature, not by what the check guards. The untrack case was
+  called one-off and removed, and with it the only check of that fix. A widget test now holds it
+  (`test/losing_files_test.dart`). It has not been seen to fail.
+- A Verify box can be wider than what a script does ("the scenarios of case 7"). Ticking it took a
+  judgement about what the other tests cover, which is the work the script was meant to save.
+- Not reached: the mouse (so merging again after a restart, probably the costliest loss, is untried),
+  the Neovim backend, and the buttons that go ahead and overwrite.
+- The run takes the keyboard, so it can't run while I work or unattended
+  (`ops-interactive-own-session`).
+- The three removed cases were deleted outright, not moved to an archive folder for 3 months as
+  decided below. They are in Git history.
+
+### Recommendations (not decided)
+
+- A check that found a fault, or guards a fix, is lasting. One-off is for a check that only confirms.
+  Where a widget test can hold the same thing, prefer it: it runs with the normal tests.
+- Write Verify boxes so that one check can close one box: one scenario per box, saying what good
+  looks like. This starts when the proposal is written, not when it is tested.
+- Say with each check which boxes it closes and what it leaves open, as the report did.
+- Before ticking, let a reader who saw neither the code nor the check compare the box with the
+  evidence (part 3). It is likely the cheapest next step.
+- For a one-way door, drive both answers: the safe one keeps everything, and the other does exactly
+  what the question said and no more.
+- Count a script as a proof only after it has run for real once.
+
 ## What an initiative is
 
 The word is Linear's: a long-term effort that groups work across projects. A milestone (here,
