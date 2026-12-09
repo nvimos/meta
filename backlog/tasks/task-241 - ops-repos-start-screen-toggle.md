@@ -52,7 +52,11 @@ Hands-on checks, kept apart from the build steps.
 - [x] open a repo, Repos mode, Esc to the start screen and Esc back: same cursor
 - [x] pick a recent folder with the keyboard only
 - [x] connect to a Neovim from the screen while a local folder is open
-- [ ] an address nobody listens on: the error shows, a recent entry reopens the old repo
+- [x] an address nobody listens on: the error shows, a recent entry reopens the old repo
+  - verified 2026-12-09 in the real window, local backend (Ops branch `PR-ti4-by-sonnet-task-241`,
+    `verify-start-screen-error`): `127.0.0.1:1` typed, Enter: "no Neovim listening on 127.0.0.1:1"
+    on the screen; a Recent entry reopens the repo on main with no error. Not covered: the Connect
+    button by mouse, Start Neovim, a Neovim backend as the old session. Not merged yet
 
 Checked 2026-12-09 (Ops `b7d8ab3`): widget tests (`start_screen_test`) with a stand-in session, not the real window. Open: the address nobody listens on, as seen on screen.
 

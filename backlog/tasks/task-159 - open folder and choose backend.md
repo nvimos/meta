@@ -40,4 +40,11 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] test: select a temp repo by path and reach the mode shell
 - [x] test: a `127.0.0.1:port` argument still selects Neovim
-- [ ] manual: no console window appears when opening a local folder
+- [x] manual: no console window appears when opening a local folder
+  - verified 2026-12-09 in the real window, local backend (Ops branch `PR-ti4-by-sonnet-task-159`,
+    case `verify-no-console-window`): the built exe's manifest says `consoleAllocationPolicy`
+    detached, and a watcher found no new console or Windows Terminal window while Changes, History
+    and Add and Ignore were opened. Not covered: starting from Explorer itself (the runner starts
+    from a console), a window that showed before the case began. Not merged yet.
+  - the exe is a console-subsystem program on purpose; the case first required a GUI one and
+    failed, which was the case's mistake, not the app's

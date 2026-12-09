@@ -1,0 +1,42 @@
+---
+id: TASK-302
+title: 'ops: the "Could not start" notice shows the raw Dart error and an engine source path'
+status: To Do
+assignee: []
+created_date: '2026-12-09'
+labels:
+  - ops
+  - frontend
+  - polish
+milestone: release26
+milestone_id: m-0
+dependencies: []
+ordinal: 302000
+priority: low
+---
+
+## Description
+
+Found by the first window run of `verify-local-editor-missing` (TASK-160, branch
+`PR-ti4-by-sonnet-task-160`). With a saved editor command for a program that does not exist, `o` on a
+task shows the notice:
+
+`Could not start Your choice: The system cannot find the file specified (at
+../../../flutter/third_party/dart/runtime/bin/process_win.cc:593)`
+
+The words after the colon are Dart's `ProcessException` text, with the engine's source path in it.
+A person reads "Could not start" and the program's name, then what Windows said, without a file in
+the Flutter engine. "Your choice" also reads oddly; it is whatever label the open action passes.
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 the notice names the command that could not start and Windows' reason, with no source path
+- [ ] #2 the label before the colon says what was being opened (the editor, the folder), not "Your choice"
+- [ ] #3 a widget test holds the text, and `verify-local-editor-missing` still verifies
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] `verify-local-editor-missing` (`make test-interactive case=verify-local-editor-missing`) reads the new text

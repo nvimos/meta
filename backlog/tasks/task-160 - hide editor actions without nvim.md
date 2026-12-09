@@ -58,8 +58,15 @@ Hands-on checks, kept apart from the build steps.
 
 - [x] Settings, Editor: pick nvim-qt; open a local folder; Changes, click a diff line: nvim-qt opens the file at that line
 - [ ] Tasks: a task's Open in editor button (and `o`) opens the file in nvim-qt
+  - `o` only, 2026-12-09 in the real window with a stand-in editor command (Ops branch
+    `PR-ti4-by-sonnet-task-160`, `verify-local-editor-open`): one start with the task file's absolute
+    path and line 1. The button (a mouse click) and a real nvim-qt were not tried, so the box stays open
 - [x] Pull request: click a deleted line: a copy of the old file opens, named after the revision
 - [ ] Add and Ignore: open a folder row: Explorer shows it (Settings, Folders: editor sends it to nvim-qt)
-- [ ] Settings, Editor: a command that does not exist; an open action shows "Could not start", nothing crashes
+- [x] Settings, Editor: a command that does not exist; an open action shows "Could not start", nothing crashes
+  - verified 2026-12-09 in the real window (Ops branch `PR-ti4-by-sonnet-task-160`,
+    `verify-local-editor-missing`, `o` on a task): the notice starts with "Could not start", the
+    window stays open in Tasks. The command was pre-seeded, not typed into the Settings field.
+    The text carries a raw Dart error with an engine path: TASK-302
 
 Checked 2026-12-09 (Ops `b7d8ab3`): widget tests with a stand-in editor (`editor_wiring_test`, `local_editor_open_test`); no real nvim-qt was started. Open: the Tasks button itself, the folder row in Add and Ignore, and the message as shown on screen.

@@ -1,0 +1,39 @@
+---
+id: TASK-303
+title: 'ops interactive: the key sender has no arrow tokens'
+status: To Do
+assignee: []
+created_date: '2026-12-09'
+labels:
+  - ops
+  - testing
+  - verification
+milestone: release26
+milestone_id: m-0
+dependencies: []
+ordinal: 303000
+priority: low
+---
+
+## Description
+
+`tool/interactive/ahk/keys.ahk` knows `down`, `up`, `enter`, `escape`, `tab`, `space` and letters, but
+not `left` or `right`. A case that wanted Right failed with `ahk keys failed (exit 2): ... unknown
+token: right` (TASK-160, `verify-local-editor-open`, 2026-12-09) and used `l` instead, which is the
+same key in Ops but hides what the case means.
+
+Add `left`, `right`, `home`, `end`, `pageup`, `pagedown` and `delete`, and list the tokens in
+`tool/interactive/README.md`.
+
+## Acceptance Criteria
+<!-- AC:BEGIN -->
+- [ ] #1 `left`, `right`, `home`, `end`, `pageup`, `pagedown` and `delete` are tokens
+- [ ] #2 the README lists every token the sender knows
+- [ ] #3 the TASK-160 cases say `right` where they mean Right
+<!-- AC:END -->
+
+## Verify
+
+Hands-on checks, kept apart from the build steps.
+
+- [ ] a case that sends each new token runs in a window and the status shows the effect

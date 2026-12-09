@@ -51,7 +51,12 @@ agent, ticking and unticking checkboxes in tasks and proposals at random, and ru
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `make planning-churn dir=<a temp copy of nvimos-meta>` prints one line per toggled box, and Ops open on that copy follows each change
+- [x] `make planning-churn dir=<a temp copy of nvimos-meta>` prints one line per toggled box, and Ops open on that copy follows each change
+  - the second half, 2026-12-09 in the real window (Ops branch `PR-ti4-by-sonnet-task-266`,
+    `verify-planning-follows`): with Tasks open on a fixture, a tick, 14 random toggles (seed 266) and
+    a rename plus a new file were each followed; every task's title, status and box counts in Ops
+    matched its file. The case writes the churn itself, not through `make planning-churn`, whose
+    printing was seen earlier. Not covered: typing or moving in the list while files change. Not merged yet
 - [ ] `make snappy-app` reports the churn writes beside the Tasks timings, and the Tasks keys stay within budget
 - [x] `make snappy-app churn=0` runs without the churn
 
