@@ -27,6 +27,12 @@ The screenshots already survive (a run removes only the pictures of the cases it
 report and the JSON can do the same: a run replaces the entries of its own cases and leaves the
 rest.
 
+**Superseded 2026-12-09 by TASK-306** (the user): nothing is overwritten, every run's files end in
+its number (`-1`, `-2`, `-3`). What was built here (the keep-by-case merge, branch
+`PR-ti5-sonnet-task-305`) is taken out again on `PR-ti5-sonnet-task-306`; the two are one stack, so
+landing the stack lands the numbering and not the merge. The `started` time and the case's
+description that the JSON gained here stay.
+
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
 - [x] #1 a run of one case keeps the other cases' sections in `report.md`, with the run time of each

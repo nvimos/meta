@@ -137,9 +137,12 @@ TASK-160 is verified, its button is not).
 - The agents were told not to take the keyboard and wrote the cases blind. They listed what they
   could not verify (focus labels, key paths, the shim starting), and the list was right: those
   were the places that needed a second try. Asking for that list is cheap and useful.
-- One box cannot be a window case at all: whether an agent asked to update the plan picks the right
-  file (TASK-268). Ops never reads the plan, so a script playing the agent would check nothing. The
-  agent that was asked said so and wrote nothing.
+- One box is not a window case at all: whether an agent asked to update the plan picks the right
+  file (TASK-268). Ops never reads the plan, so a window script has nothing to drive, and one that
+  played the agent would only check itself. The agent that was asked said so and wrote nothing.
+  That is narrower than "no script can answer": a script could start an agent on a copy of the repo
+  with a stated change and read which files its diff touches. It costs an agent run each time and
+  the answer varies from run to run, so it would be a sample, not one proof. Not built.
 - The key sender has no mouse. Two boxes wait on a click (the Open in editor button, the folder
   row); the folder row also ends in Explorer, a side effect nothing here observes.
 - The harness is software that needs checking too, and it was checked only by being used. Faults it
@@ -153,24 +156,43 @@ TASK-160 is verified, its button is not).
   branch name I meant to create was already taken, so a rebase went onto its work by mistake; it was
   put back from the commits. See the evidence note in `ops-interactive-own-session`.
 - A box ticked from a branch that is not merged is a different thing from one ticked on `main`. The
-  notes say "not merged yet", and nothing yet says what that is worth.
+  notes say "not merged yet". What it is worth is decided below.
+- Where the results go was an accident of the first version: `result-<hash>.json` by the commit,
+  the report and the pictures by nothing, so a later run replaced an earlier one, and a run of one
+  case replaced the report of the others. A first fix (a run keeps the cases it did not run, TASK-305)
+  was the wrong direction, see below.
 
 ### Recommendations (not decided)
 
 - Run every new case twice before its result counts: the first run finds the case's mistakes, the
   second is the proof. Fix the case, never the verdict.
 - Add the mouse to the key sender (a click at a place or on a named element), to close the boxes
-  that wait for one. Until then a box that mixes a click and a key should be split in two.
+  that wait for one. Another session has done it on `PR-ti4-sonnet` (clicks and drags by accessible
+  name), not merged yet; until it lands, a box that mixes a click and a key should be split in two.
 - Ask whoever writes a case blind for the list of what they could not verify, and read it first.
-- Give a box that no script can answer (which file an agent picks, how it feels) its own kind in
-  `## Verify`, so that it is not counted among the ones a script will close.
+- Give a box that no window script can answer (how it feels; which file an agent picks) its own
+  kind in `## Verify`, so that it is not counted among the ones a window run will close.
 - Give the harness the same treatment as the app: a case that checks the runner (a report that
   keeps its history, a lock that is released when its run is killed) next to the app's cases.
 - One run at a time on a machine is now enforced for runners that have the lock; a session of its
   own stays the real answer (`ops-interactive-own-session`).
 
-Open question for the user: does a box ticked on a branch that is not merged count as verified,
-or only once it is on `main`?
+### Decided (the user, 2026-12-09)
+
+- A box ticked on a branch that is not merged counts as verified, on that branch. A clean merge
+  onto its own base keeps it. A merge onto an integration branch is unclear: the check proved the
+  code as it stood on its branch, and what the mix does to it is not known. The task note names the
+  commit and the branch, so the reader can tell.
+- No reruns on an integration branch for now. They are cheap, but they take the keyboard, and no
+  visual test is to be run until the user says (the rule that real-window tests are the user's to
+  start is on `PR-ti4-sonnet`).
+- The results are not clobbered, for now. A run's files end in its number: `report-<n>.md`,
+  `result-<commit>-<n>.json`, `<case>-<label>-<n>.png` (`-1`, `-2`, `-3`, before the extension),
+  `n` one above the highest in the folder (TASK-306). That replaces the keep-by-case merge of
+  TASK-305, which hid the history it was meant to keep. The point at this stage is to gather
+  evidence of how this way of verifying proves things, and to decide on it later. Piling up files
+  in git is a known cost; how to keep results without it is open.
+- Nothing is pushed for now, the planning repo included.
 
 ## What an initiative is
 
