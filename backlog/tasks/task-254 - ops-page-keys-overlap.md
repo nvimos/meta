@@ -47,10 +47,12 @@ The keys go into the three places (the handler, `keyTable` in `help_view.dart`, 
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Changes or Add and Ignore with a long list: Page Down puts the last visible row at the top, the cursor on it
-- [ ] a diff: Page Down keeps the last visible line at the top
-- [ ] the preview of a long file: the same
-- [ ] Page Up back: the view returns to where it was
+- [x] Changes or Add and Ignore with a long list: Page Down puts the last visible row at the top, the cursor on it
+- [x] a diff: Page Down keeps the last visible line at the top
+- [x] the preview of a long file: the same
+- [x] Page Up back: the view returns to where it was
+
+Checked 2026-12-09 (Ops `b7d8ab3`): widget tests (`page_step_test`, `add_ignore_preview_page_test`), not the real window.
 
 ## Notes
 

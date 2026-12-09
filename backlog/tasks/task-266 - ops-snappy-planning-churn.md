@@ -53,7 +53,9 @@ Hands-on checks, kept apart from the build steps.
 
 - [ ] `make planning-churn dir=<a temp copy of nvimos-meta>` prints one line per toggled box, and Ops open on that copy follows each change
 - [ ] `make snappy-app` reports the churn writes beside the Tasks timings, and the Tasks keys stay within budget
-- [ ] `make snappy-app churn=0` runs without the churn
+- [x] `make snappy-app churn=0` runs without the churn
+
+Checked 2026-12-09 (Ops `b7d8ab3`): `make snappy-app churn=0` ran with churn off; with churn it reported 434 writes. Open: `Done/click` was over budget with churn (raster 19.6 ms, 16.7 allowed; 8.9 without), and Ops was not watched following `make planning-churn`, which did print its lines. Without churn five file-mode keys were over budget, not with it; one run each.
 
 ## Decision (review) 2026-12-06
 

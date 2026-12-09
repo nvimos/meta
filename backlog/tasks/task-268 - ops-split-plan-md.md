@@ -65,6 +65,8 @@ its sections were left as written.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] open `PLAN.md`: every link opens its file, and each file says what it covers
-- [ ] find a mode's behavior (for example Add and Ignore's keys) from the index in two clicks
+- [x] open `PLAN.md`: every link opens its file, and each file says what it covers
+- [x] find a mode's behavior (for example Add and Ignore's keys) from the index in two clicks
 - [ ] an agent asked to update the plan after a change edits the right area file, not the index
+
+Checked 2026-12-09 (Ops `b7d8ab3`): every link in `PLAN.md` resolves, no area file lacks a link, each has its title; the Keys table is one click from the index. Open: no agent was set to update the plan.

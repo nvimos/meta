@@ -1,7 +1,7 @@
 ---
 id: TASK-252
 title: 'ops: snappy checks for Changes, Add and Ignore and Pull request, on a big file-list fixture'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-02'
 labels:
@@ -52,5 +52,7 @@ Later, not now: a long history (thousands of commits) for History and Pull reque
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `make snappy` passes, and lists the file-mode interactions with their times
-- [ ] `make snappy-app` opens the window, walks the three modes and writes their keys to `history.tsv`
+- [x] `make snappy` passes, and lists the file-mode interactions with their times
+- [x] `make snappy-app` opens the window, walks the three modes and writes their keys to `history.tsv`
+
+Checked 2026-12-09 (Ops `b7d8ab3`): `make snappy` passed and listed the times; `make snappy-app` walked the three modes and recorded them. It exited 2 for keys over budget.

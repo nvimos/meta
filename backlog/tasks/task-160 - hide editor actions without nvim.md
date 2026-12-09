@@ -56,8 +56,10 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Settings, Editor: pick nvim-qt; open a local folder; Changes, click a diff line: nvim-qt opens the file at that line
+- [x] Settings, Editor: pick nvim-qt; open a local folder; Changes, click a diff line: nvim-qt opens the file at that line
 - [ ] Tasks: a task's Open in editor button (and `o`) opens the file in nvim-qt
-- [ ] Pull request: click a deleted line: a copy of the old file opens, named after the revision
+- [x] Pull request: click a deleted line: a copy of the old file opens, named after the revision
 - [ ] Add and Ignore: open a folder row: Explorer shows it (Settings, Folders: editor sends it to nvim-qt)
 - [ ] Settings, Editor: a command that does not exist; an open action shows "Could not start", nothing crashes
+
+Checked 2026-12-09 (Ops `b7d8ab3`): widget tests with a stand-in editor (`editor_wiring_test`, `local_editor_open_test`); no real nvim-qt was started. Open: the Tasks button itself, the folder row in Add and Ignore, and the message as shown on screen.

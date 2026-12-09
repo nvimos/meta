@@ -33,4 +33,6 @@ normalized structures, not brittle full strings.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `flutter test test/local_backend_parity_test.dart` green with Neovim available for the nvim side
+- [x] `flutter test test/local_backend_parity_test.dart` green with Neovim available for the nvim side
+
+Checked 2026-12-09 (Ops `b7d8ab3`): `local_backend_parity_test` passed with Neovim.

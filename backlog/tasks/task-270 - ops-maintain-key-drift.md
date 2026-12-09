@@ -37,4 +37,6 @@ move.
 Hands-on checks, kept apart from the build steps.
 
 - [ ] temporarily drop one Help row in a worktree; the test names it
-- [ ] `make analyze` and the new test file pass on a clean tree
+- [x] `make analyze` and the new test file pass on a clean tree
+
+Checked 2026-12-09 (Ops `b7d8ab3`): analyze and `key_drift_test` pass. Open: dropping a Help row on purpose, which is not done on this computer.

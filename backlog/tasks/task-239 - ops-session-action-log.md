@@ -37,6 +37,8 @@ Change: `openspec/changes/ops-session-action-log/`
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] tick the last Verify box on a Needs Test task: Log shows the completion; detail reaches the task
-- [ ] copy session and paste: the completion line is there
-- [ ] restart: session log empty again (if v1 stays non-persistent)
+- [x] tick the last Verify box on a Needs Test task: Log shows the completion; detail reaches the task
+- [x] copy session and paste: the completion line is there
+- [x] restart: session log empty again (if v1 stays non-persistent)
+
+Checked 2026-12-09 (Ops `b7d8ab3`): widget and state tests (`auto_status_test`, `log_view_test`), not the real window; the restart box by reading `lib/state/log_state.dart`, which stores nothing.

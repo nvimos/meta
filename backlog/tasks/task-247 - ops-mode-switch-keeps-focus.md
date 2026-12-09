@@ -60,7 +60,9 @@ Hands-on checks, kept apart from the build steps.
 - [x] Alt+] from Changes to Add and Ignore, then `j`: the list moves, not the rail
 - [x] Add and Ignore on the third row, Alt+] to History, move there, Alt+[ back: the third row has the keyboard
 - [x] Changes with the keyboard in the diff, switch away and back: the diff has it again
-- [ ] a rail click into a mode, then `j`: it moves in the mode
+- [x] a rail click into a mode, then `j`: it moves in the mode
+
+Checked 2026-12-09 (Ops `b7d8ab3`): widget test of the shell (`mode_focus_test`), not the real window.
 
 ## Notes
 

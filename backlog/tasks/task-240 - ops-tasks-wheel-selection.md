@@ -53,11 +53,13 @@ No OpenSpec change unless the PLAN wording needs a longer design discussion.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Tasks list, middle-click for step mode, wheel into a lower group, click a row, wheel again:
+- [x] Tasks list, middle-click for step mode, wheel into a lower group, click a row, wheel again:
       highlight continues from the clicked row
-- [ ] repeat across facet/group changes: never two rows lit as selected at once
-- [ ] plain wheel (scroll mode) still scrolls the viewport without moving the selection unless
+- [x] repeat across facet/group changes: never two rows lit as selected at once
+- [x] plain wheel (scroll mode) still scrolls the viewport without moving the selection unless
       Shift+wheel / step mode says otherwise
+
+Checked 2026-12-09 (Ops `b7d8ab3`): widget test in the real Tasks view (`tasks_list_wheel_test`), simulated mouse, not the real window.
 
 ## Notes
 

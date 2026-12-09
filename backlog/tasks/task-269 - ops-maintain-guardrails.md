@@ -35,5 +35,7 @@ clear Status line.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] open `CLAUDE.md` and find the budget list in under a minute
-- [ ] skim `bugs.md`: every section ends with a status
+- [x] open `CLAUDE.md` and find the budget list in under a minute
+- [x] skim `bugs.md`: every section ends with a status
+
+Checked 2026-12-09 (Ops `b7d8ab3`): the budget list is in `CLAUDE.md` under UI code; each section of `bugs.md` ends with a status.

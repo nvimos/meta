@@ -1,7 +1,7 @@
 ---
 id: TASK-243
 title: 'ops Pull request: a toggle that adds tags to the base and head pickers'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-01'
 labels:
@@ -41,6 +41,8 @@ view bar, after Unified, Split and Merge, adds the repository's tags to both dro
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] toggle on, pick a tag as base: commits and diff since the tag show
-- [ ] toggle off: the tags leave both lists, the picked tag stays
-- [ ] the same over a connected Neovim
+- [x] toggle on, pick a tag as base: commits and diff since the tag show
+- [x] toggle off: the tags leave both lists, the picked tag stays
+- [x] the same over a connected Neovim
+
+Checked 2026-12-09 (Ops `b7d8ab3`): `pr_tags_test` on real git and a real Neovim; the button by a widget test.

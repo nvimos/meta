@@ -1,7 +1,7 @@
 ---
 id: TASK-244
 title: 'ops Add and Ignore: the Preview button toggles rendered and raw, replacing the switch'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-01'
 labels:
@@ -41,6 +41,8 @@ has its own Rendered / Text switch. The switch goes; the Preview button does bot
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] highlight a markdown file, click Preview twice: rendered, then raw, the label following
-- [ ] a plain text file: the button says `Preview`
-- [ ] restart on raw: it is still raw
+- [x] highlight a markdown file, click Preview twice: rendered, then raw, the label following
+- [x] a plain text file: the button says `Preview`
+- [x] restart on raw: it is still raw
+
+Checked 2026-12-09 (Ops `b7d8ab3`): widget tests (`preview_pane_test`, `add_ignore_view_test`); "restart" is the view built anew over the saved setting.

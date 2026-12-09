@@ -35,4 +35,6 @@ reruns stop teaching false confidence.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] ten local runs of each touched file without a spurious failure, or quarantine documented
+- [x] ten local runs of each touched file without a spurious failure, or quarantine documented
+
+Checked 2026-12-09 (Ops `b7d8ab3`): quarantine documented (`CLAUDE.md`, `retry: 2` on the status store case); one run passed, not ten.
