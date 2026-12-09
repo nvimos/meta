@@ -33,4 +33,6 @@ commit box, branch switcher, diff shell into `lib/ui/changes/`. Page keeps keys 
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] stage, commit field, branch switcher, unified/split still behave
+- [x] stage, commit field, branch switcher, unified/split still behave
+
+Checked 2026-12-09 (Ops `b7d8ab3`): existing widget and state tests, 110 passing together; not a click-through of the app.

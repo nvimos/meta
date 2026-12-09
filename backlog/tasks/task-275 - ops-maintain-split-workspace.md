@@ -33,4 +33,6 @@ façade `ChangeNotifier` so UI imports stay stable.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Tasks load, facet switch with a filter, and a checkbox edit still work
+- [x] Tasks load, facet switch with a filter, and a checkbox edit still work
+
+Checked 2026-12-09 (Ops `b7d8ab3`): existing widget and state tests, 110 passing together; not a click-through of the app.

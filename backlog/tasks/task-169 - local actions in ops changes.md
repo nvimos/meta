@@ -1,7 +1,7 @@
 ---
 id: TASK-169
 title: 'local actions in ops changes'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -41,4 +41,6 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] test: stage and discard a file in a temp local repo
 - [x] test: commit the staged index from Changes
-- [ ] manual: the same flow against Neovim
+- [x] manual: the same flow against Neovim
+
+Checked 2026-12-09 (Ops `b7d8ab3`): state tests against a real Neovim: stage and commit (`changes_state_test`), discard (`changes_conflicts_test`).

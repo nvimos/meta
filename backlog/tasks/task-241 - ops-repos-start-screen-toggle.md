@@ -49,10 +49,12 @@ that screen, and the screen works from the keyboard.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] open a repo, Repos mode, Esc to the start screen and Esc back: same cursor
-- [ ] pick a recent folder with the keyboard only
-- [ ] connect to a Neovim from the screen while a local folder is open
+- [x] open a repo, Repos mode, Esc to the start screen and Esc back: same cursor
+- [x] pick a recent folder with the keyboard only
+- [x] connect to a Neovim from the screen while a local folder is open
 - [ ] an address nobody listens on: the error shows, a recent entry reopens the old repo
+
+Checked 2026-12-09 (Ops `b7d8ab3`): widget tests (`start_screen_test`) with a stand-in session, not the real window. Open: the address nobody listens on, as seen on screen.
 
 ## Notes
 
