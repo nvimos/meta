@@ -105,6 +105,73 @@ startup not counted. Their results are `results/verify/result-2464a78.json` in `
   what the question said and no more.
 - Count a script as a proof only after it has run for real once.
 
+## The second round: the release26 queue (2026-12-09)
+
+Still ahead of the proposal, the same day. The user asked for the rest of the release26 Verify
+boxes to be closed this way, not by hand ("not perfect, but better than sitting in the list").
+Ops had 60 open boxes in release26.
+
+### What it closed
+
+| How                                          | Boxes | Proof                                        |
+|----------------------------------------------|------:|----------------------------------------------|
+| widget tests on real git, some new           |    37 | in `flutter test`, not the real window       |
+| second window run (5 cases) and its follow-up |     4 | real window, merged to `main`                |
+| window cases written by two agents           |     4 | real window, on branches not merged yet      |
+| left open (15)                               |       | feel and reading the report 8; the Mac 2; the mouse 2; planting 1; an agent's choice of file 1; the frame budget, over on one run 1 |
+
+The four data-loss cases (outside the 60) were closed by widget tests. Every note in a task says
+which kind of proof closed its box, and a box a check only half covered stays open (the `o` key of
+TASK-160 is verified, its button is not).
+
+### What it showed
+
+- Cases written without being run fail in the case, not in the app. Seven new window cases ran for
+  the first time: four verified at once, three did not, and all three were the case's mistake. One
+  assumed a GUI-subsystem exe, when the build comment says it is a console program on purpose and
+  the manifest is what keeps a console away; two went down a Tasks list that opens on an empty
+  Inbox with the keys in the list. No app bug came out of them. One wart did, seen on a screenshot:
+  the "Could not start" notice carried a Dart error with an engine source path (TASK-302).
+- A wrong premise passes every check that is not run: the case parsed, built its fixture and read
+  well. Reading why the app is built as it is (the CMake comment) is part of writing a check.
+- The agents were told not to take the keyboard and wrote the cases blind. They listed what they
+  could not verify (focus labels, key paths, the shim starting), and the list was right: those
+  were the places that needed a second try. Asking for that list is cheap and useful.
+- One box cannot be a window case at all: whether an agent asked to update the plan picks the right
+  file (TASK-268). Ops never reads the plan, so a script playing the agent would check nothing. The
+  agent that was asked said so and wrote nothing.
+- The key sender has no mouse. Two boxes wait on a click (the Open in editor button, the folder
+  row); the folder row also ends in Explorer, a side effect nothing here observes.
+- The harness is software that needs checking too, and it was checked only by being used. Faults it
+  showed in a day: a clean checkout named `-dirty` (the run deleted its own old screenshots before
+  asking git); a run of one case deleting every other case's screenshots; the report and the result
+  file replaced by each run; no arrow keys; two runs from two checkouts failing each other. Fixed on
+  stacked branches (TASK-303, 304, 305); the first two before the second round could use them.
+- Collisions are real, not hypothetical: a second Claude session ran its own window tests in the
+  main checkout at the same time. Two of my cases failed on a mode not reached or an `ops.exe` that
+  exited, and passed alone. That session also moved the main checkout to another branch, and a
+  branch name I meant to create was already taken, so a rebase went onto its work by mistake; it was
+  put back from the commits. See the evidence note in `ops-interactive-own-session`.
+- A box ticked from a branch that is not merged is a different thing from one ticked on `main`. The
+  notes say "not merged yet", and nothing yet says what that is worth.
+
+### Recommendations (not decided)
+
+- Run every new case twice before its result counts: the first run finds the case's mistakes, the
+  second is the proof. Fix the case, never the verdict.
+- Add the mouse to the key sender (a click at a place or on a named element), to close the boxes
+  that wait for one. Until then a box that mixes a click and a key should be split in two.
+- Ask whoever writes a case blind for the list of what they could not verify, and read it first.
+- Give a box that no script can answer (which file an agent picks, how it feels) its own kind in
+  `## Verify`, so that it is not counted among the ones a script will close.
+- Give the harness the same treatment as the app: a case that checks the runner (a report that
+  keeps its history, a lock that is released when its run is killed) next to the app's cases.
+- One run at a time on a machine is now enforced for runners that have the lock; a session of its
+  own stays the real answer (`ops-interactive-own-session`).
+
+Open question for the user: does a box ticked on a branch that is not merged count as verified,
+or only once it is on `main`?
+
 ## What an initiative is
 
 The word is Linear's: a long-term effort that groups work across projects. A milestone (here,
