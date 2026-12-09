@@ -25,13 +25,14 @@ proposal's.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] case 1: merge with a conflict, resolve one file, restart Ops, press Merge
-- [ ] case 2: have the base move during an open merge, then read the rebase question
-- [ ] case 3: make the conflicts go away under a merge with a resolved file
+- [x] case 1: merge with a conflict, resolve one file, restart Ops, press Merge — widget test
+- [x] case 2: have the base move during an open merge, then read the rebase question — widget test
+- [x] case 3: make the conflicts go away under a merge with a resolved file — widget test
 - [x] case 4: switch with changes and an untracked file the target has — verify run 2026-12-09
-- [ ] case 5: fast-forward with an ignored file that upstream tracks
+- [x] case 5: fast-forward with an ignored file that upstream tracks — widget test
 - [x] case 6: switch with a clean tree and an ignored file the target tracks — verify run 2026-12-09
 - [x] case 7: stage, change again, ignore and untrack — verify run 2026-12-09
 
 The verify run drove the real app with real keys, local backend, Ops `2464a78`
-(`results/verify/result-2464a78.json` in `nvimos/ops`).
+(`results/verify/result-2464a78.json` in `nvimos/ops`). "Widget test" means the views on real git and
+real files in `flutter test`, run 2026-12-09 at `c244ad2`; no real window, no restarted app.
