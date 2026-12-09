@@ -34,9 +34,16 @@ A view button **Lanes** beside Graph and Unmerged (key `L`; Esc goes back; `u` g
 
 ## Decisions (the agent's; the user can overrule)
 
-1. **Blocks, not commits.** Each column shows the branch, not all its commits: a branch with 40
-   commits would make the rows far apart and the layout mostly empty. The commits are in the
-   Graph; here only the count and the newest two subjects. A later option is to expand a block.
+1. **Pills, not commits and not cards.** Each column is the branch's pill, as the graph draws it,
+   and nothing else: no summary in the row (the user, 2026-12-09, after the first version drew
+   cards with a subject). The count of commits, what it sits on and its age are in the tooltip.
+   The commits are in the Graph. A later option is to expand a pill.
+   **Direction is the graph's** (the user, 2026-12-09): newer above older, so the default branch
+   is at the bottom and stacked branches rise above it; the first version had it upside down.
+   **Colours are the graph's**: the default branch takes the accent, the others a palette colour
+   from a hash of the name (`branchColor`, the same hash as `segmentColor`), so a branch has the
+   same colour in every load and every launch; nothing is stored. Two branches can share a colour
+   (8 colours); the graph does the same.
 2. **The base is the default branch, not the checked-out one.** The map takes the checked-out
    branch as its root; the lanes would then change with every checkout, and "which branches belong
    to which" is a question about the whole repository. Both views exist, so they differ.
