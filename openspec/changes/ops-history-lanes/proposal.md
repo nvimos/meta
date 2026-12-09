@@ -1,0 +1,73 @@
+# History lanes: a column per branch, no crossing lines
+
+Tags: history, git, ui
+Status: Built (2026-12-09, branch `PR-history-lanes`, not merged); the decisions below are the
+agent's, for the user to confirm or change; the hands-on look is left.
+
+## Why
+
+The History graph draws its lanes beside the commits, one row per commit. With many branches the
+lanes overlap and cross, and the ancestry (which branch sits on which) has to be read out of
+crossing lines. The Unmerged map shows the ancestry as a tree, but without the look of the graph:
+dots and names, nothing about the branches' commits.
+
+The user (2026-12-09) asked for a third sub view of History, **Lanes**: the lanes of the graph
+expanded, each lane its own column, the branches laid out so that no line crosses another, the
+pills of the graph kept. The point is to see and emphasise ancestry. It need not keep one row per
+commit or per branch: where a strict row layout cannot avoid overlap, the vertical space can be
+used, so the view is a layout of stacks and branches rather than a log.
+
+## The idea
+
+A view button **Lanes** beside Graph and Unmerged (key `L`; Esc goes back; `u` goes to the map).
+
+- One **column per branch**: the default branch and every local branch not merged into it.
+- Each branch is a **block**: its pill, coloured as in the graph, with the tooltip of the graph's
+  pills; "on <parent> · N commits · age"; its two newest subjects.
+- **Ancestry runs downwards.** A branch is one tier below the branch it is stacked on, and in a
+  column to its right. Columns are in depth-first order, newest sibling first.
+- **Lines never cross.** From a parent one line goes down to a bar across the gap under it, and one
+  line goes down from the bar to each child. Everything that could meet the bar is in the parent's
+  own subtree and deeper than its children, so nothing else touches it. A test checks that no
+  block of the parent's tier stands under a bar.
+- The view reads from the same load as the Unmerged map (one `graph` call), so it opens as fast.
+
+## Decisions (the agent's; the user can overrule)
+
+1. **Blocks, not commits.** Each column shows the branch, not all its commits: a branch with 40
+   commits would make the rows far apart and the layout mostly empty. The commits are in the
+   Graph; here only the count and the newest two subjects. A later option is to expand a block.
+2. **The base is the default branch, not the checked-out one.** The map takes the checked-out
+   branch as its root; the lanes would then change with every checkout, and "which branches belong
+   to which" is a question about the whole repository. Both views exist, so they differ.
+3. **Only unmerged branches.** A branch whose tip the default branch reaches is merged and left
+   out, as in the map. The graph shows merged work.
+4. **A branch whose parent is merged (or none) hangs on the default branch.** The map counts
+   these as "elsewhere". The lanes have room for them, and ancestry here means "what is still
+   unmerged and on what", so they sit on the base.
+5. **A branch whose tip is not among the loaded commits** (older than the 4,000 the load reads) is
+   counted in the legend ("N not loaded"), not drawn.
+6. **No interaction yet** beyond the tooltip and horizontal and vertical scroll: a click does not
+   open the branch in the Graph.
+7. **Key `L`** (Shift+L): free, and it keeps `l` as Right. The key goes in `keyTable` and the Keys
+   table.
+8. **A third button in a narrow bar**: the view bar dropped to icons only when a button has next
+   to no room for its label (it overflowed by under a pixel at the narrowest width).
+
+## Open questions for the user
+
+- Should a click on a block (or its pill) go to the branch's tip in the Graph, or filter the Graph
+  to that stack (as `f` does)?
+- Is the default branch as the one base right, or should the checked-out branch be the root
+  (as in the map) when it is not the default one?
+- Should merged branches be shown, dimmed, so the lanes also say where a branch was merged?
+- Should a block expand to its commits (a column of dots), so the view can stand in for the graph
+  on a repository with a few branches?
+- Should the column order follow the stacks (as now) or the newest tip first overall?
+
+## Not covered
+
+No window check: the user asked for no visual tests for now. The look (spacing, the block's
+height, the colours of the lines) is unseen apart from the widget tests. Many sibling branches
+make a wide view that scrolls sideways; a repository with hundreds of unmerged branches is not
+considered.
