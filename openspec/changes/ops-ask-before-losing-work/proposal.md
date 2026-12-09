@@ -1,8 +1,9 @@
 # Ask before work is lost
 
 Tags: ops, git, safety
-Status: Needs Test (2026-12-08). Cases 1 to 7 and a later one, rebase (`tasks.md` 2.4), are merged,
-not tried by hand. In case 2 the scenario "Nothing was done in the merge" cannot happen: the offer
+Status: Needs Test (2026-12-09). Cases 1 to 7 and a later one, rebase (`tasks.md` 2.4), are merged.
+Cases 4, 6 and 7 are verified by a verify run on the real app (local backend, Ops `2464a78`); cases
+1, 2, 3, 5 and the rebase are not tried in the window. In case 2 the scenario "Nothing was done in the merge" cannot happen: the offer
 comes after Finish, which needs every file resolved.
 Backlog: TASK-289 (merging), TASK-290 (switching and updating branches), TASK-291 (ignoring).
 

@@ -60,22 +60,29 @@ In my words (2026-12-08, from voice, lightly edited):
 - `openspec/changes/verify-agent-work` (TASK-267, Q1 2027): the wider initiative this starts
 - `openspec/changes/ops-test-interactive-prove-behavior`: the draft about the real-window harness
 
-## Built (2026-12-08), not run yet
+## First run (2026-12-09)
 
-On `PR-verify-run` in `nvimos/ops`, local only. Five checks: switching with an ignored file in the way
+An agent ran it on Ops `2464a78`: all five verified (`results/verify/`). The results are recorded in
+TASK-186, 242, 290 and 291 and count as verified. The two lasting checks stay; the three one-off
+cases are removed.
+
+## Built (2026-12-08)
+
+Five checks: switching with an ignored file in the way
 (TASK-290, case 6), switching with untracked files in the way (case 4), ignore and untrack with a
 staged version (TASK-291, case 7), `?` in the commit message (TASK-242), an outside `git commit`
 showing up in Changes (TASK-186). Worth keeping as lasting tests: the first and the fourth; the other
 three are one-off. Not covered: any Neovim backend, and a merge again after a restart (needs a mouse
-click). Run `make dev`, then `make test-interactive case=verify-*`; report in `out/verify/report.md`.
+click). Run `make dev`, then `make test-interactive case=verify-*`; report in
+`results/verify/report.md`, tracked by git.
 
 ## Acceptance Criteria
 
-- [ ] five hand checks are picked and listed with their task and box
-- [ ] `make test-interactive` runs them and writes the report under `out/`
-- [ ] a check that cannot be judged by a script is reported as such, never as verified
-- [ ] the report says what each check does not cover
-- [ ] each has a keep-or-one-off recommendation
+- [x] five hand checks are picked and listed with their task and box
+- [x] `make test-interactive` runs them and writes the report (under `results/`, not `out/`)
+- [x] a check that cannot be judged by a script is reported as such, never as verified
+- [x] the report says what each check does not cover
+- [x] each has a keep-or-one-off recommendation
 
 ## Verify
 

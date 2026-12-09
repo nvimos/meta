@@ -1,7 +1,7 @@
 ---
 id: TASK-186
 title: 'local repository watcher'
-status: Needs Test
+status: Done
 assignee:
   - claude
 created_date: '2026-11-19'
@@ -41,4 +41,6 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 
 - [x] test: write a file in a temp repo, the change signal fires once after the debounce
 - [x] test: closing the session leaves no watcher running
-- [ ] manual: `git commit` in a terminal shows up in Changes
+- [x] manual: `git commit` in a terminal shows up in Changes
+  - verified 2026-12-09 by a verify run on the real app, local backend, Ops `2464a78`
+    (`results/verify/result-2464a78.json`)

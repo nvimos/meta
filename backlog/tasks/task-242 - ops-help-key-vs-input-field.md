@@ -40,4 +40,6 @@ Hands-on checks, kept apart from the build steps.
 
 - [ ] Repos: `?` right after entering the mode opens Help, `?` goes back
 - [ ] every mode with a search field: Shift+slash from the list opens Help, `/` focuses the field
-- [ ] a commit message accepts `?`
+- [x] a commit message accepts `?`
+  - verified 2026-12-09 by a verify run with real keys, local backend, Ops `2464a78`
+    (`results/verify/result-2464a78.json`); kept as a lasting check

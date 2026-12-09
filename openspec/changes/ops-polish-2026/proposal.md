@@ -14,7 +14,8 @@ release, so what is done and what is left reads in one place.
 ## Subtasks
 
 - TASK-241: Esc toggles the Repos start screen, which works from the keyboard (Needs Test)
-- TASK-242: `?` opens Help where `/` focuses a field (Needs Test)
+- TASK-242: `?` opens Help where `/` focuses a field (Needs Test; `?` in the commit message
+  verified 2026-12-09 by a verify run, the search-field checks are open)
 - TASK-243: a Tags toggle adds tags to the Pull request pickers (Needs Test)
 - TASK-244: the Preview button toggles rendered and raw (Needs Test)
 - TASK-245: Windows-only tests skip on macOS and Linux (To Do)
