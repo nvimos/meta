@@ -97,7 +97,7 @@ How Ops is driven:
 - **How long**: the trials run for one to two hours, about 15 to 20 percent of the user's weekly
   usage; rounds stop when that is spent or a round finds nothing new, whichever comes first.
 
-## OpenCode with DeepSeek as a second grader (proposed, not decided)
+## OpenCode with DeepSeek as a second grader (agreed by the user, 2026-12-10)
 
 OpenCode 2.3 is installed (`%APPDATA%\npm\opencode.cmd`, not on the shell's `PATH`) with a DeepSeek
 model. It runs one task without a window: `opencode run -m <provider/model> --format json
@@ -122,7 +122,7 @@ Where it does not:
 
 Decided (the user, 2026-12-10): OpenCode's configured default model (DeepSeek) is used as it is.
 
-### Mistral Vibe as the adversary (proposed)
+### Mistral Vibe as the adversary (agreed by the user, 2026-12-10)
 
 Mistral Vibe 3.1 is installed (`~\.local\bin\vibe.exe`). It runs one task without a window:
 `vibe -p "<prompt>" --output json --workdir <dir> --max-turns <n> --max-price <cost>` (the last two
