@@ -140,3 +140,8 @@ git's worktrees.
   returns the full list; the lanes' menu reads the linked ones from it.
 - Open: should a row click or right click do something (open the folder, detach, show the branch in
   the graph)? Today it is read only, with a selectable path.
+- Decided by the user (2026-12-10): every row of the Worktrees table is a button (hover, pointing
+  hand) and the text stays selectable; a click makes that worktree the open folder, so the table is
+  where the worktree is switched. Decided by the agent: the open one has the accent bar; with Neovim
+  a click only says the local backend is needed (switching there means starting a Neovim, Repos'
+  job). This answers the open question above.
