@@ -62,6 +62,22 @@ which one does); the line runs behind the pills, which sit on the pane's colour.
   said the Changes mode's checks apply here too. Decided by the agent: no further confirmation
   dialog, since the menu item is already the explicit choice and the Pull request button has none;
   the base has no menu. After it, the history and the lanes are loaded again.
+- **A right click also offers Detach worktree** on a pill whose branch is checked out in a linked
+  worktree (the user, 2026-12-10, worded "right-clicking uphill", read by the agent as "a pill").
+  Read as `git checkout --detach` in that worktree, not `git worktree remove`: the files and
+  changes stay, the branch is free (git refuses a merge into a branch another worktree holds, and
+  the relay's own error says "merge it there or detach that worktree"). Removing the folder would
+  be the destructive one and is not offered.
+  - **Uncommitted work asks first** (the user asked whether there is a rule): the project's worktree
+    rule (CLAUDE.md) and TASK-299 say work in a worktree is on no branch, a cleanup that removes
+    worktrees would take it, so look at `git status` first and ask. A detach keeps the files, but
+    afterwards the work belongs to no branch, so the same question stands. The noise of a
+    `pub get` does not count. A status that cannot be read asks too.
+  - New in both backends (`worktrees`, `worktreeChanges`, `detachWorktree`; the relay's
+    `nvimos.git.worktrees`, `worktree_changes`, `detach_worktree`, committed in `nvimos-relay`):
+    only a linked worktree of this repository can be asked about or detached. An older relay shows
+    no worktrees and the lanes still load.
+  - Open: the main checkout's own branch has no Detach (it is not a linked worktree). Should it?
 - Not tried against a real repository: the merge flow is the existing one and was not run from the
   lanes; only the menu and the click are in widget tests.
 
