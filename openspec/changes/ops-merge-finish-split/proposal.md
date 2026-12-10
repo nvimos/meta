@@ -91,7 +91,10 @@ to open it or to merge it; starting over would delete the branch and my fixes, s
 
 ## Open points
 
-- **Back into <head>, how.** Three ways, each with a cost:
+- **Back into <head>, decided (the user, 2026-12-10):** the user picks the way each time in a
+  dialog that states each one's cost, Rebase head the default (the cleanest history); once head
+  has the work, the merge worktree and `merge/<head>` are removed; it stops on head, merging into
+  base is a separate Merge later. The three ways:
   1. head fast-forwards to `merge/<head>`: simplest, and head then has the merge commit, so base's
      commits up to that point are in head's history. That is the same graph as merging base into
      head, which the new rule forbids.
