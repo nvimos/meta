@@ -81,15 +81,22 @@ and the merge commit's tests run in the merge worktree (the Commit step of
 - **A big file, few conflicts**: I press `]c` from conflict to conflict; everything else is
   resolved bands I scroll past.
 
+## Decided (the user, 2026-12-10)
+
+- the result pane is editable, saved to the file in the merge worktree
+- all three tiers are on by default; tiers 2 and 3 stay suggestions to accept
+- auto commit: Ops waits for Commit; an "auto commit" checkbox commits on its own when every
+  conflict is resolved and the checks pass (on `merge/<head>`, never into base); the box is
+  reset to off at every start of Ops
+- the base pane is shown on demand (a button and a key)
+- tier 3 runs as an agent session (an agent like Claude Code gets the conflict and proposes),
+  not a model called by Ops itself
+
 ## Open questions
 
-- Is the result pane editable, or only filled by picks (editing in nvim as now)?
-- Which tiers, and which on by default? Tier 1 on is safe; tier 2 needs Mergiraf installed (and
-  has no Dart); tier 3 needs a model and sends code to it.
-- Auto commit: when every conflict is resolved by tier 1 or 2 and the checks pass, commit the
-  merge on its own (on `merge/<head>`, never into base), or always wait for me?
-- The base pane: always, on demand, or not at all?
-- Where does tier 3 run: a local model (the Mac's Ollama), a hosted one, or an agent session?
+- how Ops hands a conflict to an agent session and gets the proposal back (a file in the merge
+  worktree, a task, the agent's own tools)
+- tier 2 without Dart support in Mergiraf: wait for it, or Dart only from tiers 1 and 3
 
 ## Technical notes
 
