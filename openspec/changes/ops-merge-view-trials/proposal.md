@@ -92,10 +92,33 @@ How Ops is driven:
   committed to either repository. While the work goes on, the worktrees may hold the pictures
   (uncommitted).
 
-## Open questions
+- **The pictures**: the agent turns them into ASCII art at the end of the trials and deletes the
+  originals.
+- **How long**: the trials run for one to two hours, about 15 to 20 percent of the user's weekly
+  usage; rounds stop when that is spent or a round finds nothing new, whichever comes first.
 
-- Who turns the screenshots into ASCII art, and when: the agent at the end of the trials (a small
-  script, or by hand per picture), or after the user has looked at the pictures?
-- Where the original pictures go once they are ASCII: deleted, or kept outside the repositories
-  (`%APPDATA%/nvimos/`)?
-- When a round stops: when it finds nothing new, or also after a fixed number of rounds or hours?
+## OpenCode with DeepSeek as a second grader (proposed, not decided)
+
+OpenCode 2.3 is installed (`%APPDATA%\npm\opencode.cmd`, not on the shell's `PATH`) with a DeepSeek
+model. It runs one task without a window: `opencode run -m <provider/model> --format json
+--archived --title <name> "<prompt>"` (`--auto` approves its tool use). The agent can start it from
+its shell in the background and read its answer.
+
+Where it helps (the agent's proposal):
+- **an independent second grader** (`CLAUDE27.md`): after each fix, DeepSeek gets the fixture, the
+  hand-written expected result, Ops' result and the diff of the fix, and says whether the fix is
+  right and what it missed; a different model misses different things
+- **writing expected results**: DeepSeek writes its own expected result for each fixture before it
+  sees Ops' answer; where it and the hand-written one differ, the fixture is ambiguous and gets a
+  look
+- **reading Meld's and Mergiraf's output** for the findings file, in bulk
+
+Where it does not:
+- driving the real window: one driver at a time
+- committing to the trial branch: it reports, the agent applies. DeepSeek's earlier branches
+  re-encoded the README on every merge (210 KB of garbled text, fixed 2026-12-10, Ops `8e53864`);
+  whatever it writes is checked for encoding before it is used
+- if it edits files, it does so in a worktree of its own (`--worktree`)
+
+Open: which DeepSeek model (`opencode models` lists them), and whether its reports are kept with
+the findings.
