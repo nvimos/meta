@@ -32,6 +32,22 @@ A view button **Lanes** beside Graph and Unmerged (key `L`; Esc goes back; `u` g
   block of the parent's tier stands under a bar.
 - The view reads from the same load as the Unmerged map (one `graph` call), so it opens as fast.
 
+## The layout, after the user's sketch (2026-12-10)
+
+The first layout (a tree: one bar under each parent, children below or above in a row) read as a
+staircase. The user drew the shape: the default branch is the trunk at the bottom left. Each
+**vertical line is a stack**, a chain of stacked branches whose pills sit on it, the oldest at the
+bottom. A stack either rises straight above the trunk (the first one) or leaves the trunk (or a
+pill of another stack) sideways, with a rounded corner, and rises in a column to the right. Where
+a stack's line passes the pills of the columns before it, it is beneath them: a new column starts
+only where the line has cleared the previous column horizontally.
+
+How it is built: a branch with several children continues its column through the newest child, and
+the others fork. The forks of a stack take their columns from its top pill downwards, so that a
+lower fork runs under the higher forks' columns and nothing crosses (a test checks it on two
+fixtures). Decided by the agent: the newest child continues the stack (the sketch does not say
+which one does); the line runs behind the pills, which sit on the pane's colour.
+
 ## Decisions (the agent's; the user can overrule)
 
 1. **Pills, not commits and not cards.** Each column is the branch's pill, as the graph draws it,
