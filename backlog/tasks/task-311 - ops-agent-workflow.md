@@ -21,7 +21,7 @@ Proposal: `openspec/changes/ops-agent-workflow`.
 ## Steps
 
 - [x] 2. verify results per branch or agent: `results/verify/<tag>/` (Ops, 2026-12-10)
-- [ ] 2b. the README case table generated from the cases, checked by a test
+- [x] 2b. no shared case table: each case has a `label`; `list_cases.ps1` prints the table (Ops, 2026-12-10)
 - [ ] 3. size and mojibake guard in CI and pre-commit
 - [ ] 1. PreToolUse hook for the "never" rules
 - [ ] 4. budget read between rounds; a hook past the limit
