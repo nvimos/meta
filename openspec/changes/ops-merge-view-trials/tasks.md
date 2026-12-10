@@ -7,11 +7,20 @@
 - [x] 1.3 round 2: Vibe's adversary fixtures; combine aligned with the base; CRLF kept
 - [x] 1.4 Meld opens on the base with `--auto-merge`, as git's mergetool does
 - [x] 1.5 DeepSeek's grade: no double CR on save, a missing side has no say, a side's block stays together
-- [ ] 1.6 the window case `verify-merge-view-combine` passes in the real window
+- [x] 1.6 the window case `verify-merge-view-combine` passes in the real window (verified on
+  `8f4c5f4`, `results/verify/merge-view-trials/report-12.md`)
+  - it found that the merge panes never took the keyboard: Alt+C did nothing until a click into a
+    result line; they now take it when a file opens and on a click in a row
+- [x] 1.7 the fixtures are four small made-up projects (todo app, bakery website, backup script, CI
+  setup), not a/b/c lines, so a case is recognised at a glance (the user, 2026-12-10)
+- [ ] 1.8 `data_loss_test` "Merge again after a restart keeps the resolved conflicts…" fails on
+  `main` and on this branch alike (line 96: a merge over a committed waiting merge returns no
+  conflict); not caused by the trials, not yet looked into
 
 ## 2. Meld verification
 
-- [ ] 2.1 the result column shows no conflict markers
+- [x] 2.1 the result column shows no conflict markers (built 2026-12-10, `1c9f0d5`; the trial test
+  checks every fixture, the window case's screenshots show it)
   - decided by the user, 2026-12-10: the middle (result) column of the merge view does not show
     `<<<<<<<` / `|||||||` / `=======` / `>>>>>>>` for an open conflict; ours and theirs are already
     the left and right columns, the markers only repeat them
