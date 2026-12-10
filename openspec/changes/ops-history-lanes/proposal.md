@@ -48,6 +48,23 @@ lower fork runs under the higher forks' columns and nothing crosses (a test chec
 fixtures). Decided by the agent: the newest child continues the stack (the sketch does not say
 which one does); the line runs behind the pills, which sit on the pane's colour.
 
+## Click and merge (the user, 2026-12-10)
+
+- **A click on a pill toggles its width**: a name cut with an ellipsis shows whole, a second click
+  goes back. A whole pill is centred on its column's line and drawn over its neighbours (it can
+  cover a pill beside it until it is cut again). The left pad is wide enough for a long name in the
+  first column.
+- **A right click on a pill offers Merge into its parent** (the branch it is stacked on; for a
+  branch off the base, the base). The merge is Pull request's own (`mergeWithChoices`, the same
+  `MergeFlow`), so every check applies: an unsaved buffer on a merged file, my edits in the files
+  it changes (stash, discard, move base only, refuse), a base that moved (rebase beside the
+  checkout), a merge that waits, a conflict (the merge waits in its worktree, as there). The user
+  said the Changes mode's checks apply here too. Decided by the agent: no further confirmation
+  dialog, since the menu item is already the explicit choice and the Pull request button has none;
+  the base has no menu. After it, the history and the lanes are loaded again.
+- Not tried against a real repository: the merge flow is the existing one and was not run from the
+  lanes; only the menu and the click are in widget tests.
+
 ## Decisions (the agent's; the user can overrule)
 
 1. **Pills, not commits and not cards.** Each column is the branch's pill, as the graph draws it,
