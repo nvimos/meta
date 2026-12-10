@@ -133,6 +133,13 @@ cap a run). Its role differs from DeepSeek's, so the two do not repeat each othe
   into fixtures for the next round
 - it works in a scratch folder of its own (`--workdir`), never in the trial worktree
 
+### Results apart per branch and helper
+
+Verify runs write into `results/verify/<tag>/` (`ops-agent-workflow`): the trial branch gets its own
+folder by its name, and a run made for or by a helper sets `VERIFY_TAG` (`trials-deepseek`,
+`trials-vibe`). New cases carry a `label` and are listed by `list_cases.ps1`; no shared table is
+edited, so the trial branch merges without conflicts in `results/` or the README.
+
 ### When a helper stops
 
 OpenCode and Vibe run on their own token budgets. When one runs out, fails or does not answer in
