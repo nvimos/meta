@@ -79,9 +79,23 @@ How Ops is driven:
 - **The user later**: runs the fixtures script, opens one fixture in Ops, and tries the merge view
   on a known conflict with a known right answer, instead of waiting for a real one.
 
+## Decided (the user, 2026-12-10)
+
+- **The real window**: when the trials run, the agent may drive the real window, Meld and the
+  keyboard on this desktop; the user steps away from the computer meanwhile. This is the user's
+  permission for this change, asked for in the request, as CLAUDE.md requires.
+- **Fixes go in at once**: each round's fixes are committed as they are made, in one Ops worktree
+  of its own (a `PR-` branch), not shown first.
+- **Meld's behaviour**: a Markdown file with screenshots next to these proposal files
+  (`meld-findings.md` and its pictures, in this change folder). The user reads it, or its rendered
+  form, later. Before anything is committed the screenshots become ASCII art: no images are
+  committed to either repository. While the work goes on, the worktrees may hold the pictures
+  (uncommitted).
+
 ## Open questions
 
-- How far the agent may drive the real window on this desktop: only when the user starts it (the
-  CLAUDE.md rule), or on a separate session or machine.
-- Whether a round's findings are fixed at once or collected and shown to the user first.
-- Where Meld's behaviour is recorded: notes in this change, or screenshots kept with the results.
+- Who turns the screenshots into ASCII art, and when: the agent at the end of the trials (a small
+  script, or by hand per picture), or after the user has looked at the pictures?
+- Where the original pictures go once they are ASCII: deleted, or kept outside the repositories
+  (`%APPDATA%/nvimos/`)?
+- When a round stops: when it finds nothing new, or also after a fixed number of rounds or hours?
