@@ -70,3 +70,9 @@ Checked 2026-12-09 (Ops `b7d8ab3`): widget tests (`start_screen_test`) with a st
   filter takes the keyboard on both screens, narrows Recent on the start screen (no repo is
   picked), `/` there focuses it, Esc / Down / Tab go back to Recent, Enter opens the first match.
   Test: `test/start_screen_test.dart` (TASK-241 test).
+- 2026-12-10, two verify cases for the failed address: `verify-connect-error` (on main, reads the
+  words on screen through the probe's generic `texts`) and `verify-start-screen-error` (branch
+  `PR-ti4-by-sonnet-task-241`, reads probe fields `conn` / `connectError` added for this case
+  only). The user asked the agent to pick the one that lasts: `verify-connect-error` stays. It
+  checks what the user sees, needs no app code kept for one test, and goes on working when the
+  session code changes. The branch is not merged; it stays until the user says to delete it.
