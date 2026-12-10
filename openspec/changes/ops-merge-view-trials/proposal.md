@@ -1,0 +1,87 @@
+# Trying the merge view on conflicts made on purpose
+
+Tags: ops, merge, verify
+Status: Proposed (2026-12-10). Not started; the user sets it off later.
+Backlog: TASK-310. Builds on `ops-merge-view` (TASK-309), `ops-merge-finish-split` (TASK-308) and
+`verify-agent-work` (lasting and one-off checks).
+
+## Why
+
+The merge view (three panes, take both, safe auto-resolve, Mergiraf suggestions, Open in Meld) was
+built in one go by agents and has never met a real conflict: analyze is clean and one unit test
+passes, nothing more. The user found the first version "slightly better, but it needs a lot of
+work". Real merges of our own branches no longer conflict (they were brought up to date), so there
+is nothing to try it on. Conflicts have to be made.
+
+## The idea
+
+An agent builds throwaway repositories with conflicts on purpose, drives Ops' merge flow on them
+the way a user would, and also runs the same conflicts through Meld and Mergiraf, to learn how each
+behaves. What it finds becomes tasks; it fixes them, then tries again, until a round finds nothing
+new. Every fix leaves a lasting check behind, so the conflict kinds stay covered.
+
+### 1. The conflict fixtures
+
+A script (`tool/merge_fixtures.dart`, beside the snappy fixtures) writes a set of small repositories
+into a temp folder, each a `main` and a feature branch that conflict in one known way:
+
+- both sides change the same line (`interactiveProbeVersion = 4` against `= 2`)
+- both sides add at the same spot (two getters, two imports, two table rows)
+- one side changes a line, the other deletes it
+- neighbouring changes that diff3 groups into one conflict (the case the unit test met)
+- a file renamed on one side and edited on the other
+- a file deleted on one side and edited on the other
+- whitespace and line-ending only differences (CRLF against LF)
+- a conflict in Dart, in Markdown, in YAML and JSON (Mergiraf knows some, not all)
+- a big file with a few conflicts far apart (`]c` / `[c`, scrolling)
+- several conflicted files, some safe chunks, some not (auto commit)
+- a base that moves while the merge waits (Merge into base, its rebase)
+- the head checked out in another worktree (Back into head refuses)
+
+Each fixture also records the expected result, written by hand, so a run can say right or wrong.
+The fixtures clean up after themselves (`keepForCleanup` for tests; the script deletes its folder).
+
+### 2. The rounds
+
+Each round, for each fixture:
+
+1. merge it in Ops (local mode): the conflict view opens; take sides, take both, edit the result,
+   accept a Mergiraf suggestion, commit, merge into base, back into head
+2. run the same conflict through Meld (Open in Meld) and through `mergiraf merge` alone, and look
+   at what each makes of it
+3. compare Ops' result with the expected one and with Meld's and Mergiraf's
+4. note what was wrong, awkward, slow or unclear: a task per finding (`ops-merge-view` follow-ups),
+   then fix it, then run the round again
+
+How Ops is driven:
+- the state and the backend directly (unit and widget tests over the fixture repos): what can run
+  unattended, on every build
+- the real window (`tool/interactive` verify cases): the parts only a window shows (the panes, the
+  bands, the keys, Meld starting). Those take the user's screen and keyboard, so they run only when
+  the user starts them, or on a runner with its own desktop (`ops-interactive-own-session`)
+- Meld through its window: a screenshot of the Meld window (`PrintWindow`) shows what it did; Meld's
+  own result file says what it wrote
+
+### 3. What stays
+
+- the fixtures script and its expected results
+- a lasting test per conflict kind over the state and backend (`test/merge_view_*_test.dart`)
+- the verify cases that need the window, lasting or one-off as `verify-agent-work` says, with their
+  results recorded in TASK-310 and the follow-up tasks
+- a short findings list in this change: how Meld and Mergiraf handled each kind, and what Ops took
+  from them
+
+## Use cases
+
+- **The agent at work**: it builds the fixtures, merges "both add a getter", sees the view mark it a
+  conflict where Mergiraf would keep both, files a task ("offer Mergiraf's both as the first
+  choice"), fixes it, reruns: the band now shows the suggestion first.
+- **The user later**: runs the fixtures script, opens one fixture in Ops, and tries the merge view
+  on a known conflict with a known right answer, instead of waiting for a real one.
+
+## Open questions
+
+- How far the agent may drive the real window on this desktop: only when the user starts it (the
+  CLAUDE.md rule), or on a separate session or machine.
+- Whether a round's findings are fixed at once or collected and shown to the user first.
+- Where Meld's behaviour is recorded: notes in this change, or screenshots kept with the results.
