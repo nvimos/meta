@@ -127,3 +127,16 @@ No window check: the user asked for no visual tests for now. The look (spacing, 
 height, the colours of the lines) is unseen apart from the widget tests. Many sibling branches
 make a wide view that scrolls sideways; a repository with hundreds of unmerged branches is not
 considered.
+
+## Worktrees sub view (the user, 2026-12-10)
+
+A fourth History sub view beside Graph, Unmerged and Lanes, key `T`: a simple table of every
+worktree of this repository. Left column the branch as a pill (graph colours), right column the
+folder. The user knows it overlaps the Crawler mode and wants it anyway: it is limited to this
+git's worktrees.
+
+- Decided by the agent: the main checkout is listed too (first), a detached worktree shows a muted
+  `detached <hash>` pill, linked ones are sorted by branch name. `RepoBackend.worktrees()` now
+  returns the full list; the lanes' menu reads the linked ones from it.
+- Open: should a row click or right click do something (open the folder, detach, show the branch in
+  the graph)? Today it is read only, with a selectable path.
