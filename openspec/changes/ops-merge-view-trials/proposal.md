@@ -120,5 +120,21 @@ Where it does not:
   whatever it writes is checked for encoding before it is used
 - if it edits files, it does so in a worktree of its own (`--worktree`)
 
-Open: which DeepSeek model (`opencode models` lists them), and whether its reports are kept with
-the findings.
+Decided (the user, 2026-12-10): OpenCode's configured default model (DeepSeek) is used as it is.
+
+### Mistral Vibe as the adversary (proposed)
+
+Mistral Vibe 3.1 is installed (`~\.local\bin\vibe.exe`). It runs one task without a window:
+`vibe -p "<prompt>" --output json --workdir <dir> --max-turns <n> --max-price <cost>` (the last two
+cap a run). Its role differs from DeepSeek's, so the two do not repeat each other:
+- **the adversary**: after each round it gets the list of fixtures and what was found, and proposes
+  conflicts that would break the merge view next (encodings, huge hunks, binary files, conflicts
+  inside a conflict marker's text, a file with no final newline); the agent turns the good ones
+  into fixtures for the next round
+- it works in a scratch folder of its own (`--workdir`), never in the trial worktree
+
+### When a helper stops
+
+OpenCode and Vibe run on their own token budgets. When one runs out, fails or does not answer in
+time, the agent goes on alone: it grades the fixes itself and writes the next fixtures itself, and
+notes in the findings which rounds had no second grader or adversary.
