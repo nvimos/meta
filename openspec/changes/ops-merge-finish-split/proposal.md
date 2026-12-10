@@ -17,7 +17,9 @@ run the tests, start the app, fix what the merge broke, and only then let a bran
 
 ## The idea
 
-Finish becomes a set of steps and targets, and the old one-click finish stays beside them.
+Finish becomes a set of steps and targets, and the old one-click finish stays beside them. The
+buttons below are the direction, not the final look (the user, 2026-12-10): their names, number and
+places may still change, and the plan says so too.
 
 - **Commit**: checks and commits the merge in its worktree, as finish does now, and stops there.
   The worktree stays and gets a branch, `merge/<head>` (for head `PR-ti4-by-sonnet-task-266`:
