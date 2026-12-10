@@ -60,3 +60,11 @@ Hands-on checks, kept apart from the build steps.
 - [ ] make a worktree for a merged branch, change a file in it, open History > Unmerged: the branch
       is there with the mark; revert the change, reload: it is gone
 - [ ] the same with an unmerged branch: it was on the map before, now with the mark
+
+## Notes
+
+- 2026-12-10, verify run on Ops `dc0ea2c` (`results/verify/main-2026-12-10/report-1.md`):
+  `verify-history-dirty-map` could not run, "the map never listed the dirty merged branch". The case
+  is right; the feature is not built yet: `history_unmerged.dart` maps only branches not in the root,
+  and no worktree state enters the map (DeepSeek's review found the same). The case stays as this
+  task's acceptance check.
