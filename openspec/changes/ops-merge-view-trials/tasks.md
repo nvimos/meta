@@ -13,9 +13,11 @@
     result line; they now take it when a file opens and on a click in a row
 - [x] 1.7 the fixtures are four small made-up projects (todo app, bakery website, backup script, CI
   setup), not a/b/c lines, so a case is recognised at a glance (the user, 2026-12-10)
-- [ ] 1.8 `data_loss_test` "Merge again after a restart keeps the resolved conflicts…" fails on
-  `main` and on this branch alike (line 96: a merge over a committed waiting merge returns no
-  conflict); not caused by the trials, not yet looked into
+- [x] 1.8 `data_loss_test` "Merge again after a restart keeps the resolved conflicts…" failed on
+  `main` and on this branch alike: since rerere was switched on for merges (`778a1b8`), starting
+  over after a committed merge replayed every old fix, git exited 1 with nothing unmerged, and the
+  start reported it as a failed merge. The start now forgets what rerere replayed and puts the
+  markers back (`d4f175c`, on main)
 
 ## 2. Meld verification
 
