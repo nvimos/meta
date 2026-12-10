@@ -145,3 +145,22 @@ git's worktrees.
   where the worktree is switched. Decided by the agent: the open one has the accent bar; with Neovim
   a click only says the local backend is needed (switching there means starting a Neovim, Repos'
   job). This answers the open question above.
+
+## Also built in this session (2026-12-10)
+
+- The view bar lit the wrong button: it rebuilt only when the graph/sub-view flag flipped, so Unmerged
+  to Lanes to Worktrees kept the old highlight. The notifier now carries the shown sub view.
+- `v` steps through the four views (Graph, Unmerged, Lanes, Worktrees, round), as `v` toggles the
+  diff views in Changes and Pull request (the user). Decided by the agent: it is History's own
+  `v`, not the diff layout; `Z` stays free. Open: should `v` rather flip unified/split on the graph?
+- The open worktree is marked as in Repos: accent bar, current-row background, "Active Directory"
+  (the user).
+- The notice for a checkout git refuses because another worktree holds the branch offers "Switch to
+  that worktree" (the user): a general action button on a notice (`Notice.actionLabel/onAction`),
+  filled by `showActionError` from git's message; local backend only.
+- Learned: a `Text` under a `SelectionArea` takes its cursor from `DefaultSelectionStyle`, so the
+  pointing hand over selectable text is set there, not with a `MouseRegion` (a test with the mouse
+  tracker proves it). A fake backend in a widget test cannot be `_drop`ped by `openFolder`: set
+  `session.backend = null` first.
+- Not tried in a real window: the table's hover and click, the switch itself (tests open a folder
+  that fails), the notice button, the relay's Lua.
