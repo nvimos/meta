@@ -88,9 +88,10 @@ UI jobs) are folded into the brief before implementation starts. The board keeps
 
 - `away-spec.md` in `nvimos-away-team`.
 - Spec feedback: `away-spec.gemini-3-flash-preview#google.md`, `away-spec.mistral.md`,
-  `away-spec.deepseek-v4.1-flash-free#opencode.md`.
+  `away-spec.deepseek-v4.1-flash-free#opencode.md` (now dated in `nvimos-away-team/.archive/`).
 - Brief reviews: `initial-prompts.deepseek-v4.1-flash-free.md`,
   `initial-prompts.gemini-flash-latest.md`, `initial-prompts.muse-ember-1.1-free.md`,
-  `initial-prompt.gemini-3-flash-preview#google.md`.
+  `initial-prompt.gemini-3-flash-preview#google.md` (now dated in `.archive/`), plus the
+  `*.claude-sonnet-5-5#anthropic.2026-12-12_1056.md` record reviews.
 - Coordination lessons: `nvimos-ops/doc-wip/readme.2026-11-19.agent-collaboration.md`; the board is
   `nvimos-away-team/agent-swarm.md` and the progress record is `nvimos-away-team/progress.md`.
