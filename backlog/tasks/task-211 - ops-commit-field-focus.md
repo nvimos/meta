@@ -5,7 +5,7 @@ status: Done
 assignee: []
 created_date: '2026-11-23'
 labels:
-  - ops
+  - project:ops
   - bug
   - accessibility
 dependencies: []

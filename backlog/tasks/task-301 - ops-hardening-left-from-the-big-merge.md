@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-12-09'
 labels:
-  - ops
+  - project:ops
   - testing
   - hardening
 milestone: release26

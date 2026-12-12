@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-12-12'
 labels:
-  - away
+  - project:away
   - go
   - windows
   - agents

@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-11-10'
 labels:
-  - nvim-config
+  - project:nvim-config
   - todo-2027
   - new-setup-2027
 dependencies: []

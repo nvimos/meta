@@ -5,7 +5,7 @@ status: In Progress
 assignee: []
 created_date: '2026-11-28'
 labels:
-  - ops
+  - project:ops
   - performance
   - tests
 dependencies: []

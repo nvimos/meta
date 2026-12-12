@@ -4,7 +4,7 @@ title: 'ops merge view: conflicts made on purpose, tried in Ops, Meld and Mergir
 status: To Do
 assignee: []
 labels:
-  - ops
+  - project:ops
   - merge
   - verify
 created_date: '2026-12-10'

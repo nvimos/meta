@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-11-28'
 labels:
-  - nvim-config
+  - project:nvim-config
 dependencies: []
 ordinal: 214000
 ---

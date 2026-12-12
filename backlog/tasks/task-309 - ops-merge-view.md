@@ -4,7 +4,7 @@ title: 'ops merge view: three panes, take both, auto-resolve in tiers'
 status: To Do
 assignee: []
 labels:
-  - ops
+  - project:ops
   - merge
 created_date: '2026-12-10'
 dependencies: []

@@ -4,7 +4,9 @@ default_status: "To Do"
 statuses: ["To Do", "In Progress", "Needs Test", "Done", "Dropped"]
 labels: []
 # Not a Backlog.md key: the repos that share this folder, by the project their .nvimos names.
-# A task with one of these labels belongs to that repo; one without any is shared.
+# A task with a project:<name> label (or one of these) belongs to that repo; one without any is shared.
 projects: [nvim-config, ops, backend, away]
+# other names for a project: a repo whose .nvimos says away-team means away
+project_aliases: [away-team=away]
 date_format: yyyy-mm-dd
 auto_commit: false

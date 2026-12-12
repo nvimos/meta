@@ -5,7 +5,7 @@ status: Done
 assignee: []
 created_date: '2026-11-12'
 labels:
-  - nvim-config
+  - project:nvim-config
   - issue
   - docs
 dependencies: []

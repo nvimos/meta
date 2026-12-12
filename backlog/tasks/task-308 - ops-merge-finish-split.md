@@ -4,7 +4,7 @@ title: 'ops merge: finish in two steps, commit on merge/<head>, then merge into 
 status: To Do
 assignee: []
 labels:
-  - ops
+  - project:ops
   - merge
 created_date: '2026-12-10'
 dependencies: []

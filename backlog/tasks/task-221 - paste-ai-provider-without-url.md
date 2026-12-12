@@ -5,7 +5,7 @@ status: Needs Test
 assignee: []
 created_date: '2026-11-28'
 labels:
-  - nvim-config
+  - project:nvim-config
   - genja-paste-ai.nvim
 dependencies: []
 ordinal: 221000

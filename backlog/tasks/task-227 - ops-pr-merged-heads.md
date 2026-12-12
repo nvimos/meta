@@ -5,8 +5,8 @@ status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
-  - ops
-  - backend
+  - project:ops
+  - project:backend
 dependencies: []
 ordinal: 227000
 ---

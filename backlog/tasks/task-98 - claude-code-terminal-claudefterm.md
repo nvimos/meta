@@ -5,7 +5,7 @@ status: Done
 assignee: []
 created_date: '2026-10-24'
 labels:
-  - nvim-config
+  - project:nvim-config
   - claude-terminal
   - from-config
 dependencies: []

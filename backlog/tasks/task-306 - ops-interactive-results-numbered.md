@@ -4,7 +4,7 @@ title: 'ops interactive: every run keeps its own report, result and pictures, nu
 status: Needs Test
 assignee: []
 labels:
-  - ops
+  - project:ops
   - testing
   - verification
 milestone: release26

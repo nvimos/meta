@@ -5,7 +5,7 @@ status: Needs Test
 assignee: []
 created_date: '2026-12-07'
 labels:
-  - ops
+  - project:ops
   - maintainability
   - tasks
 milestone: release26

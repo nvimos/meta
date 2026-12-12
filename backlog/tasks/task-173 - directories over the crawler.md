@@ -6,7 +6,7 @@ assignee:
   - claude
 created_date: '2026-11-19'
 labels:
-  - ops
+  - project:ops
   - purrage
 dependencies:
   - TASK-171

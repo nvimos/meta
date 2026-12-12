@@ -5,7 +5,7 @@ status: Done
 assignee: []
 created_date: '2026-11-28'
 labels:
-  - ops
+  - project:ops
   - improve-grok47-nov-28
 dependencies: []
 ordinal: 232000

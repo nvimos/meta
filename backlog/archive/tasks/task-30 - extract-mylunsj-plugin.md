@@ -5,7 +5,7 @@ status: Dropped
 assignee: []
 created_date: '2026-11-10'
 labels:
-  - nvim-config
+  - project:nvim-config
   - todo-2026-neovim011
   - new-setup-2026
 dependencies: []

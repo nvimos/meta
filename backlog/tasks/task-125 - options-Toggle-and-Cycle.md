@@ -7,7 +7,7 @@ created_date: '2026-11-12'
 labels:
   - options
   - issue
-  - nvim-config
+  - project:nvim-config
 dependencies: []
 ordinal: 125000
 ---

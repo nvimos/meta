@@ -5,7 +5,7 @@ status: Needs Test
 assignee: []
 created_date: '2026-11-08'
 labels:
-  - nvim-config
+  - project:nvim-config
   - c-users-jazzo
   - cleanup-release-2026
 dependencies: []

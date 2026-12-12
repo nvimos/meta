@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-12-08'
 labels:
-  - ops
+  - project:ops
   - bug
 milestone: release26
 milestone_id: m-0

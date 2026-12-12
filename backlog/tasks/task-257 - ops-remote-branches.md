@@ -5,9 +5,9 @@ status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:
-  - ops
+  - project:ops
   - git
-  - backend
+  - project:backend
 dependencies: []
 ordinal: 257000
 ---

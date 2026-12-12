@@ -6,7 +6,7 @@ assignee: []
 created_date: '2026-12-08'
 due_date: '2027-01-24'
 labels:
-  - ops
+  - project:ops
 milestone: Q1 2027
 milestone_id: m-3
 dependencies: []

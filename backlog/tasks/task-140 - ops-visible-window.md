@@ -5,9 +5,9 @@ status: Needs Test
 assignee: []
 created_date: '2026-11-12'
 labels:
-  - nvim-config
+  - project:nvim-config
   - issue
-  - ops
+  - project:ops
 dependencies: []
 ordinal: 140000
 ---

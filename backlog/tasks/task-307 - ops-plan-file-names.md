@@ -4,7 +4,7 @@ title: 'ops plan: file names say what they own (ui-, input-, look-, data-, code-
 status: To Do
 assignee: []
 labels:
-  - ops
+  - project:ops
   - docs
 created_date: '2026-12-10'
 dependencies: []

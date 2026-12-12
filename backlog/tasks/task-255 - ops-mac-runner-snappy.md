@@ -5,7 +5,7 @@ status: Needs Test
 assignee: []
 created_date: '2026-12-03'
 labels:
-  - ops
+  - project:ops
   - tooling
   - macos
 milestone: release26

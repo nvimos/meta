@@ -5,7 +5,7 @@ status: In Progress
 assignee: []
 created_date: '2026-11-23'
 labels:
-  - ops
+  - project:ops
   - ui
 dependencies:
   - TASK-204

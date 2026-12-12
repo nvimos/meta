@@ -5,7 +5,7 @@ status: Done
 assignee: []
 created_date: '2026-11-19'
 labels:
-  - ops
+  - project:ops
   - purrage
 dependencies: []
 ordinal: 191000

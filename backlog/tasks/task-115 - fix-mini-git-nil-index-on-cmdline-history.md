@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-11-11'
 labels:
-  - nvim-config
+  - project:nvim-config
   - git
   - bug
   - from-config

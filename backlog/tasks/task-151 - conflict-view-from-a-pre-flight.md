@@ -5,8 +5,8 @@ status: Needs Test
 assignee: []
 created_date: '2026-11-15'
 labels:
-  - ops
-  - backend
+  - project:ops
+  - project:backend
 dependencies:
   - TASK-146
   - TASK-150

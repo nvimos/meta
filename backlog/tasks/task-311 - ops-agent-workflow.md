@@ -4,7 +4,7 @@ title: 'agent workflow: hooks, per-branch results, text guard, budget, trimmed C
 status: In Progress
 assignee: []
 labels:
-  - ops
+  - project:ops
   - workflow
   - agents
 created_date: '2026-12-10'

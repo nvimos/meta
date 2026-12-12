@@ -5,7 +5,7 @@ status: Needs Test
 assignee: []
 created_date: '2026-11-12'
 labels:
-  - nvim-config
+  - project:nvim-config
   - issue
   - windows
 dependencies: []

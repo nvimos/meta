@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-12-07'
 labels:
-  - ops
+  - project:ops
   - security
   - settings
 milestone: Q1 2027

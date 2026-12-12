@@ -5,7 +5,7 @@ status: Needs Test
 assignee: []
 created_date: '2026-12-09'
 labels:
-  - ops
+  - project:ops
   - polish
 milestone: release26
 milestone_id: m-0

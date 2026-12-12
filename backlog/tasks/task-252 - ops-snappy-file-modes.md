@@ -5,7 +5,7 @@ status: Done
 assignee: []
 created_date: '2026-12-02'
 labels:
-  - ops
+  - project:ops
   - performance
   - tests
 milestone: release26

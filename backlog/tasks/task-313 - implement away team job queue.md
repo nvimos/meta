@@ -4,7 +4,7 @@ title: 'implement away team job queue'
 status: To Do
 assignee: []
 labels:
-  - away
+  - project:away
   - go
   - windows
   - cli

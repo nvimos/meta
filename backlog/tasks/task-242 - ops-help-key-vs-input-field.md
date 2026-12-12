@@ -5,7 +5,7 @@ status: Done
 assignee: []
 created_date: '2026-12-01'
 labels:
-  - ops
+  - project:ops
   - keyboard
   - bug
 milestone: release26

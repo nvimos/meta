@@ -6,7 +6,7 @@ assignee: []
 created_date: '2026-11-23'
 updated_date: '2026-12-04'
 labels:
-  - ops
+  - project:ops
   - ui
   - accessibility
 dependencies: []

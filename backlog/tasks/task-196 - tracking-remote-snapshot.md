@@ -5,7 +5,7 @@ status: To Do
 assignee: []
 created_date: '2026-11-19'
 labels:
-  - ops
+  - project:ops
   - tasks
 dependencies: []
 ordinal: 196000
