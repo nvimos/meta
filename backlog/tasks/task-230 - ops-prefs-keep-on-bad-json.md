@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-11-28'
 labels:
   - ops
-  - frontend
   - improve-grok47-nov-28
 dependencies: []
 ordinal: 230000

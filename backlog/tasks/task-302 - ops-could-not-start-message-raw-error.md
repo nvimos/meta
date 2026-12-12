@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-09'
 labels:
   - ops
-  - frontend
   - polish
 milestone: release26
 milestone_id: m-0

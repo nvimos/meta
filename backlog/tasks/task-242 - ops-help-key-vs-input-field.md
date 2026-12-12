@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-12-01'
 labels:
   - ops
-  - frontend
   - keyboard
   - bug
 milestone: release26

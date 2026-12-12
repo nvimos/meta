@@ -5,7 +5,6 @@ status: Needs Test
 assignee: []
 created_date: '2026-11-19'
 labels:
-  - frontend
   - ops
   - performance
 dependencies: []

@@ -6,7 +6,6 @@ assignee: []
 created_date: '2026-11-28'
 labels:
   - ops
-  - frontend
   - settings
 dependencies: []
 ordinal: 233000

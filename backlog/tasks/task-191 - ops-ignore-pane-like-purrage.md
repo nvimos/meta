@@ -5,7 +5,6 @@ status: Done
 assignee: []
 created_date: '2026-11-19'
 labels:
-  - frontend
   - ops
   - purrage
 dependencies: []

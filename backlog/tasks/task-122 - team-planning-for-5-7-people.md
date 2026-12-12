@@ -6,7 +6,7 @@ assignee: []
 created_date: '2026-11-12'
 milestone: '2027 Q1'
 labels:
-  - frontend
+  - ops
   - backend
   - todo-2027
   - 2027-q1
