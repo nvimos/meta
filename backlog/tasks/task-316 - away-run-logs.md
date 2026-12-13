@@ -1,7 +1,7 @@
 ---
 id: TASK-316
 title: 'away keeps the output of every run'
-status: In Progress
+status: Needs Test
 assignee: []
 labels:
   - project:away
