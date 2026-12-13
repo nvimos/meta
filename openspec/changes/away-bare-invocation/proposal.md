@@ -20,7 +20,7 @@ show the minimum needed to get started.
   description of what away is, compressed usage (`away add <dir> <target>
   [VAR=value ...]`, `away list [-v]`), and a pointer to `-h`. Exit 0.
 - With compatible targets: a header line, then one
-  `away add . <target>` line per target — printed as commands, never run.
+  `away add <target>` line per target (the folder is implied: the current directory) — printed as commands, never run.
 - Compatible = literal rule targets, the same shape admission accepts:
   pattern rules (`%`), suffix rules (`.c.o`), GNU special targets (`.PHONY`
   et al.), dot targets, and names containing unexpanded variables are

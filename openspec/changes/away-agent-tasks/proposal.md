@@ -127,7 +127,7 @@ it may run. That should be parameters, not hidden in the recipe:
   full help stays at `-h`. When the current directory DOES have compatible
   targets, it lists them (the same target check admission uses) and prints —
   without running anything — a one-liner that would schedule each, e.g.
-  `away add . <target>`. Compatible targets are printed as commands, never
+  `away add <target>` (folder implied). Compatible targets are printed as commands, never
   scheduled. (Lane R1.)
 - One `away-resume` job per folder: `away add` refuses a second active
   `away-resume` for the same dir (cheap guard, lane R2).
@@ -172,7 +172,7 @@ Agreed, to implement with the lanes:
   instead of silently doing nothing; the template comment states
   `away-prompt.md` is required (P3/P4).
 - Template comment: both contract targets must exist before
-  `away add . away-resume` succeeds (bare-invocation one-liner may name it
+  `away add away-resume` succeeds (bare-invocation one-liner may name it
   before the contract is complete) (P6).
 - CRLF fixture test for the checkbox count (Windows `core.autocrlf=true` is
   the normal case) (P5).
