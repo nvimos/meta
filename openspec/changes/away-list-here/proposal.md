@@ -43,3 +43,27 @@ same folder is the same job, and a second run there is refused while one is runn
 
 A junction and a symlink to one folder: same job id, one lock, `list .` from either; unresolvable
 folder; old records.
+
+## Short numbers (user, 2026-12-13; TASK-322)
+
+`away list` prints a number next to each full id: 1 is the most recently added job, 2 the one
+before it, and so on. `away run 1` (and `logs`, `cancel`, `resume`) accept the number.
+
+- Numbers follow the add time over all jobs, so they are the same in `list` and `list .`, and a
+  filtered list can show gaps.
+- They are not stored. Adding or removing a job renumbers, so a number is only good until then;
+  the command prints the id and target it resolved to.
+- An argument of 1 to 3 digits is a number. A full id always works.
+
+## Review reconciliation (deepseek-v4.1-flash-free, 2026-12-13)
+
+These override the text above where they differ.
+
+- One resolver for every "same folder" test (add, cancel, list, bare, run, tick, store, lock),
+  applied when comparing, not only stored once; injectable for tests.
+- `add` looks up an existing job by resolved folder, target and vars first and reuses its id.
+- Two old records for one folder stay as they are, with a warning in `list`; they share one lock.
+- The lock name is derived inside `runlock`; if resolving fails it locks the cleaned name too.
+- Resolve before `add` probes the Makefile. `shown_dir` is optional in the record, and an
+  `interface-change` entry goes into `progress.md`.
+- What a mapped drive resolves to is to be tested, not assumed.
