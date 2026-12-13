@@ -1,7 +1,7 @@
 # Away Team: prefix matching for commands and flags
 
 Tags: away, go, cli, args, parsing
-Status: Proposed, 2026-12-13
+Status: Approved, 2026-12-13
 Builds on: `away-team`
 Code: `ws/nvimos-away-team`
 
