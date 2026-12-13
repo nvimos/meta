@@ -1,7 +1,7 @@
 ---
 id: TASK-326
 title: 'away: default per-run cap of 3 hours'
-status: In Progress
+status: Needs Test
 assignee: []
 labels:
   - project:away
