@@ -57,7 +57,7 @@ cmd_vibe   = vibe -p "$(prompt)" --trust --agent accept-edits
 cmd_grok   = grok -p "$(prompt)" --permission-mode acceptEdits
 
 away-resume: ## one agent work session
-	$(cmd_$(agent))
+	@($(cmd_$(agent)) || true)  # agent exit never fails the session
 	@$(MAKE) -s away-remaining
 
 away-remaining: ## unfinished tasks, as away reads them
@@ -91,13 +91,20 @@ A missing task file is an error, not "no work left".
 - Tasks that are not make targets.
 - Agent support inside `away` (choosing models, parsing reports).
 
-## Open questions
+## Decisions (PM review, 2026-12-13)
 
-- Should `away add` with no target mean `away-resume`?
-- The same project with `agent=grok` and `agent=claude` gives two jobs. Should `away-resume` allow
-  only one job per folder?
-- A time or turn limit may end the agent with a nonzero exit, which marks the job `failed`. Should
-  the template ignore the agent's exit code and leave it to the stall guard?
+- Bare invocation does NOT default to `away-resume`. Instead: bare `away` with
+  no arguments prints a one-line description of what away is, then compressed
+  usage covering only scheduling a task (`away add <dir> <target> [VAR=v...]`)
+  and listing tasks (`away list [-v]`). Full help stays at `-h`. (Lane R1.)
+- One `away-resume` job per folder: `away add` refuses a second active
+  `away-resume` for the same dir (cheap guard, lane R2).
+- The agent's exit code is NOT allowed to fail the session: the template runs
+  the agent with `|| true` so a time/turn limit or refusal cannot mark the job
+  failed; `away-remaining` decides progress, and the D38 stall guard catches a
+  cleanly-exiting agent that does no work.
+- Checkbox counting expects `^- \[ \]` at column 0; nested/indented boxes
+  are not counted (documented in the template comment).
 
 ## To verify
 

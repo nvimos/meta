@@ -26,10 +26,18 @@ Code: `ws/nvimos-away-team`
 
 - Shells other than bash, zsh and pwsh.
 
-## Open questions
+## Decisions (PM review, 2026-12-13)
 
-- PowerShell cannot source a `.sh` file. Is the separate `.ps1` in `~/.profile.d/` right?
-- My bash modules live in `~/.bash_profile.d/`. Should `-i` use that when it exists?
+- Shell detection: environment first (`BASH_VERSION`, `ZSH_VERSION`,
+  `PSModulePath`), parent-process ancestry second. When detection fails the
+  command prints a usage error naming the argument; it must never prompt
+  (scheduled/headless contexts have no person to ask).
+- Completion of job ids reads the store strictly read-only: never create,
+  lock or migrate it; absent or unreadable store means no id completions,
+  silently. Reading must stay fast (<50 ms). Test-pinned.
+- `-i` prefers `~/.bash_profile.d/` when it exists, else `~/.profile.d/`.
+- The separate `.ps1` in the same folder is right: PowerShell cannot source a
+  `.sh` file. The printed load line names the file actually written.
 
 ## Delivery (approved plan, 2026-12-13)
 
