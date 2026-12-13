@@ -164,3 +164,26 @@ already in place on main (e33a4bc); the lanes below cover the away-code work.
 - Reviewer: one fresh-context review covering both lanes (paths disjoint,
   reviewed together on the merge-base).
 - Fixer: findings only, then PM merge.
+
+## Review reconciliation (fresh-context agent review + PM, 2026-12-13)
+
+Agreed, to implement with the lanes:
+- Template guards: a typo'd `agent=` (empty `cmd_` expansion) errors loudly
+  instead of silently doing nothing; the template comment states
+  `away-prompt.md` is required (P3/P4).
+- Template comment: both contract targets must exist before
+  `away add . away-resume` succeeds (bare-invocation one-liner may name it
+  before the contract is complete) (P6).
+- CRLF fixture test for the checkbox count (Windows `core.autocrlf=true` is
+  the normal case) (P5).
+
+OPEN-DISAGREEMENT (not blocking; owner rules later):
+- Add-time seeding failure: reviewer wants a failed/errored
+  `away-remaining` at add time to REJECT the job (stderr as reason). The PM
+  keeps D37's precedent as implemented on PR-r2: timeout/failure/nonzero =
+  count-less, never a rejection — a broken counter should not block
+  scheduling the work; the run itself fails loudly. Both positions stated;
+  owner call.
+- Max-runtime single source of truth: template passes `timeout=` through
+  vs documents setting it at add time (the bare-invocation one-liner would
+  not carry a template-passed timeout). Owner call.

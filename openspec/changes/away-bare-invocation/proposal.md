@@ -42,3 +42,13 @@ show the minimum needed to get started.
     (targets listed with one-liners; brief help without).
 - Open for a later lane: `--json` output for the bare listing, and glob
   include support.
+
+## Review reconciliation (fresh-context agent review + PM, 2026-12-13)
+
+Agreed, to implement:
+- Pin: no Makefile / unreadable set is branch 1 (brief help, exit 0); the
+  internal makefile error is a signal, not a user-facing exit 1 (P1 —
+  matches the shipped code).
+- Add the never-touched-store test assertion (no jobs.json created) and a
+  test that bare listing and admission share one target-check code path,
+  so "compatible" cannot drift (P2/P4).

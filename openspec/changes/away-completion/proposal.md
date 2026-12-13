@@ -51,3 +51,16 @@ merges --no-ff. Prompts, final messages and verdicts land in .prompts/.
   confirmations, version comment header. internal/cli + tests.
 - Reviewer: fresh context, different model; verdict + findings file.
 - Fixer: findings only, then PM merge.
+
+## Review reconciliation (fresh-context agent review + PM, 2026-12-13)
+
+Agreed, to implement with the lane:
+- Fix the body contradiction: detection failure NEVER prompts; it prints a
+  usage error naming the argument, exit 2 (P1).
+- Pin exit codes: detection failure 2; `-y` without `-i` 2; declined
+  install confirmation 0 with a "not written" message (P2).
+- Document explicitly: for pwsh the printed load line is the only
+  integration step; creating `~/.profile.d/` from scratch is expected; no
+  `$PROFILE` special case (P3).
+- Pin the ancestry walk: max depth (4) and accepted process-name list
+  (pwsh, powershell, bash, zsh, sh, make) so tests can pin it (P4).

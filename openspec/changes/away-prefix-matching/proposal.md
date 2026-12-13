@@ -89,3 +89,28 @@ never across commands.
   length, or always list all candidates? Proposal: always list all.
 - Does `away help l` (help with a prefix) resolve the same way? Proposal:
   yes, same resolver, so `away help l` prints list's help.
+
+## Review reconciliation (fresh-context agent review + PM, 2026-12-13)
+
+Agreed, folded into the rules:
+- Rule 3 exception: the global synonyms (`-V`/`--version`, and
+  `-h`/`--help`/`help`) never fall through to `add`; `away v` at the
+  command position resolves to version (rule 7 stands, rule 3 gains the
+  exception list) (P2).
+- "Display order" = the spec section 3 subcommand declaration order
+  (stable, matches help output) (P3).
+- Bundles are short-only; reworded: an ambiguous short flag inside a
+  bundle refuses with candidates; long flags are never bundled (P4).
+- Prefix rules apply uniformly to long flags: `--i` is a prefix of
+  `--interactive`; only single-letter SHORT flags are exact (P5).
+- List positional states are matched exactly, unchanged — the resolver
+  does not extend to them (P7).
+
+OPEN-DISAGREEMENT (not blocking; owner rules later):
+- Rule 3 scope: reviewer leans "prefixes never steal make targets" (exact
+  subcommand name or fall-through); the proposal as approved keeps
+  unique-prefix-wins (shadowing a same-named target), documenting the
+  surprise in rule 3. Owner call; both implementations are cheap.
+- Open question 1 stands as written (ambiguous prefix + valid target
+  name: refuse) — reviewer agrees; recorded as agreement, not a
+  disagreement.
