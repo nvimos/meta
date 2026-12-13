@@ -77,6 +77,12 @@ If a task needs my decision, write the question under it and go on to the next.
 Never push. End with a short report: done, not done, why.
 ```
 
+Who updates `away-tasks.md` (division of labour): the **owner or PM adds**
+tasks (checkbox lines); the **resume agent is the only one who ticks** a box
+off, after the task is tested and committed — that tick is also what makes
+`away-remaining` report progress to away. The agent must never delete or
+rewrite other boxes.
+
 `away-tasks.md`, the example task:
 
 ```markdown
