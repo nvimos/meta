@@ -34,7 +34,7 @@ show the minimum needed to get started.
 
 ## Status
 
-- DONE, on main (commit 907a733, 2026-12-13, implemented by the PM directly
+- DONE, on main (commit f4ffee4, 2026-12-13, implemented by the PM directly
   instead of lane R1 — the lane was re-scoped and absorbed):
   - `internal/makefile.CompatibleTargets` + tests (includes, cycles, missing
     includes, special/pattern exclusion, no-Makefile error).
