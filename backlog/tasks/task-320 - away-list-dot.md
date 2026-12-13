@@ -1,7 +1,7 @@
 ---
 id: TASK-320
 title: 'away list . shows only the jobs of this folder'
-status: To Do
+status: Needs Test
 assignee: []
 labels:
   - project:away
