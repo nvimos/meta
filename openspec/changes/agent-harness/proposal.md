@@ -1,7 +1,7 @@
 # agent-harness: a tool of its own that runs tasks through fixed steps
 
 Tags: harness, agents, away
-Status: To Do (backlog TASK-319). Name open (see below). Background:
+Status: To Do (backlog TASK-319). Name: `nvimos-first-officer`. Background:
 `doc-wip/readme.2026-12-13.ops-as-agent-harness.md`.
 Review: nvimos-away-team `.prompts/2026-12-13-1408-agentreview-muse-agent-harness.md`
 (fresh muse-ember review, VERDICT: revise first; its blockers are folded in
@@ -115,10 +115,10 @@ Lives in the harness repo; builders may not edit it (reviewer and harness hold t
 
 Extra steps, suggested by an agent or found necessary, possibly approved per task.
 
-## Name (open)
+## Name (user, 2026-12-13)
 
-Candidates: `nvimos-foreman` (suggested: hands out work and checks it), `nvimos-crew` (fits "away
-team"), `nvimos-conductor`. Settle before creating the repo.
+`nvimos-first-officer`: in Star Trek the first officer assembles the away team, hands out the roles
+and reports back.
 
 ## Acceptance tests (named now, fake agents + fake make)
 

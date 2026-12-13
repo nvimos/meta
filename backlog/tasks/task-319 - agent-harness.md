@@ -15,8 +15,8 @@ Written by: Claude Code, 2026-12-13
 
 ## Description
 
-A harness in its own `nvimos-` repo that runs a task through build, review and fix once per signal,
-with away as the runner. The name is open.
+A harness, `nvimos-first-officer`, in its own repo, that runs a task through build, review and fix
+once per signal, with away as the runner.
 
 ## Change
 
