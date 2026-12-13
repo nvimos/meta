@@ -93,10 +93,16 @@ A missing task file is an error, not "no work left".
 
 ## Decisions (PM review, 2026-12-13)
 
-- Bare invocation does NOT default to `away-resume`. Instead: bare `away` with
-  no arguments prints a one-line description of what away is, then compressed
-  usage covering only scheduling a task (`away add <dir> <target> [VAR=v...]`)
-  and listing tasks (`away list [-v]`). Full help stays at `-h`. (Lane R1.)
+- Bare invocation does NOT default to `away-resume`. Instead (revised
+  2026-12-13, owner): bare `away` with no arguments is context-aware. When the
+  current directory has NO compatible make targets, it prints a one-line
+  description of what away is, then compressed usage covering only scheduling
+  (`away add <dir> <target> [VAR=value ...]`) and listing (`away list [-v]`);
+  full help stays at `-h`. When the current directory DOES have compatible
+  targets, it lists them (the same target check admission uses) and prints —
+  without running anything — a one-liner that would schedule each, e.g.
+  `away add . <target>`. Compatible targets are printed as commands, never
+  scheduled. (Lane R1.)
 - One `away-resume` job per folder: `away add` refuses a second active
   `away-resume` for the same dir (cheap guard, lane R2).
 - The agent's exit code is NOT allowed to fail the session: the template runs
