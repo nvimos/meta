@@ -86,6 +86,26 @@ Never push. End with a short report: done, not done, why.
 
 A missing task file is an error, not "no work left".
 
+## Next task: resumable-agent parameters (owner, 2026-12-13)
+
+Away delegates the choice of agent to the Makefile, but it also delegates
+everything about HOW the agent runs — which model, how much effort, how long
+it may run. That should be parameters, not hidden in the recipe:
+
+- `away-resume` gains make variables with defaults, e.g. `model ?= default`,
+  `effort ?= default`, `max-runtime ?= 45m` (names to settle in the lane).
+- The variables reach the agent in two places: the recipe (so `cmd_claude` /
+  `cmd_vibe` / `cmd_grok` can map model/effort onto their own flags), and the
+  prompt (so the agent itself is aware: "you are <model>, budget at most
+  <max-runtime>, effort <effort>; wrap up before the limit").
+- Maximum runtime should also bound the agent visibly to away: either the
+  template passes it through as away's own `--timeout` on the job
+  (`away add away-resume timeout=45m`), or the template documents that the
+  job's timeout should be set at add time to match. One source of truth, not
+  two competing limits.
+- away stays agent-agnostic: it never interprets model/effort; it is all
+  Makefile + prompt.
+
 ## Not in this version
 
 - Tasks that are not make targets.
