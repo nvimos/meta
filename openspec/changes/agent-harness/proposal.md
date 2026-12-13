@@ -103,11 +103,13 @@ Lives in the harness repo; builders may not edit it (reviewer and harness hold t
   column per CLI (`vibe -p` + `VIBE_CWD` vs `opencode run -m provider/model`), per-role
   eligibility, and a fallback default per role.
 
+## Per-run cap (user, 2026-12-13; TASK-326)
+
+away's default per-run cap is 3 hours (was 20 minutes), for every job, so a three-agent iteration
+fits. An initial setting, to be refined.
+
 ## OPEN-DISAGREEMENT
 
-- Per-run cap: away's default 20-minute per-run cap will likely kill a legitimate 3-agent
-  iteration. Options: raise the cap for harness jobs, or split the steps across jobs.
-  (Reviewer: decide which; away-spec pins the default. Owner call.)
 - Quota-dead runner: fail the iteration, or substitute another roster member before any work?
   (roster.md has 24h retry rules. Owner call.)
 
