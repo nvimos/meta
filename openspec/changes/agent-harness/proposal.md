@@ -21,7 +21,7 @@ answer and verdict is written — not identical behaviour.)
   app closing, keeps logs, enforces limits and stops runs. It stays make-only and knows nothing of
   roles, models or steps. The harness composes context, picks runners from the roster, runs the
   steps and keeps the prompt record.
-- The steps are fixed: build, review, fix.
+- The steps are fixed: build, review, fix, verify
 - Iteration is by signal, not by loop. One signal runs build, review, fix once and stops. To go
   again, the user signals a new iteration of the same task. There is no automatic repeat, because
   runaway loops are a known hazard.
