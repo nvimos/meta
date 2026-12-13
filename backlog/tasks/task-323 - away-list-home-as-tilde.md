@@ -1,7 +1,7 @@
 ---
 id: TASK-323
 title: 'away list shows the home folder as ~'
-status: To Do
+status: Needs Test
 assignee: []
 labels:
   - project:away
