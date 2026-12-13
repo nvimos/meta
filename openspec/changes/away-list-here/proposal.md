@@ -67,3 +67,9 @@ These override the text above where they differ.
 - Resolve before `add` probes the Makefile. `shown_dir` is optional in the record, and an
   `interface-change` entry goes into `progress.md`.
 - What a mapped drive resolves to is to be tested, not assumed.
+
+## Home as ~ (user, 2026-12-13; TASK-323)
+
+`away list` prints a job folder under the home directory as `~/...` (`C:/Users/me/ws/x` becomes
+`~/ws/x`, the home folder itself `~`). Only whole folder names match, ignoring case. `--json`
+keeps full paths.
