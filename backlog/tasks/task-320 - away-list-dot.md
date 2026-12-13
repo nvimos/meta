@@ -25,3 +25,7 @@ help change in the same commit.
 
 - [ ] in a project folder, `away list .` shows only that project's jobs
 - [ ] in a folder without jobs it says there are none
+
+## Change
+
+`openspec/changes/away-list-here/`
