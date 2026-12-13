@@ -1,7 +1,7 @@
 # Away Team: resumable agent tasks and `away contract`
 
 Tags: away, go, cli, agents, make
-Status: Proposed, 2026-12-13
+Status: Approved, 2026-12-13
 Builds on: `away-team`
 Code: `ws/nvimos-away-team`
 
@@ -104,3 +104,24 @@ A missing task file is an error, not "no work left".
 - The template has not been run. In particular: `sh` is found under `away`'s environment, and
   target-specific `SHELL` works under a pwsh Makefile.
 - What each agent refuses in headless mode without a person to approve (tests, `git commit`).
+
+## Delivery (approved plan, 2026-12-13)
+
+Broken up between agents the usual way: one builder per lane on its own
+worktree/branch, fresh-context reviewer, fixer for findings, PM verifies and
+merges --no-ff. Prompts, final messages and verdicts land in .prompts/.
+The repo-side contract (Makefile targets, away-tasks.md, away-prompt.md) is
+already in place on main (e33a4bc); the lanes below cover the away-code work.
+
+- Lane R1 (builder): `away contract` command — prints the three labelled
+  template parts (Makefile, away-prompt.md, away-tasks.md) with
+  required-vs-example comments; writes no files; help text; tests pin the
+  template bytes.
+- Lane R2 (builder): add-side seeding for the resume contract — when the
+  target is `away-resume`, require a literal `away-remaining:` rule and seed
+  the count from it (generalizes D37); spec section 3/4 wording as a PM
+  amendment request. Tests: missing away-remaining rejects, count seeded,
+  other targets unchanged.
+- Reviewer: one fresh-context review covering both lanes (paths disjoint,
+  reviewed together on the merge-base).
+- Fixer: findings only, then PM merge.

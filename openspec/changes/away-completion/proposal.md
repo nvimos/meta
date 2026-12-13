@@ -1,7 +1,7 @@
 # Away Team: shell completion
 
 Tags: away, go, cli, completion
-Status: Proposed, 2026-12-13
+Status: Approved, 2026-12-13
 Builds on: `away-team`
 Code: `ws/nvimos-away-team`
 
@@ -30,3 +30,16 @@ Code: `ws/nvimos-away-team`
 
 - PowerShell cannot source a `.sh` file. Is the separate `.ps1` in `~/.profile.d/` right?
 - My bash modules live in `~/.bash_profile.d/`. Should `-i` use that when it exists?
+
+## Delivery (approved plan, 2026-12-13)
+
+Broken up between agents the usual way: one builder per lane on its own
+worktree/branch, fresh-context reviewer, fixer for findings, PM verifies and
+merges --no-ff. Prompts, final messages and verdicts land in .prompts/.
+
+- Lane C1 (builder): `away completion` command — shell detection from the
+  parent process, generated bash/zsh/pwsh scripts (subcommands, flags, job
+  ids, list states), `-i`/`-y` install flow into ~/.profile.d/ with
+  confirmations, version comment header. internal/cli + tests.
+- Reviewer: fresh context, different model; verdict + findings file.
+- Fixer: findings only, then PM merge.
