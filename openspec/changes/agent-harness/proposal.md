@@ -126,3 +126,9 @@ DRY-probe writes nothing; duplicate signal rejected; crash-between-steps re-entr
 failed-abandoned and runs nothing; cap-kill leaves no auto-retry; quota failure at pick time
 follows the ruled policy; review-pass skips fix; builder nonzero exit means review never runs;
 fix requires passing tests.
+
+## Agent availability log (user, 2026-12-13; TASK-325)
+
+Every suspend, resume and test call of an agent is recorded (time, agent, limit window, retry
+time, error), so response rates and reset windows can be measured. Kept by hand in
+`nvimos-away-team/roster-events.tsv` until the harness writes it.
