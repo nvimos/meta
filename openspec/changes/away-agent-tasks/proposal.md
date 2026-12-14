@@ -104,11 +104,12 @@ it may run. That should be parameters, not hidden in the recipe:
   `cmd_vibe` / `cmd_grok` can map model/effort onto their own flags), and the
   prompt (so the agent itself is aware: "you are <model>, budget at most
   <max-runtime>, effort <effort>; wrap up before the limit").
-- Maximum runtime should also bound the agent visibly to away: either the
-  template passes it through as away's own `--timeout` on the job
-  (`away add away-resume timeout=45m`), or the template documents that the
-  job's timeout should be set at add time to match. One source of truth, not
-  two competing limits.
+- Maximum runtime binds the agent visibly to away: the template passes it
+  through as away's own `--timeout` on the job (`away add away-resume
+  timeout=45m`), so the bare-invocation one-liner carries it too. The
+  job's stored timeout overrides the global 45-minute default (OP ruling
+  2026-12-14, D57) on every start. One source of truth, not two competing
+  limits.
 - away stays agent-agnostic: it never interprets model/effort; it is all
   Makefile + prompt.
 
@@ -184,6 +185,7 @@ OPEN-DISAGREEMENT (not blocking; owner rules later):
   count-less, never a rejection — a broken counter should not block
   scheduling the work; the run itself fails loudly. Both positions stated;
   owner call.
-- Max-runtime single source of truth: template passes `timeout=` through
-  vs documents setting it at add time (the bare-invocation one-liner would
-  not carry a template-passed timeout). Owner call.
+- Max-runtime single source of truth: **ruled (OP, 2026-12-14)** — the
+  template passes `timeout=` through at add time; the job stores it and
+  uses it on every start, overriding the global 45-minute default
+  (D57). The bare-invocation one-liner carries the per-task timeout.

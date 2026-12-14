@@ -105,8 +105,7 @@ Lives in the harness repo; builders may not edit it (reviewer and harness hold t
 
 ## Per-run cap (user, 2026-12-13; TASK-326)
 
-away's default per-run cap is 3 hours (was 20 minutes), for every job, so a three-agent iteration
-fits. An initial setting, to be refined.
+away's default per-run cap is 45 minutes (OP, 2026-12-14; D57 — the 3h value from 2026-12-13 was temporary; before that it was 20 minutes), for every job. Agent lanes pass their own per-task timeout at add time when they need more (TASK-317-era ruling: a job's stored timeout overrides the global default on every start). An initial setting, to be refined.
 
 ## OPEN-DISAGREEMENT
 
