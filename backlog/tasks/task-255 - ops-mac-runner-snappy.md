@@ -41,3 +41,10 @@ Hands-on checks, kept apart from the build steps.
 
 - [ ] `ssh m1 rm -rf ~/ts`, then `make mac-bootstrap`: it all comes back
 - [ ] `make mac-snappy` on a branch: the tables print here, my window stays free
+
+## Notes
+
+- 2026-12-14: closed as not applicable, by decision of the project owner: the Mac is gone (since
+  2026-12-10), so the Mac runner and its two hands-on Verify checks cannot be run. Both Verify
+  boxes are Mac-only and were left unchanged (unchecked, not verified); the acceptance boxes were
+  already checked and were not re-verified here.

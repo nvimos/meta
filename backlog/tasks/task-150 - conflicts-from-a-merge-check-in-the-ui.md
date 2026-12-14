@@ -1,7 +1,7 @@
 ---
 id: TASK-150
 title: 'show the files that would conflict in the merge with another branch'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-15'
 labels:
@@ -37,3 +37,10 @@ skip.
 - [x] #5 the group is empty and hidden when the merge is clean
 - [x] #6 a failed check (no such branch, git error) shows the error text and leaves the lists as they were
   (2026-11-28: `PrState._conflictsIfMerged` swallows the error and shows no group)
+
+## Notes
+
+- 2026-12-14: closed on review, by decision of the project owner; all six acceptance criteria are
+  checked and no boxes were changed here. AC #6 has a conflict between its text and its note: the
+  text asks that a failed check show the error text, while the note records that
+  `PrState._conflictsIfMerged` swallows the error and shows no group; recorded, not resolved.

@@ -1,7 +1,7 @@
 ---
 id: TASK-277
 title: 'ops: split ChangesState concerns and thin shell.dart'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-07'
 labels:
@@ -24,12 +24,17 @@ message, and pane motion helpers behind the same state type the view uses. Thin 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Changes view and state tests pass; shell mode/focus tests pass
-- [ ] #2 each new file has one clear concern under ~500 lines where practical
+- [x] #1 Changes view and state tests pass; shell mode/focus tests pass
+- [x] #2 each new file has one clear concern under ~500 lines where practical
 <!-- AC:END -->
 
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] mode switch, Alt+[/], Changes stage and diff prefetch still feel the same
+- [x] mode switch, Alt+[/], Changes stage and diff prefetch still feel the same
+
+## Notes
+
+- 2026-12-14: closed as done, by decision of the project owner. The status and checkboxes were
+  already set in the working tree and were left unchanged; they were not re-verified here.
