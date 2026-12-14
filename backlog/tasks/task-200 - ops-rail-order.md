@@ -1,7 +1,7 @@
 ---
 id: TASK-200
 title: 'ops rail order: drag to reorder, hide modes, and a drag threshold'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-23'
 labels:

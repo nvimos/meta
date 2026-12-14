@@ -36,7 +36,7 @@ move.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] temporarily drop one Help row in a worktree; the test names it
+- [x] temporarily drop one Help row in a worktree; the test names it
 - [x] `make analyze` and the new test file pass on a clean tree
 
-Checked 2026-12-09 (Ops `b7d8ab3`): analyze and `key_drift_test` pass. Open: dropping a Help row on purpose, which is not done on this computer.
+Checked 2026-12-09 (Ops `b7d8ab3`): analyze and `key_drift_test` pass. Checked 2026-12-14 (Ops `13e06bd`): dropped the Help row `b` in a worktree; `key_drift_test` failed naming `-b` under Global; restored, analyze clean and the test passed twice.

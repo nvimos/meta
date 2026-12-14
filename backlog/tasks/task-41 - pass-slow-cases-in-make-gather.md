@@ -23,6 +23,10 @@ From `todo-2026-neovim011.md`, section "release v2026".
 
 ## Progress
 
+- 2026-12-14: postponed to the final pre-release run (see milestone m-0 notes). Mason
+  run done: golangci-lint and stylelint installed; drupal-check and eslint still missing.
+  `make gather` gave 7 failures (2 missing linters, gopls attach, 2 overseer PENDING,
+  2 startup-time over 1 s, 1 file-name completion); rerun needed.
 - 2026-12-06: `make gather` (all 301 cases, slow ones included, ~4 min) on nvim branch `PR-release26-cleanup`: first run failed
   on 5 cases in 4 files (completion cmdline, comps011 x2, f2 scripts x2); rerun of the failed list leaves **one real failure**:
   `comps011 / mason: linters installed`: `drupal-check`, `eslint` and `stylelint` are not installed on this machine

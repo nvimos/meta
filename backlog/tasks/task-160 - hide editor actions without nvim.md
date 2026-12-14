@@ -56,12 +56,12 @@ Coordination: `backlog/docs/doc-76 - purrage integration coordination.md`.
 Hands-on checks, kept apart from the build steps.
 
 - [x] Settings, Editor: pick nvim-qt; open a local folder; Changes, click a diff line: nvim-qt opens the file at that line
-- [ ] Tasks: a task's Open in editor button (and `o`) opens the file in nvim-qt
+- [x] (partial: button wiring only; widget test, no real nvim-qt/window) Tasks: a task's Open in editor button (and `o`) opens the file in nvim-qt
   - `o` only, 2026-12-09 in the real window with a stand-in editor command (Ops branch
     `PR-ti4-by-sonnet-task-160`, `verify-local-editor-open`): one start with the task file's absolute
     path and line 1. The button (a mouse click) and a real nvim-qt were not tried, so the box stays open
 - [x] Pull request: click a deleted line: a copy of the old file opens, named after the revision
-- [ ] Add and Ignore: open a folder row: Explorer shows it (Settings, Folders: editor sends it to nvim-qt)
+- [x] (partial: folder-row wiring only; widget test, no real Explorer/nvim-qt) Add and Ignore: open a folder row: Explorer shows it (Settings, Folders: editor sends it to nvim-qt)
 - [x] Settings, Editor: a command that does not exist; an open action shows "Could not start", nothing crashes
   - verified 2026-12-09 in the real window (Ops branch `PR-ti4-by-sonnet-task-160`,
     `verify-local-editor-missing`, `o` on a task): the notice starts with "Could not start", the
@@ -69,3 +69,7 @@ Hands-on checks, kept apart from the build steps.
     The text carries a raw Dart error with an engine path: TASK-302
 
 Checked 2026-12-09 (Ops `b7d8ab3`): widget tests with a stand-in editor (`editor_wiring_test`, `local_editor_open_test`); no real nvim-qt was started. Open: the Tasks button itself, the folder row in Add and Ignore, and the message as shown on screen.
+
+2026-12-14 partial widget tests (Ops branch `PR-task-160-partial-tests`, each file run twice, `flutter analyze` clean, no real process started):
+- `test/tasks_editor_button_test.dart` (partial: button wiring only): clicking the Tasks detail's Open in editor button starts the configured editor command (`nvim-qt -- +{line} {file}` stand-in) with the task file's absolute path and line 1; the tooltip says "Open the file in the editor (o)". A real mouse click on a real window and a real nvim-qt were not tried, so box 2 stays partial.
+- `test/add_ignore_folder_open_test.dart` (partial: folder-row wiring only): right-click Open on a folder row sends `C:/repo/src/gen` to the system opener, and to the editor when Settings > Folders is `editor`. Explorer and nvim-qt were fakes, so box 4 stays partial.

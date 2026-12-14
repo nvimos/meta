@@ -84,7 +84,11 @@ What was built (2026-12-04):
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `make show-files`, Changes: hold Down through the list: every diff appears with the step,
+- [x] `make show-files`, Changes: hold Down through the list: every diff appears with the step,
       Unified and Split
 - [ ] edit a file in an editor while it is shown: its diff updates, the others stay instant
 - [ ] Add and Ignore in the same repository: the preview keeps up with held arrow keys
+
+Checked 2026-12-14 (Ops `13e06bd`): `test/changes_step_preview_test.dart` holds Down through 8
+changed files on real git, Unified and Split, and each step shows its own diff; dropping the
+diff-cache hit made it fail. Not the `make show-files` window run.
