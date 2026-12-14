@@ -35,3 +35,7 @@ Change: `openspec/changes/ops-snappy-ui-checks/`
 - 2026-11-30: 2.1 done (ops `976568f`): the old checks passed with per-read getters put back, so a check
   was added that fails on them. 2.2: two green runs of the 17 covering files, not of the whole
   `make test`, so the box stays open. 2.5 is hands-on.
+- 2026-12-14: 2.2 rechecked at ops `4cbf53a`: the 17 covering files twice green (+51 ~1 each); full
+  `make test test_concurrency=2` green (+1299 ~1, 23:22). Default 4-file runs hit unrelated git
+  timeout flakes (`data_loss_test`, `nvim_remote_test` and others); each passed at `--concurrency=1`.
+  `remote_branches_test` needs `GIT_SSH` unset in this shell. 2.5 left for the human.

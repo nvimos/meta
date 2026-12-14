@@ -34,6 +34,9 @@
   `Change.taskId`) and pass without them
 - [x] 2.2 `make test` stays green on two runs in a row (no flaky threshold)
   (2026-12-04, ops `00e4353` on Windows: both runs +1056 ~1, all passed, 16:22 and 15:46)
+  (2026-12-14, rechecked at ops `4cbf53a`: 17 covering files twice green (+51 ~1 each); full
+  `make test test_concurrency=2` green (+1299 ~1, 23:22); default 4-file runs hit unrelated git
+  timeouts, each file passed at `--concurrency=1`)
 - [x] 2.3 the `nvimos_*` count in `%TEMP%` is the same before and after a run
 - [x] 2.4 the profile-mode run prints the frame timings per view; thresholds set from its numbers
   (2026-11-28: p90 build at most 6 ms, raster at most 14 ms, all under one frame)
