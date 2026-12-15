@@ -61,11 +61,26 @@ Change: `openspec/changes/bootstrap-and-ci/`.
 first start), no Nerd Font, WSL, Docker or AI tools (manual, per install.md). The Linux script does not install Neovim
 0.11+ when the distro's is older; it says so. Package names for dnf, pacman and Termux are inferred, as in `dependencies.md`.
 
+- 2026-12-15: dry-run verified in a clean worktree of `PR-release26-cleanup`
+  (`../nvim.ws/task-116`, branch `PR-task-116`, commit `d930624`), clean before and
+  after:
+  - `pwsh -NoProfile -File bootstrap.ps1 -WhatIf` -> exit 0, printed
+    `What if: Performing the operation "winget install" on target "LLVM.LLVM".`;
+    the other base tools (nvim, git, curl, rg, fd, make, node, python, pwsh) are
+    on PATH and were skipped.
+  - `sh bootstrap.sh --dry-run` in WSL `alma` and `weasel-ddev` (dnf) -> exit 0,
+    printed `would neovim`, `would ripgrep`, `would fd-find`, `would nodejs`;
+    git, curl, make, gcc and python are on PATH and were skipped.
+  - from Windows Git Bash `sh bootstrap.sh --dry-run` -> exit 1,
+    `missing a package manager (apt, dnf, pacman, pkg)`: the `.sh` targets
+    Linux/Termux; `bootstrap.ps1` is the Windows script. No script fault found,
+    no code change.
+
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `bootstrap.ps1 -WhatIf` and `bootstrap.sh --dry-run` list what you expect
+- [x] `bootstrap.ps1 -WhatIf` and `bootstrap.sh --dry-run` list what you expect
 - [ ] on a clean Windows VM and an isolated `NVIM_APPNAME` profile (change tasks 2.1, 2.2)
 
 ## Original notes
