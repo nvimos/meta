@@ -1,7 +1,7 @@
 ---
 id: TASK-363
 title: 'make away-refresh: resync away-tasks.md from proposals (openspec away-tasks-refresh)'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -20,6 +20,6 @@ Implement openspec change `away-tasks-refresh` (approved 2026-12-15). No
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `make away-refresh` behaves as the proposal describes
-- [ ] #2 `make help` lists it
+- [x] #1 `make away-refresh` behaves as the proposal describes
+- [x] #2 `make help` lists it
 <!-- AC:END -->
