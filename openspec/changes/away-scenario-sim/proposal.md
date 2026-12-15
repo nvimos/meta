@@ -31,6 +31,24 @@ Scheduler stays out: too slow, and it is not the business logic.
 6. Remove between ticks.
 7. --ui and plain jobs side by side across ticks (fairness).
 8. Idle or power gate closing mid-tick.
+9. Run dies mid-recipe; stale "running" detected, job failed (TASK-364).
+10. Task action names a missing exe (seen 2026-12-15: removed
+    `away-tick-hidden.exe`); no ticks run (TASK-366).
+11. Tick trigger misconfigured: disabled, wrong interval, wrong args or
+    user (TASK-367).
+12. Drift between away binary, registered task and job store (TASK-368).
+
+## Drift (Project Director, 2026-12-15)
+
+The system holds several artifacts that can fall out of step: the
+installed `away.exe`, the registered task (action path, args, triggers),
+the job store and run logs (written by older versions), and lock files.
+An upgrade can leave any of them behind. Away should run rudimentary
+checks and show a warning in `away list` / `away info` when they disagree:
+for example the task runs another or a missing binary, the store was
+written by a newer schema, or the last ticks came from an older version.
+No concrete list yet; the sim models the artifacts so cases can be added
+as they are found.
 
 ## Out of scope
 
