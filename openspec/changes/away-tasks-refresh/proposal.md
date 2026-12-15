@@ -1,7 +1,7 @@
 # Away Team: away-tasks refresh (`make away-refresh`)
 
 Tags: away, make, openspec, tasks
-Status: Proposed, 2026-12-13
+Status: Approved, 2026-12-15 (Project Director). Not built. Milestone: release26.
 Builds on: `away-agent-tasks` (the away-tasks.md contract)
 Code: `ws/nvimos-away-team`
 

@@ -1,6 +1,6 @@
 # away-run-logs: keep the output of every run
 
-Status: reviewed (deepseek-v4.1-flash-free, 2026-12-13), ready to build. Task: TASK-316.
+Status: Built on main (checked 2026-12-15 against away v1.0.0-dev-g824e89d; Project Director approved).
 Code: `nvimos-away-team`.
 
 ## Why

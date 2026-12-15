@@ -1,6 +1,6 @@
 # away-terminate: stop running away processes, and leave a trace
 
-Status: draft, reviewed 2026-12-13 (revise first; reconciled by the PM,
+Status: Built on main (checked 2026-12-15 against away v1.0.0-dev-g824e89d; Project Director approved).
 all three OPEN-DISAGREEMENT items ruled by the OP on 2026-12-14, see
 "OP rulings" below — ready to implement). Review archive:
 `.prompts/2026-12-13-2102-review-muse-terminate-proposal.md` in the code repo.

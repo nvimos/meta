@@ -1,6 +1,6 @@
 # away-config: one config file for tool locations, dumped and set from the CLI
 
-Status: reviewed 2026-12-13 (fresh-context review by muse-ember-1.1-free,
+Status: Built on main (checked 2026-12-15 against away v1.0.0-dev-g824e89d; Project Director approved).
 `nvimos-away-team/.prompts/2026-12-13-2226-review-muse-away-config.md`;
 points folded in, see Reconciliation). Tasks: TASK-331 (run-log header
 provenance), TASK-332 (known tool locations), TASK-333 (this command).

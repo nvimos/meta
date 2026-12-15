@@ -1,7 +1,7 @@
 ---
 id: TASK-346
 title: "gofmt away cli and store files"
-status: To Do
+status: Done
 assignee: []
 labels:
   - project:away

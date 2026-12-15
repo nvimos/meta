@@ -1,7 +1,7 @@
 # away-list-here: `away list .`, and one identity per real folder
 
 Tags: away, cli
-Status: draft, under review (backlog TASK-320, TASK-321). Code: `nvimos-away-team`.
+Status: Built on main (checked 2026-12-15 against away v1.0.0-dev-g824e89d; Project Director approved).
 
 ## Why
 

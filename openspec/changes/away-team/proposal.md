@@ -1,7 +1,7 @@
 # Away Team: a probe-admitted, stall-guarded Windows job queue
 
 Tags: away, go, windows, cli, agents, jobs
-Status: To Do (backlog TASK-313; earlier planning entry TASK-312 left untouched)
+Status: Built on main (checked 2026-12-15 against away v1.0.0-dev-g824e89d; Project Director approved).
 Written by: opencode/muse-ember-1.1-free, 2026-12-12
 
 ## Why
