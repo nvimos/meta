@@ -1,7 +1,7 @@
 ---
 id: TASK-351
 title: 'away targets: list compatible make targets as its own command'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -22,9 +22,9 @@ from included makefiles (`include`, `-include`, `sinclude`) count too.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `away targets` prints the compatible targets of `./Makefile`
-- [ ] #2 Targets defined in included makefiles are listed
-- [ ] #3 No Makefile in the folder is an error with nonzero exit
-- [ ] #4 The old mode no longer lists targets (or points to `away targets`)
-- [ ] #5 `away-spec.md` §3 and all help levels updated
+- [x] #1 `away targets` prints the compatible targets of `./Makefile`
+- [x] #2 Targets defined in included makefiles are listed
+- [x] #3 No Makefile in the folder is an error with nonzero exit
+- [x] #4 The old mode no longer lists targets (or points to `away targets`)
+- [x] #5 `away-spec.md` §3 and all help levels updated
 <!-- AC:END -->
