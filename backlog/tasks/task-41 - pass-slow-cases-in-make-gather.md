@@ -1,7 +1,7 @@
 ---
 id: TASK-41
 title: 'pass slow cases in make gather'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-11-10'
 labels:
@@ -38,11 +38,38 @@ From `todo-2026-neovim011.md`, section "release v2026".
 `:MasonToolsInstall` once, then `make gather` again; if you would rather the test skip uninstalled linters on a machine
 that does not have the languages on, say so.
 
+- 2026-12-15 final pre-release run (lane `task-41`, branch `PR-task-41`,
+  worktree `../nvim.ws/task-41`, base `v2026` `8121496`):
+  - `make status` in `tests/`: every Mason linter is ok; the only two missing
+    are `drupal_check` (runs from the project's `vendor/bin`) and `eslint`
+    (the project's `node_modules/.bin`), neither a Mason package and not in
+    `lint.mason` by design.
+  - baseline `make gather` on main: 301 cases, 5 fails: `mason: linters
+    installed` (the two project-local linters), `lint: phpcs` (no host PHP;
+    `C:\tools\php83` was missing), the two `f2` overseer script cases (the
+    agent shell inherited `SHELL=bash.exe`, so the test child used bash with
+    `/s /c`; re-ran with `SHELL` unset), and startup over 1 s under load.
+  - environment fixed, no repo change: installed PHP 8.3.37 via winget,
+    junction `C:\tools\php83` to the package dir, enabled `openssl` in
+    `php.ini` (composer needs it). `composer hello` and `lint: phpcs` then
+    pass.
+  - real test fault fixed in the lane: `tests/comps011/test_comps011.lua`
+    skips the executable check for the two project-local linters
+    (`PROJECT_LOCAL = { eslint = true, drupal_check = true }`), same 3 lines as
+    the old `PR-gather-linters` commit `c64dc0e`; commit `b8d9c8e`.
+  - `make test D=comps011 G=linters` -> `Fails (0)`.
+  - full `make gather` in the lane worktree (with `SHELL` unset): first run
+    301 cases, 1 fail (`completion <M-j> / <M-k> walk the open menu`), passed
+    alone via `make failed`; second full run exit 0, `Fails (0) and Notes (7)`
+    (the 7 notes are the existing environment notes: headless terminal output,
+    copilot absent, clangd/tsc not enabled, lua_ls ready, minuet shebang, no
+    which-key group for `<Space>w"`).
+
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `:MasonToolsInstall`, then `make gather` in `tests/` ends with `Fails (0)`
+- [x] `:MasonToolsInstall`, then `make gather` in `tests/` ends with `Fails (0)`
 
 ## Original notes
 
