@@ -1,7 +1,7 @@
 ---
 id: TASK-349
 title: 'away jobs: alias of away list'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -19,8 +19,8 @@ priority: low
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `away jobs [flags]` behaves exactly like `away list [flags]`
-- [ ] #2 Help shows `jobs` as an alias of `list` at every help level
-- [ ] #3 Shell completion offers `jobs`
-- [ ] #4 `away-spec.md` §3 updated
+- [x] #1 `away jobs [flags]` behaves exactly like `away list [flags]`
+- [x] #2 Help shows `jobs` as an alias of `list` at every help level
+- [x] #3 Shell completion offers `jobs`
+- [x] #4 `away-spec.md` §3 updated
 <!-- AC:END -->
