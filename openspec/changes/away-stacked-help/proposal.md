@@ -65,3 +65,8 @@ bare section name goes to `add`.
 - Shell completion does not offer the section names or `-hh`/`-hhh`.
 - Built directly at the user's request, before this proposal was written, so it has had no
   proposal review, cross-model code review or separate verifier yet.
+
+## Addition: stacked usage forms (TASK-369)
+
+Multi-form usage lines are stacked one form per line, flags in columns,
+never joined with ` | `. See TASK-369 for the layout.
