@@ -1,7 +1,7 @@
 ---
 id: TASK-365
 title: 'away: heal a scheduled task that still runs the removed launcher'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -21,8 +21,8 @@ found) from about 20:30 to 22:00, so no ticks ran. `away info` said
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `make install` re-registers a task whose action is a legacy launcher
-- [ ] #2 `away info` flags an action exe that does not exist
-- [ ] #3 `away info` shows the task's last result when it is nonzero
-- [ ] #4 Re-register keeps the configured interval (enable used 15m, config says 5)
+- [x] #1 `make install` re-registers a task whose action is a legacy launcher
+- [x] #2 `away info` flags an action exe that does not exist
+- [x] #3 `away info` shows the task's last result when it is nonzero
+- [x] #4 Re-register keeps the configured interval (enable used 15m, config says 5)
 <!-- AC:END -->
