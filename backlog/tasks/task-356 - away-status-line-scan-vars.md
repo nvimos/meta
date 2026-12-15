@@ -1,7 +1,7 @@
 ---
 id: TASK-356
 title: 'away add: status-line scan misses lines held in make variables'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -22,7 +22,7 @@ the job is still added. Found in review.tick-skip.haiku.md.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Variables referenced in recipes are expanded from the `make -p` variable database before the scan
-- [ ] #2 Test: status line via a variable gives no warning
-- [ ] #3 Still never runs any recipe (the `+touch marker` test stays green)
+- [x] #1 Variables referenced in recipes are expanded from the `make -p` variable database before the scan
+- [x] #2 Test: status line via a variable gives no warning
+- [x] #3 Still never runs any recipe (the `+touch marker` test stays green)
 <!-- AC:END -->
