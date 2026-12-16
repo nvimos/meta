@@ -1,7 +1,7 @@
 ---
 id: TASK-378
 title: 'away: capture PATH and resolved make at add'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -21,8 +21,8 @@ says so. Only the run-log header records a make path.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `add` stores PATH and the resolved make path in `EnvRef`
-- [ ] #2 MAKEFLAGS, MFLAGS and MAKELEVEL are stripped before storing
-- [ ] #3 A tick run uses the stored PATH and make path
-- [ ] #4 Test: a job added with one PATH runs with it after PATH changes
+- [x] #1 `add` stores PATH and the resolved make path in `EnvRef`
+- [x] #2 MAKEFLAGS, MFLAGS and MAKELEVEL are stripped before storing
+- [x] #3 A tick run uses the stored PATH and make path
+- [x] #4 Test: a job added with one PATH runs with it after PATH changes
 <!-- AC:END -->

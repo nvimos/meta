@@ -17,7 +17,7 @@ Do not tick a box until the code is tested and committed.
   Done when: a run sets ES_CONTINUOUS|ES_SYSTEM_REQUIRED and clears it on
   exit; a test uses a seam, and `go test ./...` passes.
 
-- [ ] 4. Capture PATH and resolved make at add (spec sec 5, D7). TASK-378
+- [x] 4. Capture PATH and resolved make at add (spec sec 5, D7). TASK-378
   Done when: `away add` stores PATH and the make path in `EnvRef`; the tick
   run uses them; `MAKEFLAGS`, `MFLAGS` and `MAKELEVEL` are stripped.
 
