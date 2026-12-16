@@ -1,7 +1,7 @@
 ---
 id: TASK-374
 title: 'away: task in \nvimos-away-team\<username>\, not hidden'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -21,9 +21,9 @@ task was already moved by hand on 2026-12-16; the code still uses
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Register script: folder path, task name `away-tick`, no `-Hidden`
-- [ ] #2 Status/info/disable/enable/drift checks find the new path first
-- [ ] #3 Enable deletes a legacy `\away-tick-<username>` task after registering
-- [ ] #4 `away-spec.md` updated (task name, settings list without -Hidden)
-- [ ] #5 Tests on the generated scripts; no real task registered in tests
+- [x] #1 Register script: folder path, task name `away-tick`, no `-Hidden`
+- [x] #2 Status/info/disable/enable/drift checks find the new path first
+- [x] #3 Enable deletes a legacy `\away-tick-<username>` task after registering
+- [x] #4 `away-spec.md` updated (task name, settings list without -Hidden)
+- [x] #5 Tests on the generated scripts; no real task registered in tests
 <!-- AC:END -->
