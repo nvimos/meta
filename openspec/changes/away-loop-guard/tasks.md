@@ -21,3 +21,8 @@ Do not tick a box until the code is tested and committed.
 - [ ] 4. Record agent token use and cost per run. TASK-386
   Done when: the source is decided (AC #1); each agent run log ends with
   tokens and cost when known; `away runs` or `away info` shows the job total.
+
+- [ ] 5. Separate the Project Director's tools from the agents' tools. TASK-387
+  Done when: the option is chosen (AC #1); an away agent run cannot tag, merge,
+  push or delete branches (shown by a test run on a temp clone); the Project
+  Director's own opencode/claude/git sessions are unchanged.
