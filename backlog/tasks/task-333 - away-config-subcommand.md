@@ -1,7 +1,7 @@
 ---
 id: TASK-333
 title: 'away: config sub-command dumps defaults and sets tool locations'
-status: To Do
+status: Done
 assignee: []
 labels:
   - project:away

@@ -1,7 +1,7 @@
 ---
 id: TASK-332
 title: 'away: find tools in known locations when PATH misses them'
-status: To Do
+status: Done
 assignee: []
 labels:
   - project:away

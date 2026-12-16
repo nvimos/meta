@@ -1,7 +1,7 @@
 ---
 id: TASK-334
 title: "show logs of the current folder's jobs"
-status: To Do
+status: Done
 assignee: []
 labels:
   - project:away
