@@ -14,7 +14,7 @@ Do not tick a box until the code is tested and committed.
   this change, see proposal "Task 384"); the stall on the block is built, and
   the warn-or-stall choice is recorded (AC #7).
 
-- [ ] 3. Away-refresh takes only away-* changes. TASK-385
+- [x] 3. Away-refresh takes only away-* changes. TASK-385
   Done when: a non-away change in openspec adds 0 lines to `away-tasks.md` on
   a temp copy; an already-listed away box is not added again.
 

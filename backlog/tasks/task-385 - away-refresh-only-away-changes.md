@@ -1,7 +1,7 @@
 ---
 id: TASK-385
 title: 'away: away-refresh takes only away-* proposals'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -22,7 +22,7 @@ Change: `away-loop-guard` (approved), "Task 385"; script `tool/away-refresh.sh`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 away-refresh reads only openspec changes named away-*
-- [ ] #2 A proposal whose boxes are already in away-tasks.md (ticked or not) is not added again
-- [ ] #3 Test on a temp copy with a non-away change present: 0 lines added for it
+- [x] #1 away-refresh reads only openspec changes named away-*
+- [x] #2 A proposal whose boxes are already in away-tasks.md (ticked or not) is not added again
+- [x] #3 Test on a temp copy with a non-away change present: 0 lines added for it
 <!-- AC:END -->
