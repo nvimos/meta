@@ -1,7 +1,7 @@
 ---
 id: TASK-317
 title: 'away terminate, abort logging, terminate before make install'
-status: Needs Test
+status: Done
 assignee: []
 labels:
   - project:away
