@@ -1,7 +1,7 @@
 ---
 id: TASK-359
 title: 'away scenario sim: done, stall, checker fallback scenarios'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -20,7 +20,7 @@ openspec change `away-scenario-sim`, task 3. Scenarios 1-3.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Progress 52 -> 51 -> 0 ends done
-- [ ] #2 Three identical outputs end stalled
-- [ ] #3 Silent main target + answering checker progresses; neither -> stays scheduled
+- [x] #1 Progress 52 -> 51 -> 0 ends done
+- [x] #2 Three identical outputs end stalled
+- [x] #3 Silent main target + answering checker progresses; neither -> stays scheduled
 <!-- AC:END -->

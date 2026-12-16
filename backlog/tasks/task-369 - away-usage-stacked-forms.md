@@ -1,7 +1,7 @@
 ---
 id: TASK-369
 title: 'away help: usage forms stacked, flags in columns'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -33,8 +33,8 @@ usage: away logs <id>          [-N] [-v] [-r]
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 No usage line in `away` contains ` | ` between forms
-- [ ] #2 Every multi-form command uses the stacked layout
-- [ ] #3 Tests check every form is present, not column positions
-- [ ] #4 `help-layout.md` documents the rule
+- [x] #1 No usage line in `away` contains ` | ` between forms
+- [x] #2 Every multi-form command uses the stacked layout
+- [x] #3 Tests check every form is present, not column positions
+- [x] #4 `help-layout.md` documents the rule
 <!-- AC:END -->

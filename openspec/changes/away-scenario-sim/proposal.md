@@ -50,6 +50,22 @@ written by a newer schema, or the last ticks came from an older version.
 No concrete list yet; the sim models the artifacts so cases can be added
 as they are found.
 
+### Implemented checks (TASK-368, 2026-12-16)
+
+- Registered task action exe differs from this away binary (injected
+  Scheduler in scenarios; fast schtasks XML probe in production, never
+  PowerShell).
+- Last tick version in `away.log` differs from this build (including an
+  older build that records no version).
+- `jobs.json` `schema_version` is newer than this binary supports.
+- Leftover `.lock.pid` holder sidecars and `.claim` single-flight files
+  whose recorded pid is dead (a clean release leaves `.lock` files behind
+  by design, so those alone are not flagged).
+
+Each drift prints one `warning: ...` line in `away list` (text/table, not
+`--json`) and `away info`; none when all agree. Scenario 12 builds each
+case in `internal/scenario/drift_test.go`.
+
 ## Out of scope
 
 - Real make, real Task Scheduler, real hooks (slow tag or probes).

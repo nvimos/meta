@@ -1,7 +1,7 @@
 ---
 id: TASK-364
 title: 'away scenario sim: dead run auto-detected, job marked failed'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -26,9 +26,9 @@ and mark the job failed, not leave it "running".
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sim kills a run mid-recipe; next tick marks the job failed
-- [ ] #2 `away list` shows failed (not running) without a tick
-- [ ] #3 Run log gets a footer or note saying the run died
-- [ ] #4 A reused pid is not mistaken for the live run
-- [ ] #5 If detection is missing in code, fix it in the same lane
+- [x] #1 Sim kills a run mid-recipe; next tick marks the job failed
+- [x] #2 `away list` shows failed (not running) without a tick
+- [x] #3 Run log gets a footer or note saying the run died
+- [x] #4 A reused pid is not mistaken for the live run
+- [x] #5 If detection is missing in code, fix it in the same lane
 <!-- AC:END -->

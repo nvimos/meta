@@ -1,7 +1,7 @@
 ---
 id: TASK-358
 title: 'away scenario sim: scripted fake make per target'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -22,6 +22,6 @@ with their vars. Serves add-time checks and runs.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Per-target scripted outputs and exit codes, consumed in order
-- [ ] #2 Calls recorded (target, vars) for `expect`
+- [x] #1 Per-target scripted outputs and exit codes, consumed in order
+- [x] #2 Calls recorded (target, vars) for `expect`
 <!-- AC:END -->

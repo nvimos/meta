@@ -1,7 +1,7 @@
 ---
 id: TASK-367
 title: 'away scenario sim: tick trigger misconfigured'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -23,7 +23,7 @@ registered for another user.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sim covers disabled, wrong interval, wrong args, wrong user
-- [ ] #2 Each case gives a warning in `away list` / `away info`
-- [ ] #3 Jobs that go unticked longer than the interval are flagged
+- [x] #1 Sim covers disabled, wrong interval, wrong args, wrong user
+- [x] #2 Each case gives a warning in `away list` / `away info`
+- [x] #3 Jobs that go unticked longer than the interval are flagged
 <!-- AC:END -->

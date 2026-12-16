@@ -1,7 +1,7 @@
 ---
 id: TASK-357
 title: 'away scenario sim: harness (store, in-process cli, tick step, fake clock)'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -21,6 +21,6 @@ fake clock, fake idle and power. Steps and `expect` checks as plain Go.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A scenario of `add` + `tick` + `expect` runs in under 1 s
-- [ ] #2 No process, sleep, real LOCALAPPDATA or Task Scheduler
+- [x] #1 A scenario of `add` + `tick` + `expect` runs in under 1 s
+- [x] #2 No process, sleep, real LOCALAPPDATA or Task Scheduler
 <!-- AC:END -->

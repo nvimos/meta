@@ -1,7 +1,7 @@
 ---
 id: TASK-370
 title: 'away logs -l: log path as last column'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -26,8 +26,8 @@ id  start            age      bytes  dir               target       path
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `path` is the last column of `away logs -l`, home as `~`
-- [ ] #2 No `logs dir:` line in `away logs -l` (both listings if it applies)
-- [ ] #3 `away-spec.md` §3, help and CLAUDE.md log rules updated
-- [ ] #4 Test checks the path column and the missing dir line
+- [x] #1 `path` is the last column of `away logs -l`, home as `~`
+- [x] #2 No `logs dir:` line in `away logs -l` (both listings if it applies)
+- [x] #3 `away-spec.md` §3, help and CLAUDE.md log rules updated
+- [x] #4 Test checks the path column and the missing dir line
 <!-- AC:END -->

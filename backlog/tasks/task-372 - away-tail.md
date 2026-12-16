@@ -1,7 +1,7 @@
 ---
 id: TASK-372
 title: 'away tail: follow the latest run log'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -31,9 +31,9 @@ usage: away tail          latest log of any job
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `away tail`, `away tail <id>`, `away tail .` pick the right log
-- [ ] #2 Follows new output until the footer or Ctrl+C
-- [ ] #3 Unknown id or no log: clear message, nonzero exit
-- [ ] #4 `away-spec.md` §3, help levels, completion updated
-- [ ] #5 Tests with a temp LOCALAPPDATA and a growing log file
+- [x] #1 `away tail`, `away tail <id>`, `away tail .` pick the right log
+- [x] #2 Follows new output until the footer or Ctrl+C
+- [x] #3 Unknown id or no log: clear message, nonzero exit
+- [x] #4 `away-spec.md` §3, help levels, completion updated
+- [x] #5 Tests with a temp LOCALAPPDATA and a growing log file
 <!-- AC:END -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-368
 title: 'away: drift checks between binary, task and job store'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -25,8 +25,8 @@ store schema newer than this binary, leftover lock files of dead pids.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Checks run fast (no PowerShell on the list path)
-- [ ] #2 One warning line per drift found, none when all agree
-- [ ] #3 Sim scenario builds each drift and asserts the warning
-- [ ] #4 Proposal "Drift" section lists the checks implemented
+- [x] #1 Checks run fast (no PowerShell on the list path)
+- [x] #2 One warning line per drift found, none when all agree
+- [x] #3 Sim scenario builds each drift and asserts the warning
+- [x] #4 Proposal "Drift" section lists the checks implemented
 <!-- AC:END -->

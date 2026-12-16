@@ -1,7 +1,7 @@
 ---
 id: TASK-366
 title: 'away scenario sim: scheduled task runs a missing exe'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -23,7 +23,7 @@ registered action; the fix itself is TASK-365.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Sim registers an action whose exe does not exist
-- [ ] #2 `away list` and `away info` warn that the task cannot start
-- [ ] #3 Install/enable path repairs it (with TASK-365)
+- [x] #1 Sim registers an action whose exe does not exist
+- [x] #2 `away list` and `away info` warn that the task cannot start
+- [x] #3 Install/enable path repairs it (with TASK-365)
 <!-- AC:END -->

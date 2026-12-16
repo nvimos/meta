@@ -1,7 +1,7 @@
 ---
 id: TASK-371
 title: 'away: explain 0x80070002 (file not found); code table setup'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -30,9 +30,9 @@ The builder decides placement (see proposal "Open").
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 One lookup maps signed, unsigned hex and Win32 forms of the code
-- [ ] #2 `away info` shows the explanation next to a nonzero task result
-- [ ] #3 Same explanation wherever the code appears (list -v, logs, away.log)
-- [ ] #4 Unknown codes print unchanged, HRESULTs also in hex
-- [ ] #5 Table-driven test; adding a code is one table row
+- [x] #1 One lookup maps signed, unsigned hex and Win32 forms of the code
+- [x] #2 `away info` shows the explanation next to a nonzero task result
+- [x] #3 Same explanation wherever the code appears (list -v, logs, away.log)
+- [x] #4 Unknown codes print unchanged, HRESULTs also in hex
+- [x] #5 Table-driven test; adding a code is one table row
 <!-- AC:END -->

@@ -1,7 +1,7 @@
 ---
 id: TASK-361
 title: 'away scenario sim: --ui fairness and gates mid-tick'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -21,7 +21,7 @@ whole set stays within the default suite budget.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 --ui and plain jobs both progress across ticks; skips logged
-- [ ] #2 Idle or power gate closing mid-tick stops the pass, job resumes later
-- [ ] #3 Whole scenario set under 3 s in `go test ./...`
+- [x] #1 --ui and plain jobs both progress across ticks; skips logged
+- [x] #2 Idle or power gate closing mid-tick stops the pass, job resumes later
+- [x] #3 Whole scenario set under 3 s in `go test ./...`
 <!-- AC:END -->

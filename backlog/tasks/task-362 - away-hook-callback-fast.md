@@ -1,7 +1,7 @@
 ---
 id: TASK-362
 title: 'away idle: fast hook callback (openspec away-hook-callback-fast)'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-15'
 labels:
@@ -21,6 +21,6 @@ thread only pumps messages; measure callback latency before/after.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Callback allocation- and lock-free; watchdog/logging off the hook thread
-- [ ] #2 Probe measures p50/p99 latency; p99 under 1 ms
+- [x] #1 Callback allocation- and lock-free; watchdog/logging off the hook thread
+- [x] #2 Probe measures p50/p99 latency; p99 under 1 ms
 <!-- AC:END -->
