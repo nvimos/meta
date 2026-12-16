@@ -1,7 +1,7 @@
 ---
 id: TASK-381
 title: 'away: power and sleep warnings at add'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -21,8 +21,8 @@ still prints "battery: TODO" and "sleep: TODO".
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `add` warns on stderr when sleep is enabled on AC or DC
-- [ ] #2 `add` warns when the power source is battery
-- [ ] #3 A warning never rejects the add
-- [ ] #4 Test with a fake power seam: warning text and exit code 0
+- [x] #1 `add` warns on stderr when sleep is enabled on AC or DC
+- [x] #2 `add` warns when the power source is battery
+- [x] #3 A warning never rejects the add
+- [x] #4 Test with a fake power seam: warning text and exit code 0
 <!-- AC:END -->

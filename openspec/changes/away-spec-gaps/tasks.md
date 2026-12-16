@@ -30,7 +30,7 @@ Do not tick a box until the code is tested and committed.
   Done when: `add` stores `shown_dir`; a junction and a symlink to one folder
   give one job id and one run lock. Short job numbers stay with TASK-322.
 
-- [ ] 7. Warn at add about power and sleep (spec sec 4.3 step 4). TASK-381
+- [x] 7. Warn at add about power and sleep (spec sec 4.3 step 4). TASK-381
   Done when: `away add` prints a warning on stderr when sleep is enabled or
   the power source is battery; the warning does not reject the add.
 
