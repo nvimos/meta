@@ -1,7 +1,7 @@
 ---
 id: TASK-373
 title: 'away-sync: one backlog pass instead of per-change scans (hang fix)'
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -26,7 +26,7 @@ call in `timeout 300`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `make away-sync` finishes in under ~20 s on the real meta repo
-- [ ] #2 Same lines added as before (compare output on a copy)
-- [ ] #3 A stall fails after the timeout instead of hanging
+- [x] #1 `make away-sync` finishes in under ~20 s on the real meta repo
+- [x] #2 Same lines added as before (compare output on a copy)
+- [x] #3 A stall fails after the timeout instead of hanging
 <!-- AC:END -->
