@@ -13,7 +13,7 @@ Do not tick a box until the code is tested and committed.
   report block is compared field by field instead.
   Done when: TASK-384 is done.
 
-- [ ] 3. Hold stay-awake during runs (spec sec 7.4, D6). TASK-377
+- [x] 3. Hold stay-awake during runs (spec sec 7.4, D6). TASK-377
   Done when: a run sets ES_CONTINUOUS|ES_SYSTEM_REQUIRED and clears it on
   exit; a test uses a seam, and `go test ./...` passes.
 

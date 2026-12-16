@@ -1,7 +1,7 @@
 ---
 id: TASK-377
 title: 'away: hold stay-awake state during runs'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -20,7 +20,7 @@ only `tool/probe/sleep` calls `SetThreadExecutionState`; no `internal/` code doe
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A run sets ES_CONTINUOUS|ES_SYSTEM_REQUIRED for its duration
-- [ ] #2 The state is cleared on every exit path (normal, kill, cancel)
-- [ ] #3 Test uses a seam; no real power call in the default suite
+- [x] #1 A run sets ES_CONTINUOUS|ES_SYSTEM_REQUIRED for its duration
+- [x] #2 The state is cleared on every exit path (normal, kill, cancel)
+- [x] #3 Test uses a seam; no real power call in the default suite
 <!-- AC:END -->
