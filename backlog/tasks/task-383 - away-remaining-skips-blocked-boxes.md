@@ -1,7 +1,7 @@
 ---
 id: TASK-383
 title: 'away: away-remaining does not count blocked or deferred boxes'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -21,8 +21,8 @@ on it. The count must reach 0 when nothing is actionable.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 A box can be marked blocked in away-tasks.md (format chosen and documented)
-- [ ] #2 away-remaining skips blocked boxes and boxes whose milestone is after the active one
-- [ ] #3 With only TASK-344 open, away-remaining prints remaining work = no [count=0]
-- [ ] #4 Test with a temp away-tasks.md
+- [x] #1 A box can be marked blocked in away-tasks.md (format chosen and documented)
+- [x] #2 away-remaining skips blocked boxes and boxes whose milestone is after the active one
+- [x] #3 With only TASK-344 open, away-remaining prints remaining work = no [count=0]
+- [x] #4 Test with a temp away-tasks.md
 <!-- AC:END -->

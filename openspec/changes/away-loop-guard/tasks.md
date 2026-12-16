@@ -4,7 +4,7 @@ Status: approved (Project Director, 2026-12-16). Each item is a Backlog.md task
 (project:away, milestone release26).
 Do not tick a box until the code is tested and committed.
 
-- [ ] 1. Away-remaining skips blocked and later-milestone boxes. TASK-383
+- [x] 1. Away-remaining skips blocked and later-milestone boxes. TASK-383
   Done when: a box marked `(blocked: ...)` is not counted; with only TASK-344
   open, `make away-remaining` prints `remaining work = no [count=0]`; a test
   uses a temp `away-tasks.md`.
