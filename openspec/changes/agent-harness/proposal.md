@@ -112,6 +112,51 @@ away's default per-run cap is 45 minutes (OP, 2026-12-14; D57 — the 3h value f
 - Quota-dead runner: fail the iteration, or substitute another roster member before any work?
   (roster.md has 24h retry rules. Owner call.)
 
+## Direction (Project Director, 2026-12-16)
+
+Tasks: TASK-391 to TASK-393. States: `harness-state-machine` (TASK-388..390).
+
+- The harness is the broader nvimos direction. Away is not the harness.
+  - Away today: an executor that runs the building step on a trigger.
+  - Maybe later: away runs other steps too, as another instance. Not decided.
+  - Open, not decided: away limited to scheduling. Windows Task Scheduler;
+    Linux systemd, cron or `atd`; macOS cron or launchd. Away starts a job and
+    delegates; it instructs agents only through prompts.
+  - The harness task states (`harness-state-machine`) are not away's jobs or
+    run states.
+- Discussion and spec only for now; nothing to build yet.
+- The harness is mechanical, not LLM based. It may launch or ask agents at
+  some points; its own decisions are code.
+- Automated from approved proposal to merge, where the instance allows it.
+- Instance profiles (TASK-391): one harness, several instances.
+  - Strict (production): human gates, no auto-merge.
+  - Loose: approve and accept by a trusted agent, auto-merge.
+  - Approve and accept actors are configuration, never hard-coded. "Project
+    Director" is only an example; it can be a trusted agent.
+- Merging by hand is not a goal: a report to read beats clicking "merge".
+  - Supersedes "the harness never merges" (Worktree and commit ownership) for
+    instances that allow auto-merge; strict instances keep it.
+- Rules live in the harness, not in project text files (TASK-392). Today they
+  are mixed into CLAUDE.md, `away-prompt.md` and make targets.
+- Agent tools are separate from the Project Director's tools: restrictions
+  attach to the agent run, not the shared user configs (TASK-387).
+- Git isolation (TASK-393) is configuration, three options, each with a use
+  depending on taste and project type:
+  1. one repo: agents work in the main checkout.
+  2. worktrees, each agent worktree with its own hooks
+     (`extensions.worktreeConfig`, per-worktree `core.hooksPath`).
+  3. clone per job (full ref isolation; more I/O on big repos).
+- Where the state lives is undecided on purpose.
+- Inside vs outside, not human vs agent (Project Director, 2026-12-16):
+  - An agent running inside a harness instance never changes that harness
+    (config, gates, limits, rules), so runs stay predictable.
+  - Any actor outside the instance, human or agent, may be directed to change it.
+  - Edge: a harness working on its own source edits only its worktree; the
+    running instance changes when an outside actor installs it.
+- Reports instead of clicks: per task, a digest per period, or both; set per
+  instance (Project Director, 2026-12-16).
+- Outside view: `away-loop-guard/research.2026-12-16.harness-assessment.md`.
+
 ## Later, not now
 
 Extra steps, suggested by an agent or found necessary, possibly approved per task.

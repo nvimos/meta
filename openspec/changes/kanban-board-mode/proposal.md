@@ -157,6 +157,15 @@ This section is the technical side, and is a first guess.
 Taking ideas from `specdeck` is fine under its MIT licence. We write our own code, and the
 proposal's text names it as the source of the lane rule and the "nothing is stored" principle.
 
+## Not the harness states (Project Director, 2026-12-16)
+
+- The board renders tasks; it is a separate project from the harness state
+  machine (`harness-state-machine`). Neither dictates the other: no one-to-one
+  map of harness states onto board columns is assumed.
+- The board can be filtered by project. Existing statuses of other projects
+  in this backlog are not a constraint on how the board looks.
+- The view itself is not decided yet.
+
 ## Open questions
 
 - Should the Archived lane exist at all, or is archiving a change in the Tasks mode enough?

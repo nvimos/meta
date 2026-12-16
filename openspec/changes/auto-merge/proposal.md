@@ -252,6 +252,15 @@ It could grow in steps, each judged before the next:
 Before building any of it, try one or two existing tools on a throwaway repository, and compare them
 with a small script around the skills we have.
 
+## Direction (Project Director, 2026-12-16)
+
+- Goal confirmed: automated from approved proposal to merge. Clicking "merge"
+  after a glance at a summary adds nothing; reading a report is enough.
+- Per harness instance: a strict (production) instance does not auto-merge; a
+  loose one does. The accept gate's actor is configuration: a human, a trusted
+  agent, or automatic (`agent-harness` "Direction", TASK-391).
+- The states up to `accepted`: `harness-state-machine`.
+
 ## Open (for the user, later)
 
 For a later round. "Suggested" marks a starting point, not a decision.
