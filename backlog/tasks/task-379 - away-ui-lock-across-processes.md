@@ -1,7 +1,7 @@
 ---
 id: TASK-379
 title: 'away: take ui.lock for UI jobs across processes'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-16'
 labels:
@@ -22,7 +22,7 @@ another folder can overlap a UI job.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Every UI job run (manual or tick) holds `ui.lock`
-- [ ] #2 A second UI job in another folder waits or is skipped with a log line
-- [ ] #3 Test with two processes against one store: no overlap of UI runs
+- [x] #1 Every UI job run (manual or tick) holds `ui.lock`
+- [x] #2 A second UI job in another folder waits or is skipped with a log line
+- [x] #3 Test with two processes against one store: no overlap of UI runs
 <!-- AC:END -->

@@ -21,7 +21,7 @@ Do not tick a box until the code is tested and committed.
   Done when: `away add` stores PATH and the make path in `EnvRef`; the tick
   run uses them; `MAKEFLAGS`, `MFLAGS` and `MAKELEVEL` are stripped.
 
-- [ ] 5. Take ui.lock for UI jobs across processes (spec sec 13 Q9). TASK-379
+- [x] 5. Take ui.lock for UI jobs across processes (spec sec 13 Q9). TASK-379
   Done when: a manual `away run` of a UI job and a tick UI job cannot overlap
   in any folder; a test runs two processes against one store.
 
