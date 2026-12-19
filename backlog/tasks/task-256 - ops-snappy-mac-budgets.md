@@ -1,7 +1,7 @@
 ---
 id: TASK-256
 title: 'ops: stricter snappy budgets on the Mac, which is faster than the Windows machine'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-03'
 labels:
@@ -45,3 +45,8 @@ the snappy checks with harsher limits.
 Hands-on checks, kept apart from the build steps.
 
 - [ ] `make mac-snappy` prints the Mac's budgets beside the times
+
+## Closed
+
+- Closed 2026-12-19: not tested, because there is no Mac available now (the user, 2026-12-19). Reopen when a Mac is back.
+- The open boxes above were not proved and stay unticked.

@@ -1,7 +1,7 @@
 ---
 id: TASK-255
 title: 'ops: bootstrap the Mac runner and run the snappy checks there'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-12-03'
 labels:
@@ -48,3 +48,8 @@ Hands-on checks, kept apart from the build steps.
   2026-12-10), so the Mac runner and its two hands-on Verify checks cannot be run. Both Verify
   boxes are Mac-only and were left unchanged (unchecked, not verified); the acceptance boxes were
   already checked and were not re-verified here.
+
+## Closed
+
+- Closed 2026-12-19: not tested, because there is no Mac available now (the user, 2026-12-19). Reopen when a Mac is back.
+- The open boxes above were not proved and stay unticked.

@@ -1,7 +1,7 @@
 # ops: a Mac that builds and tests beside the Windows checkout
 
 Tags: ops, tooling, testing, macos
-Status: In Progress (backlog TASK-255)
+Status: Closed 2026-12-19, not tested: there is no Mac available now (the user, 2026-12-19). Reopen when a Mac is back. (backlog TASK-255)
 Milestone: release26
 Milestone-Id: m-0
 

@@ -42,5 +42,5 @@ Hands-on checks, kept apart from the build steps.
 
 - [ ] push to `origin/main` from elsewhere, open History: the new commit shows without a manual fetch
 - [ ] stay 5 minutes in History: it fetches again
-- [ ] the Mac asleep: the note names `m1`, `origin` still updates
+- [ ] the Mac asleep: the note names `m1`, `origin` still updates (not tested 2026-12-19: no Mac available now)
 - [ ] leave History: no more fetches; setting off: none at all

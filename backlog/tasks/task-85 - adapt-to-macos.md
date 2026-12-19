@@ -1,7 +1,7 @@
 ---
 id: TASK-85
 title: 'adapt to macos'
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-11-10'
 labels:
@@ -45,3 +45,8 @@ From `todo-2028.md`, section "later: 2028".
   - [ ] replace Windows-only PowerShell preview and task behavior.
   - The existing code appears to have some macOS branches, but the project’s testing and development center of gravity is still Windows.
 ```
+
+## Closed
+
+- Closed 2026-12-19: not tested, because there is no Mac available now (the user, 2026-12-19). Reopen when a Mac is back.
+- The open boxes above were not proved and stay unticked.

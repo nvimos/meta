@@ -52,7 +52,7 @@ Follow-ons: TASK-259 (picker), TASK-260 (Changes + settings), TASK-261 (Pull req
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] in this repo (`origin` and `m1`) a debug probe lists both remotes' branches and the track
+- [ ] in this repo (`origin` and `m1`) a debug probe lists both remotes' branches and the track (not tested 2026-12-19: no Mac available now)
       marks of `main`
-- [ ] with the Mac asleep, a fetch of all remotes returns within about 30 s, `origin` fetched, `m1`
+- [ ] with the Mac asleep, a fetch of all remotes returns within about 30 s, `origin` fetched, `m1` (not tested 2026-12-19: no Mac available now)
       named unreachable; no prompt, Neovim stays responsive (relay)
