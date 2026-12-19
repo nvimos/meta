@@ -1,7 +1,7 @@
 ---
 id: TASK-413
 title: 'release26-final-spring: report for the user'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-19'
 labels:
@@ -22,6 +22,10 @@ Last task. Write `doc-wip/final-spring-report.md` (untracked notes stay uncommit
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 the report lists every task of the change with its result
-- [ ] #2 open items that need the user are listed with the exact command or question
+- [x] #1 the report lists every task of the change with its result
+- [x] #2 open items that need the user are listed with the exact command or question
 <!-- AC:END -->
+
+## Notes
+
+- 2026-12-19 (run 20261219T121849Z): wrote `doc-wip/final-spring-report.md` (untracked notes) listing TASK-396 to TASK-416 incl. the nvim-config tasks read from that repo's `away-tasks.md`/`progress.md`; records what is proved, open items and why, real-window report paths and rerun commands, full-suite result, and recommendations/decisions. No task set to Done.
