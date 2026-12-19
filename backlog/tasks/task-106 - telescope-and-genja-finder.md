@@ -57,13 +57,26 @@ Hands-on checks, kept apart from the build steps.
 - [ ] test: `<leader>jM`, `<F1>`, `<C-F1>`: the footer line (`solved-26.10.25-00.07-telescope-footer.md`)
 - [ ] answer the spec questions (`solved-26.10.25-00.07-telescope-footer.md`)
 - [ ] test: `<F1>`, `<M-Up>` twice, `<M-r>`: back on the root cycle; `<M-Up>` at the drive root notifies (`solved-26.10.25-12.41-finder-parent-dir.md`)
-- [ ] test: key help in `<F1>` shows the short descs; `<M-n>` before `<M-f>` does nothing (`solved-26.10.25-12.41-refine-descs.md`)
-- [ ] test: `<leader>jM`, `<F1>`, `<C-F1>`: table shows before input, goes on typing, back on no results (`solved-26.10.25-12.41-telescope-virthelp.md`)
-- [ ] test: `<C-]>` in a picker opens the selected file (`solved-26.10.25-16.41-telemap-open.md`)
-- [ ] add the key to readme.cheatsheet.md (`solved-26.10.25-16.41-telemap-open.md`)
+- [x] test: key help in `<F1>` shows the short descs; `<M-n>` before `<M-f>` does nothing (`solved-26.10.25-12.41-refine-descs.md`)
+- [x] test: `<leader>jM`, `<F1>`, `<C-F1>`: table shows before input, goes on typing, back on no results (`solved-26.10.25-12.41-telescope-virthelp.md`)
+- [x] test: `<C-]>` in a picker opens the selected file (`solved-26.10.25-16.41-telemap-open.md`)
+- [x] add the key to readme.cheatsheet.md (`solved-26.10.25-16.41-telemap-open.md`)
 - [ ] test: F2 or a find picker, select a dir, `<C-]>`: oil opens that dir (`solved-26.10.26-23.48-finder-dir-entry.md`)
 - [ ] test: :LspRestart powershell_es, rename, pick "I accept"; rename goes through (`solved-26.10.28-22.34-ui-select-cr.md`)
 - [ ] test: <leader>ca code action still runs once (`solved-26.10.28-22.34-ui-select-cr.md`)
-- [ ] add `<leader>'` to `readme.cheatsheet.md` (`solved-26.11.03-14.02-oldfiles-key.md`)
-- [ ] test: <F1> grep, <Tab> two results, <M-t>; both tabs open at their line, picker still open (`solved-26.11.06-15.13-finder-tabs.md`)
+- [x] add `<leader>'` to `readme.cheatsheet.md` (`solved-26.11.03-14.02-oldfiles-key.md`)
+- [x] test: <F1> grep, <Tab> two results, <M-t>; both tabs open at their line, picker still open (`solved-26.11.06-15.13-finder-tabs.md`)
 - [ ] test: `<leader>ic`, then `?`, `<Tab>`, `a`, `<Esc>` (`solved-26.11.09-23.43-ccc-keys.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T143328Z` (TASK-401, lane `tests-finder`, commit `cc4be74`):
+  headless proofs in `tests/telescope-keymaps/test_finder.lua`; 6 Verify boxes ticked
+  above. The rest stay open, one line each:
+  - footer line: the footer was removed (AC 4), nothing left to look at
+  - spec questions: a decision for the Project Director
+  - `<F1>`, `<M-Up>` twice, `<M-r>`: the cycle and the one-off are proved; the drive-root notify needs a scan at a drive root
+  - F2 dir, `<C-]>`: the F2 picker is TASK-402; the dir-entry branch of Telemap is proved directly
+  - :LspRestart PSES rename "I accept": needs a real PSES session and the ui-select dropdown pick
+  - `<leader>ca` runs once: needs a real LSP code action menu
+  - `<leader>ic` then `?`, `<Tab>`, `a`: ui-select/legendary keys need a real code action

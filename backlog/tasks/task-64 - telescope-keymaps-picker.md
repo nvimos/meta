@@ -38,3 +38,9 @@ From `todo-2027.md`, section "new setup 2027".
           / search (empty resets), r refresh, h key hints
   - search key, desc and category; mode letters instead of icons
 ```
+
+## Notes
+
+- 2026-12-19 (TASK-401 run): the custom telescope-keys picker is not built (status To Do).
+  The upstream float picker's mode cycle, search and hints are guarded by
+  `tests/telescope-keymaps/test_keymaps_ui.lua` (config).

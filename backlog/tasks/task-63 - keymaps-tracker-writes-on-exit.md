@@ -48,3 +48,9 @@ From `todo-2027.md`, section "new setup 2027".
   - context: `:KeymapsStats` shows only the top 10 and plain keys fill it; a longer or filtered list
     (leader/plugin maps only) would make the counts useful
 ```
+
+## Notes
+
+- 2026-12-19 (TASK-401 run): the change is not built; `keymaps/tracker.lua` still saves every
+  10th use and on VimLeavePre. `tests/telescope-keymaps/test_keymaps_ui.lua` (config) guards
+  the current in-memory counts (`get_usage`, `get_top`) and that no write happens before exit.

@@ -58,3 +58,11 @@ Guide: doc-80 (`backlog/docs/doc-80 - guide-finder-scoped-grep.md`).
 - config, branch `PR-finder-scoped-grep` from v2026 (worktree `~/ws/wt/nvim-finder-scoped-grep`): 67c4222 cheatsheet
 - checks: headless unit checks (10,000 paths batched: 38 commands, longest 23953 chars, each file once; count parsing; +1 cap; filter flags per backend; sort order) and a headless picker smoke run (find -> `<M-s>` -> grep -> `<M-m>` -> `<M-s>`) passed
 - not run: config `tests/telescope-keymaps` (loads the live plug-wip), ack/GNU grep/locate backends, anything by hand
+
+## Notes
+
+- 2026-12-19 (TASK-401 run): the Verify manual box stays open. The scoped-grep code is on the
+  unmerged plugin branch `PR-finder-scoped-grep` (worktree `~/ws/wt/genja-finder-scoped-grep`),
+  not in the plugin checkout the config tests load; the doc-80 steps are a manual session.
+  `tests/telescope-keymaps/test_finder.lua` covers the prompt filter flags (`<M-g>`), which are
+  on the main checkout.

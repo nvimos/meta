@@ -28,3 +28,8 @@ From `todo-2027.md`, section "new setup 2027".
   - <https://github.com/nvim-telescope/telescope-live-grep-args.nvim>
   - pass args to rg, fuzzy refine, maybe worth stealing some features
 ```
+
+## Notes
+
+- 2026-12-19 (TASK-401 run): a consideration with no boxes to test; it needs a decision
+  (whether to adopt or steal from telescope-live-grep-args).
