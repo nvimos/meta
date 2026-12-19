@@ -1,7 +1,7 @@
 # release26-final-spring: close the open tests before the 2026 release
 
 Tags: release26, tests, nvim-config, ops, away
-Status: In Progress (backlog TASK-396 to TASK-413)
+Status: In Progress (backlog TASK-396 to TASK-416)
 Milestone: release26
 Milestone-Id: m-0
 
@@ -56,6 +56,9 @@ Ops
 - TASK-412: full suite and analyze
 
 Both
+- TASK-414: the Ops test-verify suite (built by the main session)
+- TASK-415: the nvim verify group (built by the main session, branch PR-verify-suite)
+- TASK-416: move and tag the proving tests the builders wrote
 - TASK-413: report for the user
 
 ## Method

@@ -17,4 +17,7 @@
 - [ ] TASK-410 ops: verify history stack, unmerged map, hooks
 - [ ] TASK-411 ops: Needs Test sweep
 - [ ] TASK-412 ops: full suite and analyze
+- [x] TASK-414 ops: test-verify suite
+- [x] TASK-415 nvim: verify group
+- [ ] TASK-416 move and tag the proving tests
 - [ ] TASK-413 report for the user
