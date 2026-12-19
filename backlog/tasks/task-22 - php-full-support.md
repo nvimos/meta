@@ -80,3 +80,9 @@ Hands-on checks, kept apart from the build steps.
   - [x] React side: a JS test runner (vitest / jest through neotest), not decided yet
     - [x] both, picked by the project's config file (vitest wins), lua/lazyp/langs/php-neotest.lua (2026-11-10); untested
 ```
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-398): Verify box `try it by hand`
+  left open; it needs a real PHP/Drupal/Symfony/Behat project and a hands-on
+  check, not a headless test.

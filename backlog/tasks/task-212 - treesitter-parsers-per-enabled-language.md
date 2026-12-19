@@ -73,3 +73,10 @@ Built by a background agent; not merged.
 - `:PruneParsers` shows the leftovers and asks before uninstalling them; never runs by itself
 - the name `:PruneParsers` (verb then noun, like `:EnableLang`) goes on the review-the-defaults list
 - built in a background agent: PR branches `PR-lang-treesitter-parsers` in genja-completion011 and in the config
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-398): Verify boxes left open:
+  - switch `c_cpp` on in local.lua, restart, c/cpp installed and .c highlights: manual parser install and visual highlight check; feature is on unmerged `PR-lang-treesitter-parsers` (config `b9e2f41`, plugin `cd86095`), not in v2026
+  - switch a language off; parsers no longer installed on a fresh data dir, checkhealth lists old ones: manual fresh-data-dir install check; same unmerged branch
+  - `make startup` shows no new cost before UIEnter: manual timing check on that unmerged branch; not run here

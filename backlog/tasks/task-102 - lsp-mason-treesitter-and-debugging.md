@@ -57,15 +57,34 @@ Built; the Verify list holds the hand tests the issue files left open.
 Hands-on checks, kept apart from the build steps.
 
 - [ ] test: `make mason-luals`, then `make mason` (`solved-26.10.25-07.40-mason-luals.md`)
-- [ ] test: grn on a variable, type a name, <CR>; rename applied (`solved-26.10.28-22.34-rename-inline.md`)
-- [ ] test: menu open, <C-j> inserts the item and the float stays; <CR> then renames (`solved-26.10.28-22.34-rename-inline.md`)
-- [ ] test: <Esc> <Esc> leaves the name unchanged (`solved-26.10.28-22.34-rename-inline.md`)
-- [ ] powershell_es: settings.powershell.renameSymbol.acceptRenameDisclaimer = true in genja-completion011 lang/powershell.lua (setting name unverified) (`solved-26.10.28-22.34-rename-inline.md`)
-- [ ] test: restart nvim, grn on a variable in a .ps1 file; no disclaimer prompt, rename applied (`solved-26.10.28-22.42-pses-rename.md`)
-- [ ] test: :EnableLang python in a .py buffer attaches pyright; -off stops it (`solved-26.10.28-23.12-enable-lang.md`)
-- [ ] test: :EnableLang -save typescript writes lua/genja/lsp/local.lua, comments kept (`solved-26.10.28-23.12-enable-lang.md`)
-- [ ] test: <F2> in a buffer of an off language lists the item (`solved-26.10.28-23.12-enable-lang.md`)
-- [ ] test: `make -n -f Makefile.lazy.mk sync` lists two nvim lines (`solved-26.11.03-14.02-make-treesitter.md`)
-- [ ] test: `make test D=comps011 G=receipts` (`solved-26.11.03-14.02-mason-receipt.md`)
+- [x] test: grn on a variable, type a name, <CR>; rename applied (`solved-26.10.28-22.34-rename-inline.md`)
+- [x] test: menu open, <C-j> inserts the item and the float stays; <CR> then renames (`solved-26.10.28-22.34-rename-inline.md`)
+- [x] test: <Esc> <Esc> leaves the name unchanged (`solved-26.10.28-22.34-rename-inline.md`)
+- [x] powershell_es: settings.powershell.renameSymbol.acceptRenameDisclaimer = true in genja-completion011 lang/powershell.lua (setting name unverified) (`solved-26.10.28-22.34-rename-inline.md`)
+- [x] test: restart nvim, grn on a variable in a .ps1 file; no disclaimer prompt, rename applied (`solved-26.10.28-22.42-pses-rename.md`)
+- [x] test: :EnableLang python in a .py buffer attaches pyright; -off stops it (`solved-26.10.28-23.12-enable-lang.md`)
+- [x] test: :EnableLang -save typescript writes lua/genja/lsp/local.lua, comments kept (`solved-26.10.28-23.12-enable-lang.md`)
+- [x] test: <F2> in a buffer of an off language lists the item (`solved-26.10.28-23.12-enable-lang.md`)
+- [x] test: `make -n -f Makefile.lazy.mk sync` lists two nvim lines (`solved-26.11.03-14.02-make-treesitter.md`)
+- [x] test: `make test D=comps011 G=receipts` (`solved-26.11.03-14.02-mason-receipt.md`)
 - [ ] test: `make mason-luals` with nvim open on a lua file (`solved-26.11.03-14.02-mason-receipt.md`)
-- [ ] test: <leader>dv opens right of the code, not below (`solved-26.11.05-20.22-dap-view.md`)
+- [x] test: <leader>dv opens right of the code, not below (`solved-26.11.05-20.22-dap-view.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-398, branch `PR-tests-languages`,
+  commit `ebce879`, `tests/languages/`): `make D=languages` 10 cases, Fails
+  (0); `make D=comps011 G=receipts` 1 case, Fails (0). Proof map is in
+  TASK-398 notes. Notes: rename-inline tests drive the real map-lsp `grn` key
+  and inline float with LSP rename recorded, and the real PSES case applies
+  the buffer edit; actual PSES setting is `powershell.rename.acceptDisclaimer`
+  (the guessed `renameSymbol.acceptRenameDisclaimer` in the box is wrong;
+  the real rename proves it). Python servers are pyrefly + ruff now (not
+  pyright). `Makefile.lazy.mk` lives in `mk/` on v2026.
+- Left open: `make mason-luals` / `make mason` (boxes 1 and 12) reinstall
+  Mason tools and, in box 12, kill/reinstall lua-language-server with a live
+  nvim; machine-changing, not run.
+- Finding for the plugin lane: `<F2>` in a `.ts` buffer offers `EnableLang
+  angular` (angularls lists typescript) instead of typescript because
+  `disabled_lang_for` returns the first matching disabled language; not
+  changed here (plugin repo).

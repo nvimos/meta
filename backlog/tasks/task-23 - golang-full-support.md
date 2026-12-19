@@ -61,3 +61,9 @@ Hands-on checks, kept apart from the build steps.
   - [x] parsers templ, sql, proto, dockerfile: templ and proto in load-treesitter.lua (2026-11-10);
         sql on PR-langs, dockerfile on PR-wsl-docker; untested
 ```
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-398): Verify box `try it by hand`
+  left open; it needs a real Go project and a hands-on check, not a headless
+  test.

@@ -32,3 +32,10 @@ with lint, tests and a debugger for the server and the browser (README goal, 202
 
 - [ ] one sample app per framework, the steps in the config's backlog/docs/doc-66 - guide-typescript.md
 - [ ] Node and Chrome debugging stop at a breakpoint
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-398): both Verify boxes left open;
+  one needs real sample apps per framework (Vue/Angular/Svelte/Astro/React)
+  and a hands-on guide check; the other needs a real Node/Chrome debugger
+  session and breakpoint, not a headless test.
