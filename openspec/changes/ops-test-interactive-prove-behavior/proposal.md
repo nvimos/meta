@@ -203,3 +203,6 @@ alone proves OS focus.” Strong candidates to defer: full Appium/FlaUI stacks u
 exposes a richer automation tree — or until a concrete case needs them.
 
 Next: second opinion; keep/edit/drop; then tasks only for what you approve.
+
+## Related backlog task
+- TASK-417 (no-flashing-terms): stop transient console windows in the interactive probe scripts.
