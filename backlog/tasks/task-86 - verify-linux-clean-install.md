@@ -51,6 +51,12 @@ From `legacy/todo-cleanup-release-2026.md`, section "cleanup release 2026".
     isolated HOME and a stub sudo); real `sudo dnf install` not run; Termux, a VPS and apt not tried
   - `install.md` says what was tried
 
+- 2026-12-19 (run 20261219T172855Z, TASK-406): alma install used as the clean
+  Linux check; config loads headless and the suite runs (recorded in task-406).
+  TASK-86 Verify boxes (merge PR-linux-clean-install, real Debian/Ubuntu/Termux,
+  timing) stay open for the Project Director; counted task wins over the
+  waiting-list item.
+
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
