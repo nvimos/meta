@@ -34,10 +34,10 @@ the hint underline, derived from the StatusLine orange and Normal. Commits: conf
 
 ## Verify
 
-- [ ] test: markdown file: headings orange, `#` markers darker, levels 3 to 6 step down, 1 and 2 bold
-- [ ] test: markdown: backticked words muted orange without a background, `<!-- comment -->` gray
-- [ ] test: close a fold: its text is close to the normal text color; the fold column is a dim orange-brown
-- [ ] test: `:ReloadLuaGenja` twice: the colors do not drift (nothing blends twice)
+- [x] test: markdown file: headings orange, `#` markers darker, levels 3 to 6 step down, 1 and 2 bold
+- [x] test: markdown: backticked words muted orange without a background, `<!-- comment -->` gray
+- [x] test: close a fold: its text is close to the normal text color; the fold column is a dim orange-brown
+- [x] test: `:ReloadLuaGenja` twice: the colors do not drift (nothing blends twice)
 - [ ] test: diagnostic float (`<leader>ccc`): dark background, two columns on the left, an empty row at the
   bottom; open it twice and the padding is not added again
 - [ ] test: the hint underline is dimmer than before; hover and completion floats keep the gray
@@ -47,3 +47,14 @@ the hint underline, derived from the StatusLine orange and Normal. Commits: conf
 - The error and warning colors of the virtual text are about 3.2:1 on the float background; they may want
   lightening in `hilite.vim`.
 - The `NOWORK` comment about `@nvim.diagnostic.float` in `hilite.vim` is obsolete.
+- 2026-12-19 run `20261219T122304Z` (TASK-399, branch `PR-tests-markdown`):
+  `tests/md/test_md_folds_colors.lua` proves headings/markers/bold/levels
+  (`colors: markdown headings, code, comment, folded and fold column`),
+  backticked code/MdComment/winhighlight, Folded/FoldColumn, and
+  `colors: ReloadLuaGenja twice does not drift`; `make D=md` 61 cases,
+  Fails (0).
+- Left open: diagnostic float is a no-op on this nvim v0.12.6 (no
+  `vim.diagnostic._float`; wrapper intentionally silently inactive in
+  `diag-float.lua`), so padding/background cannot be proved here; hint
+  underline `sp=#707070` and hover float untouched are asserted, but the
+  dimmer-than-before comparison and completion float need a UI check.

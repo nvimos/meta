@@ -47,14 +47,32 @@ Built; the Verify list holds the hand tests the issue files left open.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] test: path with spaces or a `'` in it (`solved-26.10.24-08.19-md-glow.md`)
+- [x] test: path with spaces or a `'` in it (`solved-26.10.24-08.19-md-glow.md`)
 - [ ] linux: pick a terminal ($TERMINAL, x-terminal-emulator) (`solved-26.10.24-08.19-md-glow.md`)
-- [ ] test: `teh ` in a .md; `:w` fixes `#Heading` (`solved-26.10.25-00.07-md-fix.md`)
+- [x] test: `teh ` in a .md; `:w` fixes `#Heading` (`solved-26.10.25-00.07-md-fix.md`)
 - [ ] decide the ft setting suggestions (linebreak, spell, list continuation) (`solved-26.10.25-00.07-md-fix.md`)
-- [ ] test: markdown buffer wraps, no spell; gitcommit wraps, spell on (`solved-26.10.28-23.12-markdown-ftplugin.md`)
-- [ ] test: :w on a file with tab-indented lists and <C-x> in prose; <leader>tm turns it off (`solved-26.10.29-20.56-md-fix-keys-tabs.md`)
-- [ ] test: gq on a long `- [ ] item` line indents after the checkbox (`solved-26.10.29-20.56-md-formatlistpat.md`)
+- [x] test: markdown buffer wraps, no spell; gitcommit wraps, spell on (`solved-26.10.28-23.12-markdown-ftplugin.md`)
+- [x] test: :w on a file with tab-indented lists and <C-x> in prose; <leader>tm turns it off (`solved-26.10.29-20.56-md-fix-keys-tabs.md`)
+- [x] test: gq on a long `- [ ] item` line indents after the checkbox (`solved-26.10.29-20.56-md-formatlistpat.md`)
 - [ ] markdownlint MD007 (indent 2) may re-indent lists to a width that doesn't fit tab size 4 (`solved-26.10.31-20.02-md-editorconfig.md`)
-- [ ] test: `3]j` in a todo file (`solved-26.11.03-14.02-md-box-jump.md`)
-- [ ] test: guide backlog/docs/doc-65 - guide-md-links.md (`ideas-61-md-links.md`)
-- [ ] test: guide backlog/docs/doc-64 - guide-md-fix-indicator.md (`ideas-62-md-fix-indicator.md`)
+- [x] test: `3]j` in a todo file (`solved-26.11.03-14.02-md-box-jump.md`)
+- [x] test: guide backlog/docs/doc-65 - guide-md-links.md (`ideas-61-md-links.md`)
+- [x] test: guide backlog/docs/doc-64 - guide-md-fix-indicator.md (`ideas-62-md-fix-indicator.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-399, branch `PR-tests-markdown`,
+  commits `5c21319`, `6d876b3`, `6b38f5f`): `make D=md` 61 cases, Fails (0).
+  Proofs: glow quote path `test_md_ftplugin.lua` `glow: a path with a space
+  and a quote is quoted for pwsh`; `teh`/`#Heading` on `:w` `save: :w fixes
+  teh and #Heading`; ft settings `ft settings: markdown wraps without spell;
+  gitcommit wraps with spell`; tabs/<C-x>/toggle `save: tab lists and <C-x>
+  get fixed; <leader>tmm keeps the next write unfixed`; gq existing
+  `test_md_wrap.lua` `wrap: - [ ] item, under the text after the checkbox`;
+  `3]j` `box jump: 3]j jumps to the third open checkbox` after fixing
+  `sJumpBox` count loss (`normal! m'` reset `v:count1`, commit `5c21319`);
+  doc-65 existing `test_md_links.lua` cases; doc-64 indicator
+  `indicator: md-fix status mark shows while fixers run, then clears`.
+- Left open: linux terminal picker needs Linux/$TERMINAL; ft setting
+  suggestions are a user decision; markdownlint MD007 indent/tab width is an
+  observation needing a decision.

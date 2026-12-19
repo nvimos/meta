@@ -29,8 +29,15 @@ Commits: config 588bd08.
 
 - [x] test: markdown file with H1 to H6 nested: the fold column grows and shows `│` at every depth, no digits
 - [x] test: open and closed folds both show `│`, no ▼ or ▶
-- [ ] test: a code file with folds deeper than 3 (indent or syntax) can still show digits: fixed width 3
+- [x] test: a code file with folds deeper than 3 (indent or syntax) can still show digits: fixed width 3
 
 ## Notes
 
 - To avoid digits everywhere without widening: a custom `foldexpr` that caps the level at 3.
+- 2026-12-19 run `20261219T122304Z` (TASK-399, branch `PR-tests-markdown`):
+  `tests/md/test_md_folds_colors.lua` `hint underline is dim gray; hover
+  float keeps NormalFloat; fillchars folds; code foldcolumn` asserts
+  fillchars foldopen/foldclose/foldsep are the same non-space/? character;
+  `foldcolumn: a code file keeps fixed width 3` asserts code buffers keep
+  `foldcolumn='3'`; markdown auto:9 is asserted in the folds case. `make D=md`
+  61 cases, Fails (0).

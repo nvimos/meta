@@ -24,6 +24,14 @@ markdown: show or hide markup through conceallevel; fix on save moved to a longe
 
 ## Verify
 
-- [ ] test: markdown file, `<leader>tmc` twice: markup shown, then hidden
-- [ ] test: `<F2>` > conceal cycle steps 0 1 2 3
-- [ ] test: `<leader>tmm` switches fix on save
+- [x] test: markdown file, `<leader>tmc` twice: markup shown, then hidden
+- [x] test: `<F2>` > conceal cycle steps 0 1 2 3
+- [x] test: `<leader>tmm` switches fix on save
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-399, branch `PR-tests-markdown`):
+  `tests/md/test_md_ftplugin.lua` cases `conceal: <leader>tmc twice shows
+  then hides markup` (conceallevel 2->0->2), `conceal: the <F2> item cycles
+  0 1 2 3` (registry item + cycle), `<leader>tmm switches fix on save off
+  and on`; `make D=md` 61 cases, Fails (0).
