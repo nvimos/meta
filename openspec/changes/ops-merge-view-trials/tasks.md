@@ -38,3 +38,7 @@
     in the conflict colour, with the pick buttons; what is written to the file is unchanged
   - check: the window case reads the result column's text before a pick and finds no marker line;
     the trial test still finds the markers in the saved file of an unpicked conflict
+
+## 3. Layout and wrapping (found 2026-12-19)
+
+- [ ] 3.1 the three panes line up, the hunk band is drawn right, the head follows the merge, and the side panels give the width back (TASK-418)
