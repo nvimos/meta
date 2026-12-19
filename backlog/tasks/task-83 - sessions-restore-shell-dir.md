@@ -46,3 +46,10 @@ From `todo-2028.md`, section "later: 2028".
       - zellij 0.44+: runs natively on Windows, has sessions and a CLI
     - Windows Terminal splits don't persist or detach
 ```
+
+## Notes
+
+- 2026-12-19 (TASK-403 run `20261219T153401Z`): no Verify boxes to prove.
+  `tests/terminal/test_session.lua` pins today's behaviour: an idle shell is
+  saved and comes back in its start dir, and a `cd` inside the shell is not
+  restored. The current-dir restore itself is not built; this task stays To Do.

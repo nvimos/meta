@@ -50,3 +50,10 @@ Hands-on checks, kept apart from the build steps.
 - [x] test: `s:` with two claude terminals open: both close, session saved, nvim quits (`solved-26.10.26-22.30-claudefterm-kill.md`)
 - [x] test: `:Ct` and `:Ct --chrome` start claude like `:ClaudeFterm` (`solved-26.10.26-23.48-ct-alias.md`)
 - [x] test: `:Ct` in a normal buffer takes the window; `:Ct` again gives the buffer back (`solved-26.11.03-14.02-ct-one.md`)
+
+## Notes
+
+- 2026-12-19 (TASK-403 run `20261219T153401Z`): every Verify box is already
+  ticked, so no box was left to prove. `tests/claudefterm/test_per_project.lua`
+  gained two cases: scrolloff 0 in the claude terminal window, and a session
+  save/restore with an idle shell while claude runs. Status stays Done.
