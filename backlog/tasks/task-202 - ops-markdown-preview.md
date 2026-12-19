@@ -23,6 +23,6 @@ Change: `openspec/changes/ops-markdown-preview/`
 - [x] #1 a markdown file in the preview is rendered; text stays selectable
 - [x] #2 a Rendered / Text switch beside the Preview label, markdown files only, remembered
 - [x] #3 relative images and links resolve; a markdown link opens in the preview, back and forward walk the trail; a web link opens in the browser
-- [ ] #4 checked in the app on real repo files
+- [x] #4 checked in the app on real repo files (user, 2026-12-19: used by hand, fine)
 - [ ] #5 code blocks highlighted (with the text view, later)
 <!-- AC:END -->

@@ -20,7 +20,7 @@ Change: `openspec/changes/ops-html-webview/`
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a local HTML page shows as Edge draws it, in the preview
+- [x] #1 (user, 2026-12-19: used by hand, fine) a local HTML page shows as Edge draws it, in the preview
 - [ ] #2 scripts off and no network unless allowed; links go through the app's back / forward
 - [ ] #3 `make configure webview=on|off`; the light renderer stays when off
 <!-- AC:END -->

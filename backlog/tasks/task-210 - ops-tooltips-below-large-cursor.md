@@ -1,7 +1,7 @@
 ---
 id: TASK-210
 title: 'ops tooltips: place them below a large mouse pointer'
-status: Needs Test
+status: Done
 assignee: []
 created_date: '2026-11-23'
 updated_date: '2026-12-04'
@@ -33,16 +33,20 @@ that did not match the pointer. New rule from the user, built on branch `PR-tool
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 with a large pointer every tooltip shows fully below it
-- [ ] #2 a pointer size change in Windows applies without a restart
-- [ ] #3 Settings can set the distance by hand
+- [x] #1 with a large pointer every tooltip shows fully below it
+- [x] #2 a pointer size change in Windows applies without a restart
+- [x] #3 Settings can set the distance by hand
 <!-- AC:END -->
 
 ## Verify
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Accessibility pointer sizes 1, 6 and 15: tooltips sit just above the pointer, at most 8 px away (Automatic)
-- [ ] a control at the top of the window: the tooltip shows below the pointer, clear of it
-- [ ] Changing the pointer size in Windows moves the next tooltip without a restart
-- [ ] Settings → Window → TOOLTIPS: Automatic shows what was found; a fixed number overrides it
+- [x] Accessibility pointer sizes 1, 6 and 15: tooltips sit just above the pointer, at most 8 px away (Automatic)
+- [x] a control at the top of the window: the tooltip shows below the pointer, clear of it
+- [x] Changing the pointer size in Windows moves the next tooltip without a restart
+- [x] Settings → Window → TOOLTIPS: Automatic shows what was found; a fixed number overrides it
+
+## Closed
+
+- 2026-12-19: the user says cursor-size tooltips are fine; closed for now, reopen if it comes back.
