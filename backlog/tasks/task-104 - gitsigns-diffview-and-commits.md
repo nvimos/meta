@@ -46,14 +46,30 @@ Built; the Verify list holds the hand tests the issue files left open.
 Hands-on checks, kept apart from the build steps.
 
 - [ ] ~~test: a tracked .md: no signs; `<leader>mGs` twice~~ failed: `<leader>mGs` didn't attach (2026-10-25) (`solved-26.10.25-00.07-gitsigns-skip-ft.md`)
-- [ ] test: a tracked .md: no signs; `<leader>mGs`: signs; again: gone (`solved-26.10.25-00.07-gitsigns-skip-ft.md`)
-- [ ] test: <leader>mGc opens the bottom split with winbar hints (`solved-26.10.31-20.02-commit-split.md`)
+- [x] test: a tracked .md: no signs; `<leader>mGs`: signs; again: gone (`solved-26.10.25-00.07-gitsigns-skip-ft.md`)
+- [x] test: <leader>mGc opens the bottom split with winbar hints (`solved-26.10.31-20.02-commit-split.md`)
 - [ ] test: leave and come back: still open; q/<Esc> close, reopen keeps the draft; <C-s> commits (`solved-26.10.31-20.02-commit-split.md`)
 - [ ] test: commit popup, <M-r> until ollama, then <M-g> writes a message (`solved-26.11.07-04.10-commit-backend.md`)
-- [ ] test: open a file in a repo with `core.fsmonitor=true`, run git status, `:GitFsmonitorStop` prints `stopped <repo>` (`solved-26.11.08-20.58-git-fsmonitor.md`)
+- [x] test: open a file in a repo with `core.fsmonitor=true`, run git status, `:GitFsmonitorStop` prints `stopped <repo>` (`solved-26.11.08-20.58-git-fsmonitor.md`)
 - [ ] test: quit nvim, check no `git fsmonitor--daemon` process is left for that repo (`solved-26.11.08-20.58-git-fsmonitor.md`)
 - [ ] open: repos only visited by Neogit or lazy without a buffer or `:cd` are not recorded (`solved-26.11.08-20.58-git-fsmonitor.md`)
 - [ ] test: `:Lazy install`, then `:DiffviewOpen v2026...develop`: labels, colors, `<leader>mGd`, j/k preview (`solved-26.11.09-23.43-diff-viewers.md`)
 - [ ] test: F2 in an oil buffer of a repo: `diffview open`, codediff, unified, deltaview items (`solved-26.11.09-23.43-diff-viewers.md`)
 - [ ] open: keep one or two viewers, drop the rest (`solved-26.11.09-23.43-diff-viewers.md`)
 - [ ] test: quit nvim in a repo with `core.fsmonitor=true`: no delay, no daemon left for that repo (`solved-26.11.09-23.43-fsmonitor-detach.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T140136Z` (TASK-400, lane `tests-git-oil`,
+  branch `PR-tests-git-oil`, worktree `../nvim.ws/tests-git-oil`, commit
+  `5c4bf67`): `make D=git` 4 cases, Fails (0). Proofs:
+  `tests/git/test_gitsigns.lua` `gitsigns: a tracked .md is not attached by
+  default` and `gitsigns: <leader>mGs attaches, then detaches` (cache attach,
+  hunk present, detach) for the gitsigns Verify box; `tests/git/test_commit_popup.lua`
+  `commit popup: bottom split with winbar hints` for the `<leader>mGc` box;
+  `tests/git/test_fsmonitor.lua` `fsmonitor: :GitFsmonitorStop prints stopped
+  <repo>` for the fsmonitor box (daemon stopped and reported).
+- Left open: commit draft reopen/q/<Esc>/<C-s> flow, backend <M-r>/<M-g> flow,
+  fsmonitor recorded-repo scope and quit-time cleanup, all diffview viewer
+  boxes (need a repo with branches and a real window), "keep one or two
+  viewers" decision.

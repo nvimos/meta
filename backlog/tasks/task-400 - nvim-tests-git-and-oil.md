@@ -1,7 +1,7 @@
 ---
 id: TASK-400
 title: 'nvim tests: gitsigns, diffview, oil, start dirs'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-19'
 labels:
@@ -22,7 +22,28 @@ Tests are mini.test files under `tests/<area>/test_*.lua` in the nvim config (`C
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 every automatable box of the source tasks is proved by a headless test, listed in the task's notes with the box it proves
-- [ ] #2 the new tests pass in `tests/` (`make D=<area>`) and are not flagged slow unless they must be; no fixture or process is left behind
-- [ ] #3 boxes that need eyes, hardware or another machine stay open, each with one line saying why; source task notes updated, status unchanged (only the user sets Done)
+- [x] #1 every automatable box of the source tasks is proved by a headless test, listed in the task's notes with the box it proves
+- [x] #2 the new tests pass in `tests/` (`make D=<area>`) and are not flagged slow unless they must be; no fixture or process is left behind
+- [x] #3 boxes that need eyes, hardware or another machine stay open, each with one line saying why; source task notes updated, status unchanged (only the user sets Done)
 <!-- AC:END -->
+
+## Notes
+
+- 2026-12-19 run `20261219T140136Z`, lane `tests-git-oil`, branch
+  `PR-tests-git-oil`, worktree `../nvim.ws/tests-git-oil` from `v2026`
+  `8121496`; commit `5c4bf67` (tests) and meta commit pending. Review
+  `subq-savant-1.4-free` verdict fix first; all findings fixed in the amended
+  commit (waits polled, `C.needs('git', ...)` skips, final newlines, unused
+  requires removed, accurate commit message).
+- Tests: `make D=git` -> 4 cases, Fails (0) Notes (0); `make D=oil` -> 2
+  cases, Fails (0) Notes (0). New files: `tests/git/test_gitsigns.lua`,
+  `tests/git/test_commit_popup.lua`, `tests/git/test_fsmonitor.lua`,
+  `tests/oil/test_oil_basic.lua`.
+- Proved boxes: TASK-104 Verify gitsigns off/toggle (test_gitsigns.lua),
+  `<leader>mGc` bottom split with winbar key (test_commit_popup.lua),
+  `:GitFsmonitorStop` prints `stopped <repo>` (test_fsmonitor.lua).
+- Left open with reasons: TASK-104 commit draft reopen/keys, backend switching,
+  fsmonitor scope/quit cleanup, all diffview boxes; TASK-105 oil change-jump,
+  wrap, stale ids (self-heal not implemented, TASK-62); TASK-128 terminal leak
+  and terminal-mode entry (need a running terminal); TASK-61 markdown preview
+  (feature absent); TASK-62 stale-id self-heal (feature absent).

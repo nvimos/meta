@@ -28,3 +28,9 @@ From `todo-2027.md`, section "new setup 2027".
   - preview should render markdown without the markup cruft
   - the preview of markdown should wrap by default
 ```
+
+## Notes
+
+- 2026-12-19 run `20261219T140136Z` (TASK-400): feature is still `To Do`
+  (no markdown preview rendering/wrap implementation). No test added; box stays
+  open with that reason.

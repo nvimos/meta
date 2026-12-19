@@ -59,3 +59,12 @@ Hands-on checks, kept apart from the build steps.
 - [ ] test: `3]c`, `[c` (`solved-26.11.03-14.10-oil-changed-jump.md`)
 - [ ] test: `ggC` on a file with other changes staged: those stay staged (`solved-26.11.03-14.10-oil-changed-jump.md`)
 - [ ] stale oil ids after a reload (`Entry N missing parent url`): self-heal idea in todo-2027.md (`solved-26.11.07-02.10-oil-preview-keys.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T140136Z` (TASK-400): no new headless proof for
+  this task's Verify boxes. `tests/oil/test_oil_basic.lua` proves only that oil
+  opens a directory buffer and that genja-startdirs returns a table; the oil
+  change-jump, wrap, and stale-id boxes need a git repo plus visual selection or
+  a reload and stay open. Stale-id self-heal (TASK-62) is not implemented, so
+  its box stays open with that reason.

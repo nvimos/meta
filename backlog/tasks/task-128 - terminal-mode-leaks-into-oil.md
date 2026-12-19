@@ -24,3 +24,10 @@ terminal: a tab opened from a terminal window left oil in insert mode; <F3> type
 
 - [ ] test: from a running terminal, <leader>et: oil in normal mode, <F3> opens mylunsj
 - [ ] test: jumping into a terminal window still starts terminal mode
+
+## Notes
+
+- 2026-12-19 run `20261219T140136Z` (TASK-400): terminal-mode leak boxes
+  left open. They need a running terminal job and a window transition; the
+  autocmd fix in `lua/genja/ext/term.lua` is already in place. No headless
+  proof added.

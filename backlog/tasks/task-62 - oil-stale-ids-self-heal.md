@@ -36,3 +36,9 @@ From `todo-2027.md`, section "new setup 2027".
     put the cursor back on the same entry name, retry once; notify via SRC only if the retry fails
   - workaround until then: `:e!` in each oil buffer, or restart nvim
 ```
+
+## Notes
+
+- 2026-12-19 run `20261219T140136Z` (TASK-400): self-heal helper in
+  `lua/genja/oil/utils.lua` is not implemented yet. No test added; box stays
+  open with that reason.
