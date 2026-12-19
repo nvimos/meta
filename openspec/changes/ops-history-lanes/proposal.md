@@ -164,3 +164,6 @@ git's worktrees.
   `session.backend = null` first.
 - Not tried in a real window: the table's hover and click, the switch itself (tests open a folder
   that fails), the notice button, the relay's Lua.
+
+## Related backlog task
+- TASK-420 (history lanes horizontal scroll): horizontal scrollbar / mouse-drag panning when lanes exceed the view.
