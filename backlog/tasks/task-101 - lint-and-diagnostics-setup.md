@@ -53,13 +53,40 @@ Built; the Verify list holds the hand tests the issue files left open.
 Hands-on checks, kept apart from the build steps.
 
 - [ ] report upstream (mfussenegger/nvim-lint; no issue found) (`solved-26.10.25-00.07-checkmake-windows.md`)
-- [ ] test: `<F2>` show all, `<F2>` hide excess: back to 3 (`solved-26.10.25-00.07-diag-limit.md`)
+- [x] test: `<F2>` show all, `<F2>` hide excess: back to 3 (`solved-26.10.25-00.07-diag-limit.md`)
 - [ ] test: `:MasonToolsInstall`, `:ValeSync`, then the guide's samples (`solved-26.10.25-00.07-lint-vale-gitleaks.md`)
 - [ ] revisit vint on Linux/WSL or a fork for heavy vimscript editing (`solved-26.10.25-00.07-lint-vint-off.md`)
-- [ ] test: restart nvim, open the buffer that gave the warning, check `:messages` names the linter (`solved-26.10.25-07.26-lint-linter-name.md`)
+- [x] test: restart nvim, open the buffer that gave the warning, check `:messages` names the linter (`solved-26.10.25-07.26-lint-linter-name.md`)
 - [ ] find which file makes the named linter fail and fix it (`solved-26.10.25-07.26-lint-linter-name.md`)
 - [ ] report upstream (mfussenegger/nvim-lint): exit-code warning should use `linter.name` (`solved-26.10.25-07.26-lint-linter-name.md`)
-- [ ] test: lint `lua/genja/init.lua`: no multiple_statements warning (`solved-26.10.25-12.41-selene-one-line-if.md`)
-- [ ] test: a paragraph with several diagnostics shows them in one column; vim.g.diag_align = false (`solved-26.10.29-20.56-diag-align.md`)
+- [x] test: lint `lua/genja/init.lua`: no multiple_statements warning (`solved-26.10.25-12.41-selene-one-line-if.md`)
+- [x] test: a paragraph with several diagnostics shows them in one column; vim.g.diag_align = false (`solved-26.10.29-20.56-diag-align.md`)
 - [ ] :MasonUninstall checkmake (still installed) (`solved-26.11.05-20.22-checkmake-off.md`)
-- [ ] test: <leader>ttt in a file with diagnostics, twice (`solved-26.11.06-15.13-diag-toggle.md`)
+- [x] test: <leader>ttt in a file with diagnostics, twice (`solved-26.11.06-15.13-diag-toggle.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T122304Z` (TASK-397, branch `PR-tests-lint`):
+  - proved headless: `<F2>` show all/hide excess back to 3 via
+    `tests/ui/test_diagnostics-limit.lua` (cases `F2 source: show all while
+    some are hidden, then hide excess`, `F2 hide excess: the global limit
+    applies again, the item goes away`); `:messages` names the failing linter
+    via `tests/lint/test_lint.lua` (`exit-code warning: :messages names the
+    linter, not cmd.exe`); selene on `lua/genja/init.lua` no
+    multiple_statements via `tests/lint/test_lint.lua` (`selene: lua/genja/init.lua
+    has no multiple_statements warning`), after fixing invalid TOML in
+    `selene.toml` (`mixed_table = "allow"`) and adding selene allow comments
+    to six inline `Safeload` callbacks in `init.lua`;
+    `vim.g.diag_align` one-column/last-line via `tests/ui/test_diag_align.lua`
+    (`align: marks in one paragraph share the column after its widest line`,
+    `align: g:diag_align false puts marks at the line end`); `<leader>ttt`
+    twice via `tests/lint/test_lint.lua` (`<leader>ttt: toggles all
+    diagnostics twice in a buffer with diagnostics`). `make D=lint` 3 cases
+    0 fails, `make D=ui` 30 cases 0 fails.
+  - left open:
+    - report upstream (mfussenegger/nvim-lint; no issue found): external upstream report, not a repo test
+    - `:MasonToolsInstall`, `:ValeSync`, guide samples: installs/syncs tools on the machine; not done here
+    - revisit vint on Linux/WSL or a fork: needs a Linux/WSL test/decision (TASK-406 is separate)
+    - find which file makes the named linter fail and fix it: no reproducible failing file found on this machine
+    - report upstream (exit-code warning should use `linter.name`): external upstream report, not a repo test
+    - `:MasonUninstall checkmake`: checkmake is not installed on this machine; uninstalling changes the machine
