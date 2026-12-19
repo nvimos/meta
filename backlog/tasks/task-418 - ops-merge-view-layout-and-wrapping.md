@@ -37,11 +37,13 @@ What is wrong, in order of weight:
 5. The two left columns take 745 of 2046 px (36 percent): the pickers, an empty FILES CHANGED and
    COMMITS, and a second column that holds only the two conflicted files.
 
-The user's idea for 5 (2026-12-19): the conflicted files, with their `nvim` and `add` buttons,
-go into the ordinary file list, and that list can be switched off to give the whole width to the
-comparison. The agent's recommendation, not a decision: also fold the base, head and commits
-blocks into one heading line while a merge runs; give the list a key and remember the choice for the session only (not per project);
-show "file 1 of 2" with the existing previous and next while it is hidden.
+Decided by the user, 2026-12-19, for 5: the conflicted files, with their `nvim` and `add`
+buttons, go into the ordinary file list, and that list can be switched off to give the whole
+width to the comparison. The switch is not remembered, per project or otherwise: Ops starts
+with the list shown.
+
+Recommendations, not decisions: fold the base, head and commits blocks into one heading line
+while a merge runs; give the list a key.
 
 Small points: the file name is cut off with no tooltip; `Meld`, `base` and `commit` / `finish`
 have no visible meaning; theirs is cut by the window edge.
@@ -51,15 +53,25 @@ before changing anything: it may already cover part of this.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ours, result and theirs use one wrapping policy (set the result TextField to softWrap: false to match MergeLines) and their rows stay level below a long line (a widget test with a line wider than the pane; optional horizontal scroll)
+- [ ] #1 ours, result and theirs use one wrapping policy and their rows stay level below a long line (a widget test with a line wider than the pane)
 - [ ] #2 the result pane's hunk band and icons never cover text (a test, and a window case)
-- [ ] #3 the head shown is the head being merged, from Lanes and from Pull request: sync session.pr.pick(base:, head:) when a merge starts from Lanes, or have the conflict view show c.base/c.head only
-- [ ] #4 during a merge, the file and commit lists show what the merge changes, not 0, deriving from MergeConflict.base/head rather than the pickers
-- [ ] #5 the conflicted files, with nvim and add on their rows, go into the ordinary file list, which can be toggled off to give the whole width to the comparison; the toggle is remembered for the session only (not per project)
-- [ ] #6 while the file list is hidden, show "file n of m" with the existing previous and next controls
-- [ ] #7 truncated file names get an ellipsis and a tooltip; commit vs finish are clarified (labels/tooltips); theirs has a scrollbar or right padding so it is not clipped
+- [ ] #3 the head shown is the head being merged, from Lanes and from Pull request
+- [ ] #4 during a merge, the file and commit lists show what the merge changes, not 0
+- [ ] #5 the conflicted files, with `nvim` and `add` on their rows, are in the ordinary file list, which can be switched off to give the whole width to the comparison; Ops starts with it shown every time
+- [ ] #6 while the file list is hidden, "file n of m" shows beside the existing previous and next
+- [ ] #7 a cut-off file name has an ellipsis and a tooltip, `commit` and `finish` say how they differ, and theirs is not clipped by the window edge
 - [ ] #8 the window case `verify-merge-view-*` for the changed parts runs and its report is linked here
 <!-- AC:END -->
+
+## Notes
+
+Hints from a first look at the code, unchecked:
+
+- #1: the result pane's `TextField` wraps and `MergeLines` does not; `softWrap: false` on the
+  result would match them. Wrapping everywhere with equal row heights is the other way.
+- #3: either `session.pr.pick(base:, head:)` when a merge starts from Lanes, or have the conflict
+  view show `c.base` and `c.head` only (it cannot drift).
+- #4: derive the lists from `MergeConflict.base` and `.head`, not from the pickers.
 
 ## Verify
 
