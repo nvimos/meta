@@ -37,3 +37,7 @@ Hands-on checks, kept apart from the build steps.
 - [x] tick the box in one project, hide Tasks: another project still shows Tasks
 - [x] reopen the first project: Tasks is still hidden there
 - [x] untick the box: Tasks is back, the app-wide order shows
+
+## Notes
+
+- 2026-12-19 (TASK-409, run 20261219T121849Z): status Done; `test/rail_per_project_test.dart` (5 passed, `--concurrency=1`) covers two projects and the app-wide arrangement, the Settings box and its repair; `make analyze` clean.

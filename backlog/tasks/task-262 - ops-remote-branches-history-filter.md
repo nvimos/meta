@@ -39,7 +39,11 @@ Auto-fetch is TASK-263.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] History with no filter set looks as today
-- [ ] tick `origin/main` and `m1/mac-run/main`: two lines and where they part; reopen the repo: the
+- [x] History with no filter set looks as today
+- [x] tick `origin/main` and `m1/mac-run/main`: two lines and where they part; reopen the repo: the
       ticks are kept
-- [ ] an `m1/…` branch name shows on its commit
+- [x] an `m1/…` branch name shows on its commit
+
+## Notes
+
+- 2026-12-19 (TASK-408, run 20261219T121849Z, branch `PR-verify-remote-branches`, commit `b0c0def`): real-window `tool/interactive/cases/verify-history-remote-filter.ps1` verified 4/4 in `results/verify/verify-remote-branches/report-9.md` (two bare remotes; default graph local only + first, not mac work; `b` dialog; ticked origin/main and m1/mac-run/main draw only those, chip "2 refs", labels include m1/mac-run/main and origin/main). Reopen/kept-per-repo proof: `test/history_refs_test.dart` (10 passed, `tool/test.ps1 --concurrency=1`) "two ticks draw only those lines, and where they part" and "two repos keep their own ticks, and a restart restores them". `test/history_view_test.dart` b/tick widget tests cover the same UI in widget form; `make analyze` clean.

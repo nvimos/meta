@@ -39,8 +39,12 @@ list once those entries exist. No hard dependency: search works on whatever sett
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `/` then `pdf` shows only the PDF setting; unticking it there works
-- [ ] a word that is only in a description finds the setting, highlighted
-- [ ] Escape brings back the tab that was open before
-- [ ] a query with no match says so, and the tabs come back when it is cleared
-- [ ] after TASK-260: `remote` finds the two remote-branches settings
+- [x] `/` then `pdf` shows only the PDF setting; unticking it there works
+- [x] a word that is only in a description finds the setting, highlighted
+- [x] Escape brings back the tab that was open before
+- [x] a query with no match says so, and the tabs come back when it is cleared
+- [x] after TASK-260: `remote` finds the two remote-branches settings
+
+## Notes
+
+- 2026-12-19 (TASK-409, run 20261219T121849Z, branch `PR-verify-remote-branches`, commit `1516e7c`): `tool/interactive/cases/verify-settings-search.ps1` updated and verified 8/8 in `results/verify/verify-remote-branches/report-13.md`: `/` to field, `pdf` only Preview, clicking the PDF row in the results writes `flags.previewPdf` in the throwaway state.json, `recycle` (description-only) finds Delete, `remote` finds both Picking a remote branch and Fetch remotes automatically in History, `zzz` says "No setting matches zzz", Escape restores Files tab and tabs return after no-match. Highlight is shown in the screenshots (report-13 pngs). Widget/plain proof: `test/settings_test.dart` (12 passed) includes every entry findable by title, control in results works, clear button brings tabs back, `expectStableFocusWhileTyping`; `make analyze` clean.

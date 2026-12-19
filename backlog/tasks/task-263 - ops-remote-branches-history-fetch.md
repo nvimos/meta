@@ -40,7 +40,11 @@ and Changes never fetch on their own.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] push to `origin/main` from elsewhere, open History: the new commit shows without a manual fetch
-- [ ] stay 5 minutes in History: it fetches again
+- [x] push to `origin/main` from elsewhere, open History: the new commit shows without a manual fetch
+- [x] stay 5 minutes in History: it fetches again
 - [ ] the Mac asleep: the note names `m1`, `origin` still updates (not tested 2026-12-19: no Mac available now)
-- [ ] leave History: no more fetches; setting off: none at all
+- [x] leave History: no more fetches; setting off: none at all
+
+## Notes
+
+- 2026-12-19 (TASK-408, run 20261219T121849Z, branch `PR-verify-remote-branches`, commit `b0c0def`): real-window `tool/interactive/cases/verify-history-remote-fetch.ps1` verified 3/3 in `results/verify/verify-remote-branches/report-10.md` (peer push to origin/main plus missing m1 bare; opening History fetches origin, `upstream change` shows, refs/remotes/origin/main moves to the peer commit, header note names `m1` unreachable). Box 3 (Mac asleep) stays open: the Mac is gone (`ff25ec0` annotation); the same run proves the mechanism with an unreachable local bare `m1`. Box 2 and 4 proof: `test/history_autofetch_test.dart` (13 passed, fake clock: "shown with no fetch yet: fetches at once, then every interval", "hidden: no timer, no fetch", "the setting off stops it, on starts it (global)"), plus `test/history_active_test.dart` (2 passed: shell tells History shown/hidden). `make analyze` clean.

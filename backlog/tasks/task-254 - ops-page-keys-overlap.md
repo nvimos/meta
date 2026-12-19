@@ -61,3 +61,4 @@ Checked 2026-12-09 (Ops `b7d8ab3`): widget tests (`page_step_test`, `add_ignore_
   - the step still used an 18 px line where a preview line is 16.9 (`T.code`); it now uses
     `PreviewPane.lineHeight`; `test/add_ignore_preview_page_test.dart` pins raw text and rendered
     markdown (nvimos-ops `9be0c1d`)
+- 2026-12-19 (TASK-409, run 20261219T121849Z): `test/page_step_test.dart` (5 passed, concurrency=1) and `test/add_ignore_preview_page_test.dart` cover the paging steps; all four Verify boxes remain checked from 2026-12-09; `make analyze` clean.

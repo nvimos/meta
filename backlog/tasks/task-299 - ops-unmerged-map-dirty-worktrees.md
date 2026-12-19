@@ -68,3 +68,4 @@ Hands-on checks, kept apart from the build steps.
   is right; the feature is not built yet: `history_unmerged.dart` maps only branches not in the root,
   and no worktree state enters the map (DeepSeek's review found the same). The case stays as this
   task's acceptance check.
+- 2026-12-19 (TASK-410, run 20261219T121849Z): both Verify boxes remain unchecked; feature still not built. Re-ran `verify-history-dirty-map` at `3df64a1` (`results/verify/verify-remote-branches/report-14.md`): could not run, "the map never listed the dirty merged branch"; `test/history_unmerged_test.dart` (6 passed) covers only branch ancestry, not dirty worktrees.

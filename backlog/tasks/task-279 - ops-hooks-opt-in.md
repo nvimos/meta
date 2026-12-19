@@ -40,3 +40,7 @@ Hands-on checks, kept apart from the build steps.
 
 - [ ] open a repository with hooks twice, with a restart between: one notice
 - [ ] opt in, commit, see the hook run; opt out, see it skipped
+
+## Notes
+
+- 2026-12-19 (TASK-410, run 20261219T121849Z): both Verify boxes remain unchecked: the opt-in hooks feature is not built (`ops-hooks-opt-in` still has undecided questions; no `hooks.json`, Settings switch or opt-in code in `lib/`). Existing `test/git_hooks_test.dart` (5 passed) proves hooks are skipped and the notice shows once, not an opt-in test.

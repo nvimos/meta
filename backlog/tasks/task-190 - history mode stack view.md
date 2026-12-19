@@ -33,3 +33,7 @@ Change: `openspec/changes/history-mode/`.
 
 - [ ] test: fixture repositories for a straight stack, a diverged trailer and a rewritten parent
 - [ ] manual: a stack of three branches in worktrees
+
+## Notes
+
+- 2026-12-19 (TASK-410, run 20261219T121849Z): both Verify boxes stay open/unchecked: the Stack view of `history-mode` is not built (`plan-md/history.md`: "not built yet"; no Stack fixture tests). No new test added; existing History tests cover the graph/lanes/worktrees instead.
