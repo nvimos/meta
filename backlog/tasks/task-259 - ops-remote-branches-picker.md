@@ -44,6 +44,10 @@ TASK-261.
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] Changes and Pull request show `origin` and `m1` as collapsed sections; Right opens one
-- [ ] Changes: `main` shows its marks and no `origin/main` row; Pull request lists `origin/main`
-- [ ] typing a remote branch's name opens its section; F5 on `m1` fetches the Mac
+- [x] Changes and Pull request show `origin` and `m1` as collapsed sections; Right opens one
+- [x] Changes: `main` shows its marks and no `origin/main` row; Pull request lists `origin/main`
+- [x] typing a remote branch's name opens its section; F5 on `m1` fetches the Mac
+
+## Notes
+
+- 2026-12-19 (TASK-407, run 20261219T120856Z, branch `PR-verify-remote-branches`): real-window cases `tool/interactive/cases/verify-remote-picker-sections.ps1` and `verify-remote-picker-fetch.ps1`, verified in `results/verify/verify-remote-branches/report-2.md` (picker sections: 6/6; picker fetch: 4/4) and `report-4.md` (sections 6/6). The fetch box uses a local bare repository named `m1` (the Mac is gone); F5 fetched only m1 (origin's unfetched branch stayed absent). Widget/plain proof: `test/branch_picker_state_test.dart` (14), `test/branch_picker_test.dart` (21, remote sections, Right/Left, click, filter, F5, fold, pick/tick, stable focus), plus `test/remote_checkout_test.dart` (12). `make analyze` clean.

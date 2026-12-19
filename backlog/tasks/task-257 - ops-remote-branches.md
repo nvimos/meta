@@ -56,3 +56,7 @@ Hands-on checks, kept apart from the build steps.
       marks of `main`
 - [ ] with the Mac asleep, a fetch of all remotes returns within about 30 s, `origin` fetched, `m1` (not tested 2026-12-19: no Mac available now)
       named unreachable; no prompt, Neovim stays responsive (relay)
+
+## Notes
+
+- 2026-12-19 (TASK-407, run 20261219T120856Z, branch `PR-verify-remote-branches`): both Verify boxes remain unticked/open: the Mac remote `m1` is gone (`ff25ec0` already annotates them; CLAUDE.md: no Mac access since 2026-12-10; this repo has only `origin`). The mechanics are covered by passing tests: `test/remote_branches_test.dart` (16/16 when the harness `GIT_SSH` env var is unset; with it set the existing tape test `fetch runs without a prompt...` fails on `batchSsh` seeing `GIT_SSH` -> null, unrelated) covers remotes/branches/tracks on bare origin+m1, fetch moved/unmoved/prune, one remote down while the other is fetched, hung remote killed at the limit, non-interactive env, cache and fast-forward; `test/nvim_remote_test.dart` (14 passed) covers relay remoteBranches/fetch/fastForward, one remote down/all down, and a slow fetch not blocking Neovim and killed at the limit. New real-window `verify-remote-picker-fetch` (report-2, 4/4) proves F5 on a local bare `m1` fetches only m1, and `verify-remote-picker-sections` (report-2/report-4, 6/6) proves sections/marks for origin and m1.

@@ -37,7 +37,12 @@ local. A local base or head that is behind its upstream (and not ahead) gets the
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] base `origin/main`, head `m1/mac-run/main`: the file list is the comparison; Merge and Rebase
+- [x] base `origin/main`, head `m1/mac-run/main`: the file list is the comparison; Merge and Rebase
       dimmed with a clear tooltip
-- [ ] local into local: merge works as today
-- [ ] base `main` behind `origin/main`: the bar asks; Fast-forward moves `main`, the list updates
+- [x] local into local: merge works as today
+- [x] base `main` behind `origin/main`: the bar asks; Fast-forward moves `main`, the list updates
+
+## Notes
+
+- 2026-12-19 (TASK-407, run 20261219T120856Z, branch `PR-verify-remote-branches`): real-window case `tool/interactive/cases/verify-pr-remote-refs.ps1` verified 4/4 in `results/verify/verify-remote-branches/report-1.md` (files shows `from-mac.txt`; Merge/Rebase tooltips name both remote sides; clicking both is inert); `verify-pr-remote-fast-forward.ps1` verified 3/3 in `report-3.md` (bar "main is 1 behind origin/main", main moved to origin/main, comparison reloads without upstream.txt). Both use a local bare `m1` (the Mac is gone) and real keys/window. Local-into-local merge proof: `test/pr_state_test.dart` (8 passed; "merge puts head into base with a merge commit") and `test/local_changes_test.dart` (3 passed; "Pull request: a clean merge works locally...").
+- Widget/plain remote proof: `test/pr_remote_test.dart` (10 passed: remote refs files/commits, remote head/base dims and tooltip, local branch named `origin/x` apart, bar behind/diverged/return, fast-forward, dirty base, modal Cancel). `make analyze` clean.

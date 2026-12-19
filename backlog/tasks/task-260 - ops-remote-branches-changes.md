@@ -44,8 +44,12 @@ TASK-263) and History's ticks (TASK-262).
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] pick `origin/<branch>` with no local twin: detached checkout, the header says so at once
-- [ ] with an edited file: the switch asks stash or discard first
-- [ ] Track it for this repository only: a local branch here, another repo still detaches
-- [ ] Track it when the local name exists: refused; Ask takes another name
-- [ ] checked-out branch behind its upstream: the bar asks; Fast-forward updates the working tree
+- [x] pick `origin/<branch>` with no local twin: detached checkout, the header says so at once
+- [x] with an edited file: the switch asks stash or discard first
+- [x] Track it for this repository only: a local branch here, another repo still detaches
+- [x] Track it when the local name exists: refused; Ask takes another name
+- [x] checked-out branch behind its upstream: the bar asks; Fast-forward updates the working tree
+
+## Notes
+
+- 2026-12-19 (TASK-407, run 20261219T120856Z, branch `PR-verify-remote-branches`): real-window cases `verify-remote-detached-checkout`, `verify-remote-checkout-dirty`, `verify-remote-fast-forward` verified 3/3 each in `results/verify/verify-remote-branches/report-2.md` (fresh run at HEAD). Plain/widget proof for the other two boxes in `test/remote_checkout_test.dart` (12 passed): new test "Track it for one repository only: there it tracks, another repository still detaches" opens two real repos sharing prefs (repo A own Track it creates local `fix-login` tracking `origin/fix-login`; repo B global Detach still detaches at `m1/mac-run/main`), and existing tests "Track it: a local branch of the same name tracks the remote one", "a name that is taken is refused: a local twin, the same name on two remotes", "Ask dialog: the name is filled in; a clash shows under the field and blocks Track it". `make analyze` clean.
