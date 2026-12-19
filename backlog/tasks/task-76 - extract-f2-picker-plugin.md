@@ -29,6 +29,12 @@ extract the F2 context picker into its own plugin, e.g. plug-wip/genja-eff-two.n
 
 From `todo-2027.md`, section "f2 plugin".
 
+## Notes
+
+- 2026-12-19 run `20261219T150644Z`, lane `tests-f2`: TASK-76 is a
+  todo-2027 extraction not built in this run; its boxes stay open. See
+  TASK-402 notes.
+
 ## Original notes
 
 ```markdown

@@ -26,4 +26,10 @@ ops: commands that start the latest Flutter front end build connected to this nv
 
 - [ ] test: fresh nvim, :Ops: "listening on 127.0.0.1:6666", the app connects
 - [ ] test: second nvim, :Ops: listens on another port, its app connects
-- [ ] test: without a build: "no build at ..." error
+- [x] test: without a build: "no build at ..." error
+
+## Notes
+
+- 2026-12-19 run `20261219T150644Z`, lane `tests-f2`, branch `PR-tests-f2`:
+  "no build at ..." proved by `tests/f2/test_ops.lua`; the listening/app
+  boxes need the Ops desktop app build and a GUI. See TASK-402 notes.

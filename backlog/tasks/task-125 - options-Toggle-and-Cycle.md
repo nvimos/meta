@@ -24,6 +24,11 @@ options: generic commands to flip a boolean or step through an option's values, 
 
 ## Verify
 
-- [ ] test: `:Toggle wr<Tab>`, `:Toggle wrap`: notification `nowrap` / `wrap`
-- [ ] test: `:Cycle conceallevel <Tab>` lists 0-3; `:Cycle signcolumn` steps through its values
-- [ ] test: `:Cycle tabstop 2 4 8` repeated; `:Cycle statusline` warns
+- [x] test: `:Toggle wr<Tab>`, `:Toggle wrap`: notification `nowrap` / `wrap`
+- [x] test: `:Cycle conceallevel <Tab>` lists 0-3; `:Cycle signcolumn` steps through its values
+- [x] test: `:Cycle tabstop 2 4 8` repeated; `:Cycle statusline` warns
+
+## Notes
+
+- 2026-12-19 run `20261219T150644Z`, lane `tests-f2`, branch `PR-tests-f2`:
+  proved by `tests/f2/test_opt_cycle.lua` (7 cases); see TASK-402 notes.

@@ -22,6 +22,12 @@ improve: f2 git add
 
 From `todo-2027.md`, section "git add improvement".
 
+## Notes
+
+- 2026-12-19 run `20261219T150644Z`, lane `tests-f2`: TASK-78 is a
+  todo-2027 improvement not built in this run; its boxes stay open. See
+  TASK-402 notes.
+
 ## Original notes
 
 ```markdown

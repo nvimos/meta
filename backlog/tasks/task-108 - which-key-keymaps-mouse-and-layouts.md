@@ -53,7 +53,13 @@ Hands-on checks, kept apart from the build steps.
 
 - [ ] test: `<leader>ei` opens lua/genja/ in a new tab, cwd changes only in that tab (`solved-26.10.25-16.41-edit-init-map.md`)
 - [ ] test: right click, the item and separator are gone (`solved-26.10.25-16.41-popup-menu.md`)
-- [ ] test: <leader>ts twice (`solved-26.10.28-23.12-spell-toggle.md`)
+- [x] test: <leader>ts twice (`solved-26.10.28-23.12-spell-toggle.md`)
+
+## Notes (2026-12-19 run 20261219T150644Z, lane tests-f2)
+
+- `<leader>ts` twice proved by `tests/map-plugin/test_map_zero.lua`.
+- `<C-BS>` mapping presence proved by the same file; typing it in the
+  cmdline needs a real terminal. Other Verify boxes need a real window/mouse.
 - [ ] test: `:echo foo bar` then <C-BS> leaves `:echo foo ` (`solved-26.10.31-06.53-cmdline-ctrl-bs.md`)
 - [ ] test: click a quickfix entry from another window, a closed fold, a menu item; side buttons (`solved-26.11.09-23.43-mouse-clicks.md`)
 - [ ] test: `:Unsaved`, click and right-click a row (`solved-26.11.09-23.43-mouse-clicks.md`)

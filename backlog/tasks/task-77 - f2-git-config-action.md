@@ -54,6 +54,12 @@ f2 git config (new f2 action)
 
 From `todo-2027.md`, section "f2 git config".
 
+## Notes
+
+- 2026-12-19 run `20261219T150644Z`, lane `tests-f2`: TASK-77 is a
+  todo-2027 action not built in this run; its boxes stay open. See
+  TASK-402 notes.
+
 ## Original notes
 
 ```markdown

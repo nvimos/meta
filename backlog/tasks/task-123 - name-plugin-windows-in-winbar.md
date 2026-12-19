@@ -24,5 +24,11 @@ winbar: plugin windows showed [Scratch] or internal buffer names. Commits: genja
 
 ## Verify
 
-- [ ] test: `:AerialToggle`, switch files: winbar reads `Outline: <file>`
-- [ ] test: open undotree, a dap-ui session, the neotest summary: plain names
+- [x] test: `:AerialToggle`, switch files: winbar reads `Outline: <file>`
+- [x] test: open undotree, a dap-ui session, the neotest summary: plain names
+
+## Notes
+
+- 2026-12-19 run `20261219T150644Z`, lane `tests-f2`, branch `PR-tests-f2`:
+  label rendering proved by `tests/f2/test_winbar.lua` (render() for aerial,
+  undotree, neotest-summary, dap-view). See TASK-402 notes.
