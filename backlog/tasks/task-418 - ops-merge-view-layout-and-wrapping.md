@@ -1,7 +1,7 @@
 ---
 id: TASK-418
 title: 'ops merge view: panes line up, head follows the merge, side panels give the width back'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-19'
 labels:
@@ -53,14 +53,14 @@ before changing anything: it may already cover part of this.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ours, result and theirs use one wrapping policy and their rows stay level below a long line (a widget test with a line wider than the pane)
-- [ ] #2 the result pane's hunk band and icons never cover text (a test, and a window case)
-- [ ] #3 the head shown is the head being merged, from Lanes and from Pull request
-- [ ] #4 during a merge, the file and commit lists show what the merge changes, not 0
-- [ ] #5 the conflicted files, with `nvim` and `add` on their rows, are in the ordinary file list, which can be switched off to give the whole width to the comparison; Ops starts with it shown every time
-- [ ] #6 while the file list is hidden, "file n of m" shows beside the existing previous and next
-- [ ] #7 a cut-off file name has an ellipsis and a tooltip, `commit` and `finish` say how they differ, and theirs is not clipped by the window edge
-- [ ] #8 the window case `verify-merge-view-*` for the changed parts runs and its report is linked here
+- [x] #1 ours, result and theirs use one wrapping policy and their rows stay level below a long line (a widget test with a line wider than the pane)
+- [x] #2 the result pane's hunk band and icons never cover text (a test, and a window case)
+- [x] #3 the head shown is the head being merged, from Lanes and from Pull request
+- [x] #4 during a merge, the file and commit lists show what the merge changes, not 0
+- [x] #5 the conflicted files, with `nvim` and `add` on their rows, are in the ordinary file list, which can be switched off to give the whole width to the comparison; Ops starts with it shown every time
+- [x] #6 while the file list is hidden, "file n of m" shows beside the existing previous and next
+- [x] #7 a cut-off file name has an ellipsis and a tooltip, `commit` and `finish` say how they differ, and theirs is not clipped by the window edge
+- [x] #8 the window case `verify-merge-view-*` for the changed parts runs and its report is linked here
 <!-- AC:END -->
 
 ## Notes
@@ -72,6 +72,35 @@ Hints from a first look at the code, unchecked:
 - #3: either `session.pr.pick(base:, head:)` when a merge starts from Lanes, or have the conflict
   view show `c.base` and `c.head` only (it cannot drift).
 - #4: derive the lists from `MergeConflict.base` and `.head`, not from the pickers.
+
+### Away run 20261219T230925Z: built on `PR-merge-view-layout` (cb28f0b, not merged)
+
+Status `Needs Test`: every AC is proved; the user decides `Done`.
+
+- #1, #2 (the band and the buttons), the row height: `test/merge_view_layout_test.dart` ("a long
+  line does not wrap: the result field is laid out at its own width", "a multi-line chunk keeps one
+  row per line", "the band and the buttons never cover the result text"). They check the result
+  field's laid-out width against the pane's, the row's height against its line count, and that no
+  icon's rectangle overlaps the text's.
+- #2's window half: `results/verify/merge-view-layout/report-2.md` and its screenshots: the band is
+  one row per line and the buttons sit right of the text (read from the screenshot; the probe reads
+  words, not paint, so the case cannot assert it).
+- #3, #4: `test/pr_merge_view_test.dart` "a merge started elsewhere moves the pickers and the
+  lists to it" (the merge is started the way History does it, not through the view); the window
+  case checks the heading and the head picker agree.
+- #5, #6: `test/pr_merge_view_test.dart` "the merge files are in the ordinary list, with nvim and
+  add, and it hides"; `report-2.md` (checks list-files, list-hidden, list-back).
+- #7: the tooltip and the commit/finish hint are in the same two tests; the window case checks the
+  hovered tooltip; theirs' right padding is read from the screenshot.
+- #8: `report-2.md` (verify-merge-view-layout, verified) and `report-3.md`
+  (verify-merge-view-combine, still verified after the layout change).
+
+Not covered: a merge started from History Lanes in the real window (the picker sync is a widget
+test); `commit` and `finish` pressed through; the hands-on Verify boxes below, for the user.
+
+Second opinion: `tool/away/review.sh` was asked for; the reviewer model failed twice with a
+protocol error (`messages[2].reasoning_details: cannot preserve this message field across
+protocols`), so there is no review.
 
 ## Verify
 
