@@ -23,8 +23,16 @@ colors: the textwidth/colorcolumn stripe is barely visible. Commits: config dc8b
 
 ## Verify
 
-- [ ] test: markdown file (`colorcolumn=+1`): the stripe is faint but visible
-- [ ] test: `:ReloadLuaGenja` twice: the stripe does not change
+- [ ] test: markdown file (`colorcolumn=+1`): the stripe is faint but visible (needs eyes; group value and reload drift are proved headless)
+- [x] test: `:ReloadLuaGenja` twice: the stripe does not change (proved by `tests/colors/test_color_groups.lua`)
+
+## Notes
+
+- 2026-12-19 run `20261219T163045Z` (TASK-404, lane `tests-colors`, branch
+  `PR-tests-colors`, commit `be11ee3`): ColorColumn blend and reload drift
+  proved headless in `tests/colors/test_color_groups.lua` (2 cases, Fails 0).
+  Actual ColorColumn bg is `#16191d` (Normal bg `#0d1117` blended 25% toward
+  `#303030`); AC #1's `#0c0c0c` assumed a `#000000` Normal bg.
 
 ## Notes
 

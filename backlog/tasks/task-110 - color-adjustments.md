@@ -102,3 +102,13 @@ Hands-on checks, kept apart from the build steps.
 - [ ] test: reload with `:ReloadLua genja-statusline.winbar`, then `:redrawstatus!` (`solved-26.11.08-20.58-winbar-names.md`)
 - [ ] open: `winbar_extra` is flagged undefined-field by LuaLS in `winbar.lua` (old, not touched) (`solved-26.11.08-20.58-winbar-names.md`)
 - [ ] confirm: resize nvim-qt by any edge, tab stays (untested list) (`ideas-32-resize-last-tab.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T163045Z` (TASK-404, lane `tests-colors`, branch
+  `PR-tests-colors`, commit `be11ee3`): all Verify boxes above are hand/eyes
+  checks and stay open. Assertable subset proved headless in `tests/colors/`:
+  ColorColumn/FoldColumn/Folded/GenjaDiagFloat group values and no drift after
+  `:ReloadLuaGenja` twice (`test_color_groups.lua`), ccc slider mapping and
+  `?` help (`test_ccc.lua`). Colorcolumn toggle/saved columns already proved
+  by `tests/ui/test_colorcolumn.lua`.

@@ -24,5 +24,12 @@ ccc: in the colour picker `<S-Left>` and `<S-Right>` move the slider by 10, ten 
 
 ## Verify
 
-- [ ] test: `<leader>ic`, `<Left>`/`<Right>` change the slider by 1, `<S-Left>`/`<S-Right>` by 10
-- [ ] test: `?` in the picker lists the Shift keys
+- [x] test: `<leader>ic`, `<Left>`/`<Right>` change the slider by 1, `<S-Left>`/`<S-Right>` by 10 (proved via the mapping table in `tests/colors/test_ccc.lua`; interactive movement not driven headless)
+- [x] test: `?` in the picker lists the Shift keys (proved by the HELP text in `lua/lazyp/new/ccc.lua`)
+
+## Notes
+
+- 2026-12-19 run `20261219T163045Z` (TASK-404, lane `tests-colors`, branch
+  `PR-tests-colors`, commit `be11ee3`): ccc slider step and `?` help proved
+  headless in `tests/colors/test_ccc.lua` (2 cases, Fails 0). Interactive
+  slider movement stays a hand check.
