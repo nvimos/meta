@@ -40,7 +40,7 @@ What is wrong, in order of weight:
 The user's idea for 5 (2026-12-19): the conflicted files, with their `nvim` and `add` buttons,
 go into the ordinary file list, and that list can be switched off to give the whole width to the
 comparison. The agent's recommendation, not a decision: also fold the base, head and commits
-blocks into one heading line while a merge runs; give the list a key and remember the choice;
+blocks into one heading line while a merge runs; give the list a key and remember the choice for the session only (not per project);
 show "file 1 of 2" with the existing previous and next while it is hidden.
 
 Small points: the file name is cut off with no tooltip; `Meld`, `base` and `commit` / `finish`
@@ -51,12 +51,14 @@ before changing anything: it may already cover part of this.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 ours, result and theirs use one wrapping policy and their rows stay level below a long line (a widget test with a line wider than the pane)
+- [ ] #1 ours, result and theirs use one wrapping policy (set the result TextField to softWrap: false to match MergeLines) and their rows stay level below a long line (a widget test with a line wider than the pane; optional horizontal scroll)
 - [ ] #2 the result pane's hunk band and icons never cover text (a test, and a window case)
-- [ ] #3 the head shown is the head being merged, from Lanes and from Pull request
-- [ ] #4 during a merge, the file and commit lists show what the merge changes, not 0
-- [ ] #5 the user decides the side-panel layout (list merged and togglable, or not); then it is built and the choice is kept
-- [ ] #6 the window case `verify-merge-view-*` for the changed parts runs and its report is linked here
+- [ ] #3 the head shown is the head being merged, from Lanes and from Pull request: sync session.pr.pick(base:, head:) when a merge starts from Lanes, or have the conflict view show c.base/c.head only
+- [ ] #4 during a merge, the file and commit lists show what the merge changes, not 0, deriving from MergeConflict.base/head rather than the pickers
+- [ ] #5 the conflicted files, with nvim and add on their rows, go into the ordinary file list, which can be toggled off to give the whole width to the comparison; the toggle is remembered for the session only (not per project)
+- [ ] #6 while the file list is hidden, show "file n of m" with the existing previous and next controls
+- [ ] #7 truncated file names get an ellipsis and a tooltip; commit vs finish are clarified (labels/tooltips); theirs has a scrollbar or right padding so it is not clipped
+- [ ] #8 the window case `verify-merge-view-*` for the changed parts runs and its report is linked here
 <!-- AC:END -->
 
 ## Verify
