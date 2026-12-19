@@ -63,3 +63,23 @@ Hands-on checks, kept apart from the build steps.
 - [ ] open: `doc-wip/squash-ideas-oct-17.details.md` still names the old wrapfold path (history record, left alone) (`solved-26.11.08-20.58-user-command-dir.md`)
 - [ ] test: `:ReloadLuaGenja` prints `reloaded N modules in M ms`, the cwd stays (`solved-26.11.09-23.43-reload-genja.md`)
 - [ ] test: a module with a syntax error is reported and the old one stays loaded (`solved-26.11.09-23.43-reload-genja.md`)
+
+## Notes
+
+- 2026-12-19 run `20261219T165320Z` (TASK-405, lane `tests-startup`, branch
+  `PR-tests-startup`): TASK-405 extends `tests/startup` only, so most Verify
+  boxes here stay open with a reason.
+  - #2 (`:ToggleDiagnostics` twice): proved by `tests/lint/test_lint.lua`
+    `<leader>ttt` twice, on `PR-tests-lint`; not on `v2026` yet, so open.
+  - #4 (start nvim 0.11 / 0.12: no require error): nvim 0.12.6 starts clean
+    (the `tests/startup` clean clone case: no errors, no warnings, every spec
+    found); 0.11 is not installed here.
+  - #8 (`:ReloadLua ...` completes and redraws the winbar) and #11/#12
+    (`:ReloadLuaGenja` message, a broken module): reload area;
+    `tests/reload/test_reload_lua.lua` covers only the cwd, so open.
+  - #9 (`:WrapFold`, visual `zf`, `<leader>wwf`, `:SortLen`): map-plugin area,
+    not proved here.
+  - #1 (F2 make targets) and #7 (`<leader>ic`, `<leader>tc`): f2 and ccc
+    areas; `tests/colors` covers the ccc slider and help, not these keys.
+  - #3 (ui2 guard comment vs code), #5 (listchars indentation), #10 (old path
+    in a history doc): read by eye, not tests; open.

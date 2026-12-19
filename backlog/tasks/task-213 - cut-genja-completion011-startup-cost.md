@@ -84,3 +84,26 @@ Merge `PR-lang-treesitter-parsers` first.
 - missing or broken cache: load mason at once, as today (self-heal, silent)
 - built in a background agent: PR branch `PR-comps-startup-cost` in genja-completion011; stacked on `PR-lang-treesitter-parsers` only if both change the same setup code
 - 2026-11-28: missing Mason tools (linters too) install on idle
+
+## Notes
+
+- 2026-12-19 run `20261219T165320Z` (TASK-405, lane `tests-startup`, branch
+  `PR-tests-startup`, commits `bb18edc`, `2222123`):
+  - Verify #1 (`G=lsp`, `G=ready`, `G=mason`, `G=cmp` pass): `lsp`, `ready`
+    and `cmp` pass; `mason` fails one case (`mason: linters installed`:
+    drupal-check and eslint not executable), fixed on unmerged `PR-task-41`
+    `b8d9c8e`. Open.
+  - Verify #2 (`startup-jitprof-plugins N=5` shows no mason lines): on
+    `v2026` it does show mason: `mason.nvim` 27 ms median. The split is on
+    unmerged `PR-comps-startup-cost` / `PR-lang-treesitter-parsers`; the
+    Project Director was asked which branch to prove it on. Open.
+  - Verify #3 (`nvim foo.lua`, `nvim foo.php`: the server attaches to the
+    first buffer): lua half proved by `tests/startup/test_lazy.lua`
+    `lsp: the first lua file attaches lua_ls`, and
+    `lsp: an empty start sets up no server`; php not run (phpactor runs in
+    WSL here). Open.
+  - Verify #4 (remove an installed server; it installs in the background):
+    not run, it changes this machine's Mason packages. Open.
+  - AC #5 (trace the spawn) and #6 (before/after numbers per step): open; the
+    task notes say the user runs `make startup-jitprof-plugins N=5` on both
+    branches.

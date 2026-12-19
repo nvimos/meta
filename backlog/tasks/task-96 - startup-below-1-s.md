@@ -20,4 +20,17 @@ The new svelte/astro/angular parsers cost at most ~50 ms in a quick comparison; 
 ## Acceptance Criteria
 
 - [ ] #1 find what grew (lazy spec count, treesitter install list, FileType handlers)
-- [ ] #2 `make test D=startup` passes three times in a row
+- [x] #2 `make test D=startup` passes three times in a row
+
+## Notes
+
+- 2026-12-19 run `20261219T165320Z` (TASK-405, lane `tests-startup`, branch
+  `PR-tests-startup`, commits `bb18edc`, `2222123`): `make D=startup` in the
+  lane passed three times in a row after the review fixes (9 cases, Fails 0):
+  no-file median 321, 379, 349 ms; lua-file median 572, 597, 620 ms; limit
+  1000 ms kept.
+- #1 stays open: the numbers, not a test. `make startup-jitprof-plugins N=5` in
+  the main checkout, median ms per owner: load-treesitter.lua 308 (self 251 at
+  line 36), lazy-plug-spec.lua 90, genja-completion011 77, blink.cmp 66,
+  ecolog.lua 58, lazy.nvim 53, mason.nvim 27, telescope.nvim 26. The treesitter
+  loader is the largest item by far; the rest is small and spread out.
