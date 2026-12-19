@@ -22,8 +22,12 @@ Add the away resume contract to this repository: `make away-resume` (dry by defa
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `away targets` in this folder lists away-resume and away-remaining
-- [ ] #2 a dry `make away-resume` prints the command and prompt and the remaining count
-- [ ] #3 the job is scheduled with `away add away-resume wet=1` and `away list .` shows it
-- [ ] #4 a blocked box (`(blocked: ...)`) is not counted
+- [x] #1 `away targets` in this folder lists away-resume and away-remaining
+- [x] #2 a dry `make away-resume` prints the command and prompt and the remaining count
+- [x] #3 the job is scheduled with `away add away-resume wet=1` and `away list .` shows it
+- [x] #4 a blocked box (`(blocked: ...)`) is not counted
 <!-- AC:END -->
+
+## Notes
+
+- 2026-12-19: jobs 3u (Ops) and xa (nvim config) scheduled with `away add away-resume wet=1 --timeout 3h`. away wants literal rules in the main Makefile. A check every 40 minutes (session cron) cancels a looping job. Status stays Needs Test: the first wet run is unproved.
