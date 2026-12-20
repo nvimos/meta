@@ -29,5 +29,5 @@ a make target); commit 85219f9 on main.
 - [x] #2 `make test` leaves the tag out (checked with `--exclude-tags=verify` on the smoke file: not run)
 - [x] #3 `test/verify_dir_tags_test.dart` fails on an untagged file or a one-off without its retire line (2 cases pass)
 - [x] #4 `make analyze` clean; the run is recorded as a whole run, not partial (`tool/test.ps1`)
-- [ ] #5 CI (`test.yml`) runs `make test` unchanged; whether it also runs `make test-verify` (weekly or before a release) is open
+- [x] #5 CI (`test.yml`) runs `make test` and `make test-verify` (verify suite step added)
 <!-- AC:END -->
