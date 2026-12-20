@@ -46,3 +46,21 @@ Status `Needs Test`: every AC is proved; the user decides `Done`. Both: the scro
   the outer one); the vertical scroll keeps its own.
 
 Second opinion: none (the reviewer model failed twice with a protocol error).
+
+### Away run 20261219T235426Z: a second branch, `PR-history-lanes-scroll` (adb6ceb)
+
+Ran at the same time as 20261219T230925Z on this machine, before either merged. Also both: a
+horizontal scrollbar on the lanes' own controller, and a mouse drag (the mouse added to the drag
+devices over the lanes only; `DragStartBehavior.down`, so a fast drag that arrives as one move
+still pans the whole way). The wheel stays the list's.
+
+- #1, #2, #3: `test/history_view_test.dart` "a narrow Lanes view pans by mouse drag and has a
+  scrollbar; the wheel still scrolls the list" and "a Lanes view that fits does not pan" (as
+  Windows): the thumb is painted at the view's bottom edge and moves with the pan, a drag from a
+  pill pans, a coalesced move pans, and the wheel scrolls the list and not the lanes.
+- #4: `results/verify/history-lanes-scroll/report-9.md` (verify-history-lanes-scroll, verified
+  2/2): a real window, dragged left and right, moves a pill each way.
+- Reviewer (beam-contributor): fix first; the fixed findings were the guessed pumps, the mixed
+  run artifacts in the branch and a missing note on the wheel routing.
+
+Both branches implement this task; the user picks one to merge.
