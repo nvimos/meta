@@ -26,5 +26,5 @@ it; the default, `fast`, `slow` and every other group leave it out (`tests/helpe
 <!-- AC:BEGIN -->
 - [x] #1 `make G=verify` and `make D=verify` run the smoke test (1 case, 0 fails)
 - [x] #2 `make plan` lists no verify case in the default and the `lint` group; `G=gather` lists it (0 / 0 / 1)
-- [ ] #3 `PR-verify-suite` merged into `v2026` (by the user)
+- [x] #3 `PR-verify-suite` merged into `v2026` (by the user)
 <!-- AC:END -->
