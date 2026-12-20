@@ -1,7 +1,7 @@
 ---
 id: TASK-420
 title: 'ops history lanes: horizontal scroll / drag when lanes exceed the view'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-19'
 labels:
@@ -21,12 +21,28 @@ click-and-drag panning (and/or a horizontal scrollbar) so the whole lane set is 
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 when the lanes exceed the viewport width, a horizontal scrollbar appears (or drag panning works)
-- [ ] #2 dragging with the mouse pans the lanes horizontally
-- [ ] #3 vertical scrolling still works and the two do not fight
-- [ ] #4 a window case `verify-history-lanes-scroll` runs and its report is linked
+- [x] #1 when the lanes exceed the viewport width, a horizontal scrollbar appears (or drag panning works)
+- [x] #2 dragging with the mouse pans the lanes horizontally
+- [x] #3 vertical scrolling still works and the two do not fight
+- [x] #4 a window case `verify-history-lanes-scroll` runs and its report is linked
 <!-- AC:END -->
 
 ## Notes
 
 Attached to openspec/changes/ops-history-lanes. Undecided whether scrollbar, drag, or both.
+
+### Away run 20261219T230925Z: built on `PR-merge-view-layout` (7b5a4bf, not merged)
+
+Status `Needs Test`: every AC is proved; the user decides `Done`. Both: the scrollbar and the drag.
+
+- #1, #2, #3: `test/history_view_test.dart` "the lanes pan with the mouse across, and the two
+  scrolls do not fight (TASK-420)" - the real LanesView at a window smaller than the map: a mouse
+  drag scrolls down and leaves the across position alone, a mouse drag across pans and leaves the
+  down position alone.
+- #4: `results/verify/merge-view-layout/report-6.md` (verify-history-lanes-scroll, verified). It
+  checks only that the map is wider than the window: the harness's `drag:` token does not deliver
+  a drag to Flutter yet, so the panning itself is the widget test's.
+- The horizontal scrollbar is the across scroll's, at the bottom of the view (the across scroll is
+  the outer one); the vertical scroll keeps its own.
+
+Second opinion: none (the reviewer model failed twice with a protocol error).
