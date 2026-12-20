@@ -274,3 +274,6 @@ it is fixed or removed.
 - Replacing snappy or interactive with this proposal.
 - Mass dart-format or mass test rewrites.
 - Full CI mutation-testing product.
+
+## Related backlog task
+- TASK-421 (ops tests: silence tap() hit-test warnings unless a test fails).
