@@ -133,3 +133,13 @@ matches the "previous place" wording. Revisit only if the back button starts rea
 project I chose": then option 2 (do not record the automatic open) is the smallest change, and
 option 5 (clear on connect) is the stronger statement. Whatever is chosen, record it in PLAN.md and
 cover the hidden-start-mode and target-equals-start cases with tests.
+
+## Forward, as a browser has it (TASK-422)
+
+The same stack has a forward side, and today it is dead: every jump is recorded back-only
+(`NavHistory.push(place)` with no `to:`), so the forward mouse button does nothing, and a restore
+that records a place clears the forward trail. TASK-422
+(`backlog/tasks/task-422 - ops-browser-nav-forward-stack.md`) makes a jump repeatable: the Pull
+request commits line's proposal opens Tasks, back returns to Pull request, forward opens the
+proposal again; task links inside Tasks walk the same way both directions. A new jump still clears
+the forward trail, as in a browser.
