@@ -1,7 +1,9 @@
 # meta
 
 Planning for [On-Screen Nvim](https://github.com/nvimos/onscreen): ideas, todos and their state, kept out of
-the config repo. Two formats, each for what it does best:
+the config repo. Why the repo exists and what it is for: [`backlog/docs/meta-purpose.md`](backlog/docs/meta-purpose.md).
+
+Two formats, each for what it does best:
 
 - `backlog/`: [Backlog.md](https://github.com/MrLesk/Backlog.md), every item: one Markdown file per task
   with a YAML header (status, labels, date). Open tasks in `backlog/tasks/`, finished and dropped ones in
