@@ -40,3 +40,4 @@ Decide per test: regression check (keep, tag verify) or one-off (add `oneoff` an
   both task109 files lacked a helper, so `make G=verify` hung. Repaired on `PR-release26-integration` (`bedad2b`), which
   also makes a file that does not load fail the run. Then 103 cases ran: 102 passed. The one left, `EnableLang python ...
   -off stops it`, passes on some runs and fails on others on a busy machine: the server is asked to stop and has 30 s.
+- 2026-12-22, later: `EnableLang python` passed in the `make gather` run as well.

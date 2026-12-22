@@ -76,3 +76,8 @@ Hands-on checks, kept apart from the build steps.
 ```markdown
 - [ ] 1. `make gather` in tests/ passes, slow cases too
 ```
+
+## Notes
+
+- 2026-12-22: `make gather` on `PR-release26-integration`: 409 cases, 8 failed on a busy machine; 6 passed when rerun, and
+  the F2 `npm` and `composer` cases pass with `SHELL` unset (from Git Bash Neovim takes the Unix script `npm`, not `npm.cmd`).
