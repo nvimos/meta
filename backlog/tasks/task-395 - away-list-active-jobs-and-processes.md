@@ -1,7 +1,7 @@
 ---
 id: TASK-395
 title: 'away: list active jobs and processes'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-17'
 labels:
@@ -23,8 +23,16 @@ discovery.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 `away ps` lists active jobs and their spawned process trees
-- [ ] #2 `away ps -k` prints one kill command per process with no extra text
-- [ ] #3 Windows uses taskkill and Linux/macOS use kill
-- [ ] #4 Spec, help, completion and tests cover the command
+- [x] #1 `away ps` lists active jobs and their spawned process trees
+- [x] #2 `away ps -k` prints one kill command per process with no extra text
+- [x] #3 Windows uses taskkill and Linux/macOS use kill
+- [x] #4 Spec, help, completion and tests cover the command
 <!-- AC:END -->
+
+## Notes
+
+- Away `3ce41b7`, 2026-12-22: `go vet` and the whole `go test ./...` pass (26 packages). The proposal's header still says "open proposal, not approved"; the task was in
+  release26, so it was built. Approval of the proposal is the Project Director's.
+- Tried live on Windows in a separate state folder: a job showed make, sh and ping as a tree, `-k`
+  printed one `taskkill` line per process, and the list was empty after the stop. On Linux and
+  macOS only the parser and the command text are tested.

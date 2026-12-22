@@ -1,7 +1,8 @@
 # away-list-here: `away list .`, and one identity per real folder
 
 Tags: away, cli
-Status: Built on main (checked 2026-12-15 against away v1.0.0-dev-g824e89d; Project Director approved).
+Status: Built on main (checked 2026-12-15 against away v1.0.0-dev-g824e89d; Project Director approved);
+the real folder and `shown_dir` only since 2026-12-22 (away `3ce41b7`, TASK-380).
 
 ## Why
 

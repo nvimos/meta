@@ -18,7 +18,7 @@ Do not tick a box until the code is tested and committed.
   Done when: a non-away change in openspec adds 0 lines to `away-tasks.md` on
   a temp copy; an already-listed away box is not added again.
 
-- [ ] 4. Record agent token use and cost per run. TASK-386
+- [x] 4. Record agent token use and cost per run. TASK-386
   Done when: the source is decided (AC #1); each agent run log ends with
   tokens and cost when known; `away runs` or `away info` shows the job total.
 

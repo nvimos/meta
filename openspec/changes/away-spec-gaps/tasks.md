@@ -25,7 +25,7 @@ Do not tick a box until the code is tested and committed.
   Done when: a manual `away run` of a UI job and a tick UI job cannot overlap
   in any folder; a test runs two processes against one store.
 
-- [ ] 6. Record shown_dir and resolve junction/subst to one folder (away-list-here).
+- [x] 6. Record shown_dir and resolve junction/subst to one folder (away-list-here).
   TASK-380
   Done when: `add` stores `shown_dir`; a junction and a symlink to one folder
   give one job id and one run lock. Short job numbers stay with TASK-322.
