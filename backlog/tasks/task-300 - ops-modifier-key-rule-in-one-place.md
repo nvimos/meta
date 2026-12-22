@@ -1,7 +1,7 @@
 ---
 id: TASK-300
 title: 'ops: the modifier-key rule in one place, so no view can miss it'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-09'
 labels:
@@ -36,14 +36,14 @@ a short, commented allowlist.
 
 ## Acceptance
 
-- [ ] the rule (Alt or Meta without Control: no command character; AltGr counts as typing) is
+- [x] the rule (Alt or Meta without Control: no command character; AltGr counts as typing) is
       applied in one place, and every `KeySequence` gets its keys through it
-- [ ] Changes, the rail and Pull request ignore Alt+<letter> and Meta+<letter> as the other views do
-- [ ] tests per mode with keys: Alt+letter, Meta+letter and Ctrl+Alt (AltGr) letter, and the plain
+- [x] Changes, the rail and Pull request ignore Alt+<letter> and Meta+<letter> as the other views do
+- [x] tests per mode with keys: Alt+letter, Meta+letter and Ctrl+Alt (AltGr) letter, and the plain
       letter still works
-- [ ] a scan test fails on a new direct `.character` read in `lib/ui` outside the entry point and
+- [x] a scan test fails on a new direct `.character` read in `lib/ui` outside the entry point and
       its allowlist
-- [ ] `make analyze` clean, the key tests and `key_drift_test` pass
+- [x] `make analyze` clean, the key tests and `key_drift_test` pass
 
 ## Agent notes
 
@@ -61,3 +61,9 @@ definition in `nav_keys.dart` and `key_sequence.dart`:
 `commandChar` callers: `add_ignore_view.dart` (556, 572, 593, 641), `dirs_view.dart:256`,
 `history_view.dart` (243, 260), `ignore_dialog.dart:84`, `tasks/tasks_view.dart:542`.
 `KeySequence.pressLogical` (`key_sequence.dart:34`) is the fallback when `character` is null.
+
+## Agent notes, 2026-12-22
+
+- Merged in Ops as `8e18367` (`147769b`); this file was not updated then.
+- Proof: `make test` on main `d4b83bc` passed (1,012 tests), with `modifier_keys_test`,
+  `key_sequence_test`, `character_read_scan_test` and `key_drift_test`; `make analyze` clean.

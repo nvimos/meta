@@ -1,23 +1,23 @@
 # Tasks: release26-final-spring
 
-- [ ] TASK-396 ops: away-resume target and prompt
-- [ ] TASK-397 nvim tests: lint and diagnostics
-- [ ] TASK-398 nvim tests: LSP, treesitter, languages
-- [ ] TASK-399 nvim tests: markdown
-- [ ] TASK-400 nvim tests: git and oil
-- [ ] TASK-401 nvim tests: finder, telescope
-- [ ] TASK-402 nvim tests: F2, which-key, options
-- [ ] TASK-403 nvim tests: terminal and sessions
-- [ ] TASK-404 nvim tests: colors
-- [ ] TASK-405 nvim tests: startup and lazy loading
-- [ ] TASK-406 nvim: Linux in WSL
-- [ ] TASK-407 ops: verify remote branches (picker, Changes, PR)
-- [ ] TASK-408 ops: verify remote branches (History)
-- [ ] TASK-409 ops: verify settings, keys, rail
-- [ ] TASK-410 ops: verify history stack, unmerged map, hooks
-- [ ] TASK-411 ops: Needs Test sweep
-- [ ] TASK-412 ops: full suite and analyze
+- [x] TASK-396 ops: away-resume target and prompt
+- [x] TASK-397 nvim tests: lint and diagnostics
+- [x] TASK-398 nvim tests: LSP, treesitter, languages
+- [x] TASK-399 nvim tests: markdown
+- [x] TASK-400 nvim tests: git and oil
+- [x] TASK-401 nvim tests: finder, telescope
+- [x] TASK-402 nvim tests: F2, which-key, options
+- [x] TASK-403 nvim tests: terminal and sessions
+- [x] TASK-404 nvim tests: colors
+- [x] TASK-405 nvim tests: startup and lazy loading
+- [x] TASK-406 nvim: Linux in WSL
+- [x] TASK-407 ops: verify remote branches (picker, Changes, PR)
+- [x] TASK-408 ops: verify remote branches (History)
+- [x] TASK-409 ops: verify settings, keys, rail
+- [x] TASK-410 ops: verify history stack, unmerged map, hooks
+- [x] TASK-411 ops: Needs Test sweep
+- [x] TASK-412 ops: full suite and analyze
 - [x] TASK-414 ops: test-verify suite
 - [x] TASK-415 nvim: verify group
 - [ ] TASK-416 move and tag the proving tests
-- [ ] TASK-413 report for the user
+- [x] TASK-413 report for the user

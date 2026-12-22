@@ -21,11 +21,17 @@ fields, not text. Evidence: `%LOCALAPPDATA%\away\logs\trimmed\report.claude-opus
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 away-prompt.md requires a final block: done, commits, open, blocked, next (work|blocked|idle)
-- [ ] #2 Prompt: all open boxes blocked -> next: blocked, no changes, stop
-- [ ] #3 Prompt: HEAD unchanged since the last report -> no re-verify, no test rerun
-- [ ] #4 Prompt: ask a question once; never act on your own open question
-- [ ] #5 Prompt: never commit, merge or remove another session's lane or worktree
-- [ ] #6 Prompt: the shell is PowerShell; check CLI flags with --help
+- [x] #1 away-prompt.md requires a final block: done, commits, open, blocked, next (work|blocked|idle)
+- [x] #2 Prompt: all open boxes blocked -> next: blocked, no changes, stop
+- [x] #3 Prompt: HEAD unchanged since the last report -> no re-verify, no test rerun
+- [x] #4 Prompt: ask a question once; never act on your own open question
+- [x] #5 Prompt: never commit, merge or remove another session's lane or worktree
+- [x] #6 Prompt: the shell is PowerShell; check CLI flags with --help
 - [ ] #7 away stalls a job when open, commits=none and next match for 2 runs (Project Director approves warn or stall)
 <!-- AC:END -->
+
+## Agent notes, 2026-12-22
+
+- 1 to 6 are in `away-prompt.md` since `3bd27df` and `e1745d3` (2026-12-16), checked by reading
+  each rule there on main `ab275aa`. It is prompt text: no test covers it.
+- 7 is open: the choice between warn and stall is the Project Director's.
