@@ -40,3 +40,8 @@ Hands-on checks, kept apart from the build steps.
 ```markdown
 - [ ] delete or fill the zero-byte `lua/genja/map-jolemak.lua` stub (2026-11-08)
 ```
+
+## Notes
+
+- 2026-12-22: the startup tests and the default run of the test folders pass on `PR-release26-integration` (one completion
+  case failed once, then passed twice); whether the keymaps behave as before is for the user.

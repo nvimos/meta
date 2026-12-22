@@ -1,7 +1,7 @@
 ---
 id: TASK-297
 title: 'ops: a quick planning edit can leave the screen stale'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-08'
 labels:
@@ -27,6 +27,11 @@ Seen in a widget test, where writes are slow on purpose. How often it happens in
 
 ## Acceptance Criteria
 
-- [ ] a test shows the race (a read between the optimistic change and the write)
-- [ ] after such an edit the screen shows what the file holds, without `r`
-- [ ] the wait in the deadlines test can go
+- [x] a test shows the race (a read between the optimistic change and the write)
+- [x] after such an edit the screen shows what the file holds, without `r`
+- [x] the wait in the deadlines test can go
+
+## Notes
+
+- 2026-12-22: built in Ops `38703b4` (a planning read older than a write is rejected). `test/deadlines_view_test.dart`
+  passes, with "a watcher read during a slow write does not put the old date back" and without the `quiet` wait.

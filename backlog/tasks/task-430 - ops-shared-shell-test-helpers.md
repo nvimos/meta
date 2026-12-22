@@ -1,7 +1,7 @@
 ---
 id: TASK-430
 title: 'tests: one set of shell helpers'
-status: To Do
+status: Needs Test
 assignee: []
 created_date: '2026-12-22'
 labels:
@@ -21,6 +21,10 @@ the same `settle`, and the first three of the same `mount`.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 one support file holds them; the copies are gone
-- [ ] #2 the four files pass with the same number of cases
+- [x] #1 one support file holds them; the copies are gone
+- [x] #2 the four files pass with the same number of cases
 <!-- AC:END -->
+
+## Notes
+
+- 2026-12-22: Ops `80fb7de`: `test/support/shell.dart`; the four files pass.

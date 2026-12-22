@@ -1,7 +1,7 @@
 ---
 id: TASK-428
 title: 'tests: no wait for nothing, cheaper fixtures'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22'
 labels:
@@ -22,8 +22,15 @@ show.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 no `pumpUntil` on a condition that cannot come true
-- [ ] #2 `merge_view_trials_test` builds its fixtures side by side, with fewer Git processes
-- [ ] #3 `history_resize_timing_test` keeps its checks and draws fewer frames
+- [x] #1 no `pumpUntil` on a condition that cannot come true
+- [x] #2 `merge_view_trials_test` builds its fixtures side by side, with fewer Git processes
+- [x] #3 `history_resize_timing_test` keeps its checks and draws fewer frames
 - [ ] #4 the same cases pass; times before and after are in the notes
 <!-- AC:END -->
+
+## Notes
+
+- 2026-12-22: Ops `bf39e00`. The losing_* files wait until the app's processes are done (`IdleRunner`); fixtures are built four
+  at a time. Reviewed through OpenCode (hy4-flash): five findings, none held up (the tag's limit was measured, the others
+  are guesses that the callers or Dart rule out). #4 is open: the cases pass, but the times before were taken on a
+  busier machine, so no gain is claimed.

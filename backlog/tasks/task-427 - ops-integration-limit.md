@@ -1,7 +1,7 @@
 ---
 id: TASK-427
 title: 'tests: the integration tag''s limit is the only one'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-22'
 labels:
@@ -21,7 +21,12 @@ when Git starts slowly. One timeout fails every later case of the file.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 no case in a file tagged `integration` has a limit below the tag's
-- [ ] #2 the files that timed out on 2026-12-22 pass on their own
+- [x] #1 no case in a file tagged `integration` has a limit below the tag's
+- [x] #2 the files that timed out on 2026-12-22 pass on their own
 - [ ] #3 `make analyze` clean
 <!-- AC:END -->
+
+## Notes
+
+- 2026-12-22: Ops `eb6d362`, `2650944` on `PR-release26-fixes`. Every changed file passes on a busy machine. Measured: the
+  tag's 160 s also wins over a shorter `--timeout` (two 8 s cases pass under `--timeout 4s`), so CI's 45 s does not cut them.

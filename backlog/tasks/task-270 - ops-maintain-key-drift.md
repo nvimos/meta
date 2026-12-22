@@ -27,8 +27,8 @@ move.
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 a test fails if a PLAN Keys chord has no Help counterpart (after aliases)
-- [ ] #2 a test fails if a Help chord has no PLAN counterpart (after aliases)
+- [x] #1 a test fails if a PLAN Keys chord has no Help counterpart (after aliases)
+- [x] #2 a test fails if a Help chord has no PLAN counterpart (after aliases)
 - [ ] #3 alias map is documented in the test or a tiny helper; no silent ignore of real drift
 <!-- AC:END -->
 
@@ -40,3 +40,9 @@ Hands-on checks, kept apart from the build steps.
 - [x] `make analyze` and the new test file pass on a clean tree
 
 Checked 2026-12-09 (Ops `b7d8ab3`): analyze and `key_drift_test` pass. Checked 2026-12-14 (Ops `13e06bd`): dropped the Help row `b` in a worktree; `key_drift_test` failed naming `-b` under Global; restored, analyze clean and the test passed twice.
+
+## Notes
+
+- 2026-12-22: `plan-md/keys.md` is now generated from `keyTable` (Ops `9b16db1`, TASK-301) and `key_drift_test` fails when
+  the two differ, so a chord on one side only cannot stay. No alias map is left to document (#3): the agent's
+  interpretation is that #3 no longer applies; the user closes it.

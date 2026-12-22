@@ -1,7 +1,7 @@
 ---
 id: TASK-301
 title: 'ops: hardening left from the big merge (tests, info list, key allowlist)'
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-09'
 labels:
@@ -33,16 +33,22 @@ Not here:
 
 ## Acceptance
 
-- [ ] safe merge: a test where an untracked file sits beside a rename but is not its target, and
+- [x] safe merge: a test where an untracked file sits beside a rename but is not its target, and
       the merge is not refused (a false positive the preflight must not raise); the preflight
       stays read-only
-- [ ] safe holes: a test where `git stash create` itself fails, and a test of the merge actions in
+- [x] safe holes: a test where `git stash create` itself fails, and a test of the merge actions in
       a repository with no first commit; the error text says what to do when the edits are left
       in the stash
-- [ ] proofs: the accepted analyzer infos are a list that can only shrink (a new info fails, a gone
+- [x] proofs: the accepted analyzer infos are a list that can only shrink (a new info fails, a gone
       one is removed from the list), instead of `--no-fatal-infos` accepting every info
-- [ ] key catalog: the allowlist in `test/key_drift_test.dart` is shorter, or PLAN's Keys table is
+- [x] key catalog: the allowlist in `test/key_drift_test.dart` is shorter, or PLAN's Keys table is
       generated from `keyTable`, so Help and PLAN have one source
 - [ ] trim: a widget test for Settings' `_CheckLine` enabled and disabled (`onChanged: null`): the
       tooltip, the tap target including the label, the pointer cursor only when enabled
 - [ ] `make analyze` clean and the touched test files pass
+
+## Notes
+
+- 2026-12-22: built in Ops `5acc1bd`, `61a42bd`, `aa0f35f`, `ffd98d4`, `9b16db1`, `c8cd91a`. `test/local_merge_test.dart`
+  passes (24 cases: the untracked file beside a rename, a failing `git stash create`, no first commit). Open: the checkbox
+  line's test and `make analyze` are ticked when the release suite has run.
