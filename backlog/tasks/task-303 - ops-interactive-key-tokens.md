@@ -42,3 +42,7 @@ Hands-on checks, kept apart from the build steps.
     stack on `PR-ti5-sonnet`; not merged): home, end, left, right and delete changed the Tasks filter
     text as expected. Page up and page down were only accepted by the sender; their effect in a list
     was not checked
+
+## Notes
+
+- 2026-12-22: `verify-key-tokens` verified in the real window (Ops `da338b1`).

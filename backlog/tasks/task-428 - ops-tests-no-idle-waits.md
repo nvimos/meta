@@ -1,7 +1,7 @@
 ---
 id: TASK-428
 title: 'tests: no wait for nothing, cheaper fixtures'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-22'
 labels:
@@ -34,3 +34,4 @@ show.
   at a time. Reviewed through OpenCode (hy4-flash): five findings, none held up (the tag's limit was measured, the others
   are guesses that the callers or Dart rule out). #4 is open: the cases pass, but the times before were taken on a
   busier machine, so no gain is claimed.
+- Ops `da338b1`, 2026-12-22: `make analyze` clean; default suite 1,012 passed, integration and verify files 382 passed, 1 skipped (run in slices, one file at a time).

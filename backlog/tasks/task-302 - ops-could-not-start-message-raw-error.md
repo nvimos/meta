@@ -33,7 +33,7 @@ the Flutter engine. "Your choice" also reads oddly; it is whatever label the ope
 - [x] #2 the label before the colon says what was being opened (the editor, the folder), not "Your choice"
   - "Could not start the editor <program>: <reason>"; the folder opener keeps "Could not open the folder"
     and drops the source position. The terminal and trash messages have the same raw text; left alone
-- [ ] #3 a widget test holds the text, and `verify-local-editor-missing` still verifies
+- [x] #3 a widget test holds the text, and `verify-local-editor-missing` still verifies
   - the test is done (`test/local_editor_open_test.dart`, Ops branch `PR-ti5-sonnet-task-302`); the
     window case is on `PR-ti4-by-sonnet-task-160`, outside this stack, so it was not run on this change
 <!-- AC:END -->
@@ -42,4 +42,9 @@ the Flutter engine. "Your choice" also reads oddly; it is whatever label the ope
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] `verify-local-editor-missing` (`make test-interactive case=verify-local-editor-missing`) reads the new text
+- [x] `verify-local-editor-missing` (`make test-interactive case=verify-local-editor-missing`) reads the new text
+
+## Notes
+
+- 2026-12-22: `verify-local-editor-missing` verified in the real window (Ops `da338b1`, `results/verify/main/report-7.md`). The
+  notice reads "Could not start the editor no-such-editor.exe: The system cannot find the file specified".

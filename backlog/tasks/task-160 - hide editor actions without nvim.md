@@ -73,3 +73,8 @@ Checked 2026-12-09 (Ops `b7d8ab3`): widget tests with a stand-in editor (`editor
 2026-12-14 partial widget tests (Ops branch `PR-task-160-partial-tests`, each file run twice, `flutter analyze` clean, no real process started):
 - `test/tasks_editor_button_test.dart` (partial: button wiring only): clicking the Tasks detail's Open in editor button starts the configured editor command (`nvim-qt -- +{line} {file}` stand-in) with the task file's absolute path and line 1; the tooltip says "Open the file in the editor (o)". A real mouse click on a real window and a real nvim-qt were not tried, so box 2 stays partial.
 - `test/add_ignore_folder_open_test.dart` (partial: folder-row wiring only): right-click Open on a folder row sends `C:/repo/src/gen` to the system opener, and to the editor when Settings > Folders is `editor`. Explorer and nvim-qt were fakes, so box 4 stays partial.
+
+## Notes
+
+- 2026-12-22: `verify-local-editor-open` and `verify-local-editor-missing` verified in the real window (Ops `da338b1`), with a
+  stand-in editor. A real nvim-qt is still for the user.

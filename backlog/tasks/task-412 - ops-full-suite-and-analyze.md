@@ -30,3 +30,4 @@ Run `make analyze` and the full suite once, with timeouts (25 minutes at most; o
 ## Notes
 
 - 2026-12-19 (run 20261219T121849Z, ops main `b8a01f6`): `make analyze` clean (3 accepted infos). `make test` log `doc-wip/away-runs/20261219T121849Z.full-suite.log`: 1321 passed, 1 skipped, 1 failed in 10m31s; the failure `remote_branches_test` "fetch runs without a prompt, with ssh in batch mode and no hooks" is environment: this shell exports `GIT_SSH=...ssh.exe` so `batchSsh` returns null by design. Rerun alone with `GIT_SSH` unset: `remote_branches_test` 16/16 passed (`...remote-branches-rerun.log`). `%TEMP%/nvimos_*` count 12 before and 12 after; no stray processes.
+- Ops `da338b1`, 2026-12-22: `make analyze` clean; default suite 1,012 passed, integration and verify files 382 passed, 1 skipped (run in slices, one file at a time).

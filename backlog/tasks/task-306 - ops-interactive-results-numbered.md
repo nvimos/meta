@@ -41,7 +41,12 @@ TASK-305 did (a run keeping the cases of the run before): a run's report holds o
 
 Hands-on checks, kept apart from the build steps.
 
-- [ ] two runs of one case in a window: the second writes `-2` beside the first's `-1`, and the first's files are untouched
+- [x] two runs of one case in a window: the second writes `-2` beside the first's `-1`, and the first's files are untouched
   - not run: the user asked, 2026-12-09, for no window runs for now. The numbering function was
     tried without a window (a folder with numbered, legacy and all-digit-hash names; an empty and a
     missing folder)
+
+## Notes
+
+- 2026-12-22: `verify-local-editor-missing` ran twice in the real window: pictures `-7` and `-11` stand side by side, with
+  `report-7.md` and `report-11.md`. #4 stays open: how to keep results without piling up is the user's to plan.

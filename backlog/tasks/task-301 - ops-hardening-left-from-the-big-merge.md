@@ -1,7 +1,7 @@
 ---
 id: TASK-301
 title: 'ops: hardening left from the big merge (tests, info list, key allowlist)'
-status: In Progress
+status: Needs Test
 assignee: []
 created_date: '2026-12-09'
 labels:
@@ -43,12 +43,13 @@ Not here:
       one is removed from the list), instead of `--no-fatal-infos` accepting every info
 - [x] key catalog: the allowlist in `test/key_drift_test.dart` is shorter, or PLAN's Keys table is
       generated from `keyTable`, so Help and PLAN have one source
-- [ ] trim: a widget test for Settings' `_CheckLine` enabled and disabled (`onChanged: null`): the
+- [x] trim: a widget test for Settings' `_CheckLine` enabled and disabled (`onChanged: null`): the
       tooltip, the tap target including the label, the pointer cursor only when enabled
-- [ ] `make analyze` clean and the touched test files pass
+- [x] `make analyze` clean and the touched test files pass
 
 ## Notes
 
 - 2026-12-22: built in Ops `5acc1bd`, `61a42bd`, `aa0f35f`, `ffd98d4`, `9b16db1`, `c8cd91a`. `test/local_merge_test.dart`
   passes (24 cases: the untracked file beside a rename, a failing `git stash create`, no first commit). Open: the checkbox
   line's test and `make analyze` are ticked when the release suite has run.
+- Ops `da338b1`, 2026-12-22: `make analyze` clean; default suite 1,012 passed, integration and verify files 382 passed, 1 skipped (run in slices, one file at a time).
